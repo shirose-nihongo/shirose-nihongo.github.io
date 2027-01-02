@@ -11,7 +11,7 @@ const spot = await pg.evaluate(async ([B, css]) => {
   localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.toast = () => {};
   const kode = await (await fetch(B + "js/dunia.js")).text();
   const m = await import(B + "js/dunia.js"), F = await import(B + "js/" + kode.match(/dunia-selfie\.js\?v=\w+/)[0]);
-  document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
+  document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal();
   const C = await import(B + "js/character.js?v=20261208a"), d = document.createElement("div");   // baju apa pun: lengannya bisa dilepas untuk berpose
   for (const body of ["male", "female"]) for (const k of Object.keys(C.CATALOG.pakaian)) { d.innerHTML = C.renderCharacter({ pakaian: k }, "light", { body, selfie: true, wide: true }); if (!d.querySelector('[data-slot="item_tangan"]')) return ["TIDAK ADA lengan " + body + " " + k]; }
   return [...Object.keys(F.SPOT), "kerajaan", "dotonbori", "kamar"].map(id => (m.SCENES[id] ? id : "TIDAK ADA " + id));

@@ -209,9 +209,9 @@ export function pasangAwal(DN, { root, W, SCENES, gambar, siapkan, main }) {
     if (tanya) pertanyaan(); else mulaiMain();
     if (kePulang) setTimeout(() => siapkan?.(), 1200);   // selagi memilih di peta: karakter pemain dipotret lebih dulu, jadi tempat yang dipilih cepat terbuka
   }
-  Object.assign(DN, { tokyoGame: () => game?.J, peta3d: () => { kePulang = null; buka(!localStorage.getItem(KT)); }, tutupAwal: batal,
+  Object.assign(DN, { tokyoGame: () => game?.J, peta3d: () => { kePulang = null; buka(false); }, tutupAwal: batal,
     /* halte, stasiun, dermaga */
     rute: (t) => { const bus = /bus/i.test(t.label); kePulang = null; W().moda = bus ? "bus" : "kereta"; buka(false, { label: t.label, bus }); } });
-  /** masuk Dunia selalu lewat peta (belum memilih tujuan: ditanya dulu). pulang() = peta ditutup tanpa memilih tempat */
-  return { sambut: (pulang) => { kePulang = pulang; buka(!localStorage.getItem(KT)); }, batal };
+  /** masuk Dunia selalu lewat peta; tujuan ditanyakan di akhir cerita kedatangan atau lewat tombol 🎯. pulang() = peta ditutup tanpa memilih tempat */
+  return { sambut: (pulang) => { kePulang = pulang; buka(false); }, batal };
 }

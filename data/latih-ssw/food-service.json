@@ -1,0 +1,3262 @@
+{
+ "slug": "food-service",
+ "nama": "Restoran",
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Kebersihan pribadi dan cuci tangan",
+   "sumber": "bab1.json §5 \"Kebersihan Pribadi dan Cuci Tangan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "店長[てんちょう]の小林[こばやし]です。料理[りょうり]の前[まえ]に、まず自分[じぶん]をきれいにしてください。",
+     "id": "Saya manajer Kobayashi. Sebelum masak, bersihkan dulu dirimu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🤒",
+       "下痢[げり]",
+       "diare",
+       "Yang diare tidak boleh bekerja dan harus ke rumah sakit."
+      ],
+      [
+       "🧤",
+       "手袋[てぶくろ]",
+       "sarung tangan",
+       "Dipakai setelah luka diperban; tangan tetap dicuci."
+      ],
+      [
+       "👔",
+       "身[み]だしなみ",
+       "penampilan rapi/kebersihan diri",
+       "Pakaian bersih, rambut terikat, tanpa perhiasan."
+      ],
+      [
+       "🌡️",
+       "体調[たいちょう]",
+       "kondisi tubuh",
+       "Jaga dan catat kondisi tubuh tiap hari."
+      ],
+      [
+       "🩹",
+       "傷[きず]",
+       "luka",
+       "Luka di tangan bisa mencemari makanan."
+      ],
+      [
+       "💍",
+       "指輪[ゆびわ]",
+       "cincin",
+       "Dilepas saat bekerja."
+      ],
+      [
+       "⌚",
+       "時計[とけい]",
+       "jam tangan",
+       "Jam tangan juga dilepas."
+      ],
+      [
+       "🧼",
+       "石[せっ]けん",
+       "sabun",
+       "Pakai sabun cair."
+      ],
+      [
+       "🚰",
+       "流水[りゅうすい]",
+       "air mengalir",
+       "Cuci dan bilas dengan air mengalir."
+      ],
+      [
+       "🗂️",
+       "整理[せいり]",
+       "mengorganisir (seiri)",
+       "Pisahkan yang perlu dan tidak."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "下痢[げり]や嘔吐[おうと]がある時[とき]は、働[はたら]かないでください。",
+       "Jangan bekerja saat diare atau muntah."
+      ],
+      [
+       "指輪[ゆびわ]と時計[とけい]は外[はず]します。",
+       "Lepas cincin dan jam."
+      ],
+      [
+       "傷[きず]がある時[とき]は、手当[てあ]てをして手袋[てぶくろ]をします。",
+       "Kalau ada luka, perban lalu pakai sarung tangan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan cuci tangan",
+     "langkah": [
+      [
+       "流水[りゅうすい]で洗[あら]って、石[せっ]けんをつけます。",
+       "Air mengalir lalu sabun"
+      ],
+      [
+       "手[て]のひら、手[て]の甲[こう]、指[ゆび]の間[あいだ]を洗[あら]います。",
+       "Telapak, punggung, sela"
+      ],
+      [
+       "親指[おやゆび]、指先[ゆびさき]、手首[てくび]を洗[あら]います。",
+       "Ibu jari, ujung jari, pergelangan"
+      ],
+      [
+       "流[なが]して、よく拭[ふ]きます。",
+       "Bilas dan keringkan"
+      ],
+      [
+       "アルコールで消毒[しょうどく]します。",
+       "Sterilkan dengan alkohol"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Lepas cincin lalu cuci tangan",
+      "Pakai cincin lalu masak",
+      "Cuci cincinnya saja"
+     ],
+     "benar": 0,
+     "jelas": "外す = melepas.",
+     "jp": "指輪[ゆびわ]を外[はず]してから、手[て]を洗[あら]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kamu diare pagi ini. Apa yang dilakukan?",
+     "pilihan": [
+      "Tetap masak dengan masker",
+      "Sembunyikan",
+      "Lapor, tidak bekerja, dan ke rumah sakit"
+     ],
+     "benar": 2,
+     "jelas": "Karyawan diare tidak boleh menangani makanan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Cek seragam: mana yang salah?",
+     "pilihan": [
+      "Rambut terikat",
+      "Memakai anting",
+      "Baju kerja bersih"
+     ],
+     "benar": 1,
+     "jelas": "Perhiasan tidak dipakai."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "手[て]の洗[あら]い方[かた]はまだ少[すこ]し速[はや]いですね。明日[あした]は食中毒[しょくちゅうどく]です。",
+     "id": "Cuci tanganmu masih agak terburu. Besok keracunan makanan."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Keracunan makanan: 3 prinsip",
+   "sumber": "bab1.json §1 \"Dasar Keracunan Makanan & 3 Prinsip Pencegahan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は食中毒[しょくちゅうどく]を防[ふせ]ぐ三[みっ]つの原則[げんそく]です。お客様[きゃくさま]の命[いのち]にかかわります。",
+     "id": "Hari ini tiga prinsip mencegah keracunan. Menyangkut nyawa pelanggan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🤢",
+       "食中毒[しょくちゅうどく]",
+       "keracunan makanan",
+       "Lebih dari 90% disebabkan bakteri dan virus."
+      ],
+      [
+       "📋",
+       "衛生管理[えいせいかんり]",
+       "pengawasan kebersihan",
+       "Awasi kebersihan dan suhu."
+      ],
+      [
+       "🧼",
+       "手洗[てあら]い",
+       "cuci tangan",
+       "Sebelum masak, sekitar daging/ikan/telur mentah, setelah toilet."
+      ],
+      [
+       "🔥",
+       "加熱[かねつ]",
+       "pemanasan",
+       "Bagian dalam daging 75℃ minimal 1 menit."
+      ],
+      [
+       "🧪",
+       "殺菌[さっきん]",
+       "membasmi/sterilisasi bakteri",
+       "Makanan mentah seperti salad dicuci/disterilkan."
+      ],
+      [
+       "🧴",
+       "消毒[しょうどく]",
+       "disinfeksi",
+       "Talenan dan pisau bersama didisinfeksi tiap kali."
+      ],
+      [
+       "🦠",
+       "細菌[さいきん]",
+       "bakteri",
+       "Makin hangat dan lembap, makin cepat berbiak."
+      ],
+      [
+       "📅",
+       "賞味期限[しょうみきげん]",
+       "tanggal sebaiknya dikonsumsi",
+       "Gunakan bahan sebelum lewat."
+      ],
+      [
+       "🥩",
+       "腸管出血性大腸菌[ちょうかんしゅっけつせいだいちょうきん]",
+       "E. coli enterohemoragik",
+       "Dari daging mentah atau kurang matang."
+      ],
+      [
+       "🐔",
+       "カンピロバクター",
+       "Campylobacter",
+       "Dari daging yang kurang matang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "菌[きん]をつけないでください。",
+       "Jangan cemari dengan mikroba."
+      ],
+      [
+       "菌[きん]を増[ふ]やさないでください。",
+       "Jangan biakkan mikroba."
+      ],
+      [
+       "菌[きん]をやっつけます。中[なか]まで七十五度[ななじゅうごど]で一分以上[いっぷんいじょう]です。",
+       "Basmi: bagian dalam 75℃ minimal 1 menit."
+      ],
+      [
+       "食品[しょくひん]は十度以下[じゅうどいか]で保存[ほぞん]します。",
+       "Simpan makanan pada 10℃ ke bawah."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tiga prinsip pencegahan",
+     "langkah": [
+      [
+       "菌[きん]をつけない",
+       "Tidak mencemari"
+      ],
+      [
+       "菌[きん]を増[ふ]やさない",
+       "Tidak membiakkan"
+      ],
+      [
+       "菌[きん]をやっつける",
+       "Membasmi"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Panaskan bagian dalam daging",
+     "ikon": "🔥",
+     "jp": "七十五度[ななじゅうごど]で一分[いっぷん]焼[や]きます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Cuci tangan sebelum dan sesudah memegang daging mentah",
+      "Cuci dagingnya dengan sabun",
+      "Cuci tangan sekali sehari"
+     ],
+     "benar": 0,
+     "jelas": "前と後 = sebelum dan sesudah.",
+     "jp": "生[なま]の肉[にく]を触[さわ]る前[まえ]と後[あと]に、手[て]を洗[あら]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pada suhu berapa bakteri tidak berbiak sama sekali?",
+     "pilihan": [
+      "10℃",
+      "37℃",
+      "−15℃ ke bawah"
+     ],
+     "benar": 2,
+     "jelas": "Di 10℃ masih berbiak pelan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Talenan yang sama mau dipakai untuk sayur setelah ayam mentah. Lalu?",
+     "pilihan": [
+      "Lap sekilas",
+      "Cuci dan disinfeksi dulu",
+      "Langsung pakai"
+     ],
+     "benar": 1,
+     "jelas": "Cegah pencemaran."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "三[みっ]つの原則[げんそく]を言[い]えましたね。明日[あした]は菌[きん]の名前[なまえ]です。",
+     "id": "Kamu bisa menyebut tiga prinsip. Besok nama-nama kumannya."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Bakteri dan virus",
+   "sumber": "bab1.json §2 \"Bakteri dan Virus Penyebab Keracunan Makanan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は菌[きん]とウイルスを覚[おぼ]えます。食[た]べ物[もの]と一緒[いっしょ]に考[かんが]えましょう。",
+     "id": "Hari ini hafalkan bakteri dan virus. Kaitkan dengan makanannya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🥚",
+       "サルモネラ",
+       "Salmonella",
+       "Daging mentah dan telur ayam."
+      ],
+      [
+       "🖐️",
+       "黄色[おうしょく]ブドウ球菌[きゅうきん]",
+       "Staphylococcus aureus",
+       "Dari luka di tangan/jari."
+      ],
+      [
+       "🦪",
+       "ノロウイルス",
+       "Norovirus",
+       "Kerang kurang matang; feses dan muntah."
+      ],
+      [
+       "🐟",
+       "腸炎[ちょうえん]ビブリオ",
+       "Vibrio parahaemolyticus",
+       "Ikan mentah di musim panas."
+      ],
+      [
+       "🤮",
+       "嘔吐[おうと]",
+       "muntah",
+       "Muntahan juga membawa norovirus."
+      ],
+      [
+       "📦",
+       "納品[のうひん]",
+       "pengantaran barang",
+       "Periksa barang yang diantar."
+      ],
+      [
+       "⏳",
+       "消費期限[しょうひきげん]",
+       "tanggal kedaluwarsa",
+       "Periksa di label."
+      ],
+      [
+       "🔪",
+       "包丁[ほうちょう]",
+       "pisau dapur",
+       "Pisahkan menurut jenis bahan."
+      ],
+      [
+       "🟫",
+       "まな板[いた]",
+       "talenan",
+       "Talenan khusus daging dan ikan."
+      ],
+      [
+       "🧴",
+       "洗剤[せんざい]",
+       "detergen",
+       "Jangan sampai tercampur ke makanan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "手[て]に傷[きず]がある時[とき]は、直接[ちょくせつ]料理[りょうり]に触[さわ]らないでください。",
+       "Ada luka: jangan sentuh makanan langsung."
+      ],
+      [
+       "料理[りょうり]したカレーは、よく冷[ひ]やします。",
+       "Kari matang harus didinginkan."
+      ],
+      [
+       "トイレの後[あと]は、必[かなら]ず手[て]を洗[あら]います。",
+       "Setelah toilet wajib cuci tangan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cara mengingat",
+     "langkah": [
+      [
+       "肉[にく]や卵[たまご]：サルモネラ",
+       "Daging/telur: Salmonella"
+      ],
+      [
+       "ご飯[はん]やパスタ：セレウス菌[きん]",
+       "Nasi/pasta: Bacillus cereus"
+      ],
+      [
+       "手[て]の傷[きず]：黄色[おうしょく]ブドウ球菌[きゅうきん]",
+       "Luka tangan: Staphylococcus"
+      ],
+      [
+       "カレー：ウェルシュ菌[きん]",
+       "Kari: Clostridium perfringens"
+      ],
+      [
+       "二枚貝[にまいがい]とトイレ：ノロウイルス",
+       "Kerang + toilet: Norovirus"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Rendam ikan di air hangat",
+      "Cuci ikan dengan air mengalir",
+      "Biarkan ikan di meja"
+     ],
+     "benar": 1,
+     "jelas": "Untuk Vibrio: cuci dengan air mengalir atau masak.",
+     "jp": "魚[さかな]を流水[りゅうすい]でよく洗[あら]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nasi goreng didiamkan lama lalu orang sakit. Kuman yang dicontohkan?",
+     "pilihan": [
+      "セレウス菌[きん]",
+      "ノロウイルス",
+      "アニサキス"
+     ],
+     "benar": 0,
+     "jelas": "Bacillus cereus: beras, pasta, rempah."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kuman mana yang membentuk spora di tempat tanpa oksigen?",
+     "pilihan": [
+      "サルモネラ",
+      "腸炎[ちょうえん]ビブリオ",
+      "ウェルシュ菌[きん]"
+     ],
+     "benar": 2,
+     "jelas": "Kari dan rebusan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "よく覚[おぼ]えました。明日[あした]は朝[あさ]の納品[のうひん]を任[まか]せます。",
+     "id": "Hafalanmu bagus. Besok penerimaan barang pagi saya serahkan padamu."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Terima barang dan suhu simpan",
+   "sumber": "bab1.json §3 \"Pemeriksaan Pengantaran, Suhu Penyimpanan, dan Kontaminasi Silang\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は納品[のうひん]と保存[ほぞん]です。品物[しなもの]をすぐ冷蔵庫[れいぞうこ]に入[い]れてください。",
+     "id": "Hari ini terima barang dan simpan. Segera masukkan ke kulkas."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧊",
+       "冷蔵庫[れいぞうこ]",
+       "kulkas",
+       "Tidak lebih dari 10℃."
+      ],
+      [
+       "❄️",
+       "冷凍庫[れいとうこ]",
+       "freezer",
+       "−15℃ ke bawah."
+      ],
+      [
+       "⚠️",
+       "二次汚染[にじおせん]",
+       "kontaminasi silang",
+       "Bakteri daging/ikan mentah pindah ke makanan lain."
+      ],
+      [
+       "🌡️",
+       "温度計[おんどけい]",
+       "termometer",
+       "Dipasang di tiap kulkas/freezer."
+      ],
+      [
+       "🚽",
+       "トイレ",
+       "toilet",
+       "Kenop dan gagang diseka disinfektan."
+      ],
+      [
+       "🧴",
+       "アルコール（消毒[しょうどく]）",
+       "alkohol (disinfeksi)",
+       "Alkohol 70% untuk disinfeksi perkakas."
+      ],
+      [
+       "🧪",
+       "塩素系殺菌剤[えんそけいさっきんざい]",
+       "disinfektan berklorin",
+       "Untuk perkakas dan area yang sering disentuh."
+      ],
+      [
+       "📊",
+       "温度管理[おんどかんり]",
+       "pengawasan suhu",
+       "Cek suhu tiap hari pada jam tetap."
+      ],
+      [
+       "🌬️",
+       "乾燥[かんそう]",
+       "pengeringan/kering",
+       "Keringkan perkakas sebelum disimpan."
+      ],
+      [
+       "📏",
+       "管理基準[かんりきじゅん]",
+       "standar pengawasan",
+       "Standar suhu tiap unit ditentukan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "注文[ちゅうもん]と品物[しなもの]の数[かず]を確認[かくにん]します。",
+       "Cocokkan barang dan jumlah dengan pesanan."
+      ],
+      [
+       "生[なま]の肉[にく]は、冷蔵庫[れいぞうこ]の一番下[いちばんした]に置[お]きます。",
+       "Daging mentah di rak paling bawah."
+      ],
+      [
+       "問題[もんだい]があれば、責任者[せきにんしゃ]に報告[ほうこく]します。",
+       "Ada masalah: lapor penanggung jawab."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menerima pengantaran",
+     "langkah": [
+      [
+       "品物[しなもの]と数[かず]を注文[ちゅうもん]と比[くら]べます。",
+       "Cocokkan dengan pesanan"
+      ],
+      [
+       "見[み]た目[め]、におい、ラベルを見[み]ます。",
+       "Cek tampilan, bau, label"
+      ],
+      [
+       "温度[おんど]を測[はか]ります。",
+       "Ukur suhu"
+      ],
+      [
+       "すぐ冷蔵庫[れいぞうこ]にしまいます。",
+       "Segera simpan"
+      ],
+      [
+       "日誌[にっし]に書[か]きます。",
+       "Catat di diari"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Membuka pintu kulkas lama",
+      "Mengecek suhu kulkas",
+      "Mengganti termometer"
+     ],
+     "benar": 1,
+     "jelas": "温度 = suhu.",
+     "jp": "冷蔵庫[れいぞうこ]の温度[おんど]を確認[かくにん]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kemasan ikan yang datang sobek. Lalu?",
+     "pilihan": [
+      "Kembalikan sesuai prosedur dan catat",
+      "Simpan saja",
+      "Buang tanpa lapor"
+     ],
+     "benar": 0,
+     "jelas": "Barang bermasalah dikembalikan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ikan merah yang tidak segar dapat mengandung?",
+     "pilihan": [
+      "ビタミン",
+      "うま味[あじ]",
+      "ヒスタミン"
+     ],
+     "benar": 2,
+     "jelas": "Histamin memicu reaksi alergi."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "温度[おんど]の記録[きろく]まで忘[わす]れませんでしたね。明日[あした]は洗[あら]い物[もの]と5Sです。",
+     "id": "Catatan suhu pun tidak lupa. Besok cuci alat dan 5S."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Bersihkan alat, 5S, sampah",
+   "sumber": "bab1.json §4 \"Pembersihan dan Disinfeksi Perkakas & Toilet\"; bab1.json §6 \"5S, Pembersihan Terjadwal, dan Pembuangan Sampah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は閉店[へいてん]前[まえ]の片付[かたづ]けです。道具[どうぐ]は使[つか]ったら、すぐ洗[あら]います。",
+     "id": "Hari ini beres-beres. Alat dicuci segera setelah dipakai."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🫧",
+       "洗浄[せんじょう]",
+       "mencuci/pembersihan",
+       "Bilas → detergen → bilas bersih."
+      ],
+      [
+       "🧴",
+       "消毒液[しょうどくえき]",
+       "cairan disinfektan",
+       "Disinfeksi setelah dicuci."
+      ],
+      [
+       "🧪",
+       "塩素系[えんそけい]",
+       "berklorin",
+       "Dipakai juga untuk kenop dan gagang toilet."
+      ],
+      [
+       "🍶",
+       "アルコール",
+       "alkohol",
+       "70% untuk talenan dan pisau."
+      ],
+      [
+       "🧻",
+       "ふきん",
+       "kain lap",
+       "Rendam air mendidih minimal 5 menit."
+      ],
+      [
+       "📐",
+       "整頓[せいとん]",
+       "menata rapi (seiton)",
+       "Tentukan tempat tiap benda."
+      ],
+      [
+       "🧹",
+       "清掃[せいそう]",
+       "membersihkan (seisou)",
+       "Bebas sampah dan kotoran."
+      ],
+      [
+       "✨",
+       "清潔[せいけつ]",
+       "sanitasi/bersih (seiketsu)",
+       "Hasil dari seiri, seiton, seisou."
+      ],
+      [
+       "🔁",
+       "習慣[しゅうかん]",
+       "kebiasaan (shuukan)",
+       "Pelihara dan ajarkan."
+      ],
+      [
+       "🗑️",
+       "生[なま]ごみ",
+       "sampah basah/sisa makanan",
+       "Di tempat khusus berpenutup."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "道具[どうぐ]は使[つか]い分[わ]けて、すぐ洗[あら]います。",
+       "Pisahkan alat menurut pemakaian, cuci segera."
+      ],
+      [
+       "トイレ掃除[そうじ]の時[とき]は、調理[ちょうり]と違[ちが]う服[ふく]と手袋[てぶくろ]を使[つか]います。",
+       "Bersihkan toilet dengan pakaian dan sarung tangan berbeda."
+      ],
+      [
+       "生[なま]ごみはふた付[つ]きの容器[ようき]に入[い]れます。",
+       "Sisa makanan di wadah berpenutup."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Mencuci talenan dan pisau",
+     "langkah": [
+      [
+       "水[みず]で汚[よご]れを流[なが]します。",
+       "Bilas noda"
+      ],
+      [
+       "洗剤[せんざい]で洗[あら]います。",
+       "Cuci dengan detergen"
+      ],
+      [
+       "洗剤[せんざい]をよく流[なが]します。",
+       "Bilas bersih"
+      ],
+      [
+       "熱湯[ねっとう]やアルコールで消毒[しょうどく]します。",
+       "Disinfeksi"
+      ],
+      [
+       "乾[かわ]かして、きれいな所[ところ]にしまいます。",
+       "Keringkan dan simpan"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Gosok talenan",
+     "ikon": "🫧",
+     "jp": "スポンジでまな板[いた]を洗[あら]います。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Membuang alat",
+      "Mengembalikan alat ke tempatnya",
+      "Membeli alat baru"
+     ],
+     "benar": 1,
+     "jelas": "整頓 = tata dan kembalikan.",
+     "jp": "道具[どうぐ]を元[もと]の場所[ばしょ]に戻[もど]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "\"整理\" dalam 5S artinya?",
+     "pilihan": [
+      "Pisahkan yang perlu dan tidak, buang yang tidak perlu",
+      "Menyapu lantai",
+      "Menyapa pelanggan"
+     ],
+     "benar": 0,
+     "jelas": "Seiri."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pembersihan dinding dan lampu termasuk jadwal?",
+     "pilihan": [
+      "Harian",
+      "Tiap jam",
+      "Bulanan"
+     ],
+     "benar": 2,
+     "jelas": "Harian: wastafel, lantai disapu; mingguan: kulkas."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "台所[だいどころ]が気持[きも]ちいいですね。明日[あした]はHACCPです。",
+     "id": "Dapurnya jadi enak dilihat. Besok HACCP."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "HACCP dan catatan",
+   "sumber": "bab1.json §7 \"Sistem Kebersihan Makanan Berbasis HACCP\"; bab1.json §8 \"Titik Pengawasan Lain & Catatan Kebersihan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]はHACCPです。温度[おんど]と時間[じかん]を管理[かんり]して、記録[きろく]します。",
+     "id": "Hari ini HACCP. Awasi suhu dan waktu, lalu catat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔥",
+       "危険温度帯[きけんおんどたい]",
+       "zona suhu berbahaya",
+       "10℃–60℃, bakteri cepat berbiak."
+      ],
+      [
+       "🎯",
+       "重要管理点[じゅうようかんりてん]",
+       "titik pengawasan penting (CCP)",
+       "Titik yang wajib diawasi."
+      ],
+      [
+       "🌡️",
+       "中心温度[ちゅうしんおんど]",
+       "suhu inti",
+       "Daging: 75℃ minimal 1 menit."
+      ],
+      [
+       "🧊",
+       "急速冷却[きゅうそくれいきゃく]",
+       "pendinginan kilat",
+       "Bagi ke wadah kecil atau pakai chiller."
+      ],
+      [
+       "♨️",
+       "再加熱[さいかねつ]",
+       "pemanasan ulang",
+       "Pastikan mendidih."
+      ],
+      [
+       "🍣",
+       "刺身[さしみ]",
+       "sashimi",
+       "Cuci baik dengan air mengalir."
+      ],
+      [
+       "🍛",
+       "カレー",
+       "kari",
+       "Kelompok 3: dimasak, didinginkan, dihangatkan ulang."
+      ],
+      [
+       "🥚",
+       "卵[たまご]",
+       "telur",
+       "Masak sampai inti 70℃ minimal 1 menit."
+      ],
+      [
+       "🫀",
+       "レバー",
+       "hati (sapi/babi)",
+       "Tidak boleh dimakan mentah."
+      ],
+      [
+       "🔩",
+       "異物[いぶつ]",
+       "benda asing",
+       "Logam, plastik, rambut, serangga."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "料理[りょうり]を危険[きけん]温度帯[おんどたい]に長[なが]く置[お]かないでください。",
+       "Jangan biarkan makanan lama di zona bahaya."
+      ],
+      [
+       "レバーは生[なま]で出[だ]してはいけません。",
+       "Hati tidak boleh disajikan mentah."
+      ],
+      [
+       "問題[もんだい]は日誌[にっし]に書[か]きます。",
+       "Masalah ditulis di diari."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Kari untuk besok",
+     "langkah": [
+      [
+       "カレーを十分[じゅうぶん]に加熱[かねつ]します。",
+       "Masak matang"
+      ],
+      [
+       "小[ちい]さい容器[ようき]に分[わ]けます。",
+       "Bagi wadah kecil"
+      ],
+      [
+       "急速[きゅうそく]に冷[ひ]やして冷蔵庫[れいぞうこ]に入[い]れます。",
+       "Dinginkan kilat"
+      ],
+      [
+       "出[だ]す前[まえ]に沸騰[ふっとう]するまで温[あたた]めます。",
+       "Hangatkan ulang sampai mendidih"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Mengukur berat daging",
+      "Memotong daging",
+      "Mengukur suhu inti daging"
+     ],
+     "benar": 2,
+     "jelas": "中心温度 = suhu inti.",
+     "jp": "肉[にく]の中心[ちゅうしん]温度[おんど]を測[はか]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Hidangan mana termasuk kelompok 1 (dingin tanpa pemanasan)?",
+     "pilihan": [
+      "から揚[あ]げ",
+      "刺身[さしみ]",
+      "カレー"
+     ],
+     "benar": 1,
+     "jelas": "Sashimi, tahu dingin, salad."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Parasit Anisakis dicegah dengan?",
+     "pilihan": [
+      "Beku minimal 24 jam di −20℃ ke bawah",
+      "Disimpan di suhu ruang",
+      "Diberi sedikit garam"
+     ],
+     "benar": 0,
+     "jelas": "Atau masak."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "記録[きろく]がきちんとしています。明日[あした]は調理[ちょうり]道具[どうぐ]です。",
+     "id": "Catatanmu rapi. Besok alat dapur."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Alat dapur",
+   "sumber": "bab2.json §5 \"Perlengkapan, Perkakas, dan Alat Ukur Dapur\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は調理[ちょうり]道具[どうぐ]の名前[なまえ]です。「はかりを取[と]って」と言[い]われたら、すぐ動[うご]けますか。",
+     "id": "Hari ini nama alat dapur. Kalau diminta \"ambil timbangan\", bisa langsung gerak?"
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍲",
+       "鍋[なべ]",
+       "panci",
+       "Untuk merebus."
+      ],
+      [
+       "🍳",
+       "フライパン",
+       "wajan penggorengan",
+       "Wajan penggorengan."
+      ],
+      [
+       "🍚",
+       "炊飯器[すいはんき]",
+       "penanak nasi",
+       "Penanak nasi."
+      ],
+      [
+       "⚖️",
+       "はかり",
+       "timbangan",
+       "Timbangan digital atau analog."
+      ],
+      [
+       "⏲️",
+       "タイマー",
+       "timer",
+       "Timer dapur."
+      ],
+      [
+       "🔌",
+       "コンセント",
+       "stop kontak",
+       "Jangan disentuh dengan tangan basah."
+      ],
+      [
+       "🔥",
+       "火事[かじ]",
+       "kebakaran",
+       "Jangan tinggalkan kompor menyala."
+      ],
+      [
+       "🍤",
+       "揚[あ]げ鍋[なべ]（てんぷら鍋[なべ]）",
+       "wajan penggorengan (tempura)",
+       "Untuk menggoreng; jangan ditinggal."
+      ],
+      [
+       "🥚",
+       "泡[あわ]だて",
+       "pengocok/mengocok busa",
+       "Pengocok telur."
+      ],
+      [
+       "🛡️",
+       "安全装置[あんぜんそうち]",
+       "pengaman",
+       "Pakai pengaman saat mencuci alat berpisau."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "電気[でんき]の道具[どうぐ]は、ぬれた手[て]で触[さわ]らないでください。",
+       "Alat listrik jangan disentuh tangan basah."
+      ],
+      [
+       "揚[あ]げている時[とき]は、離[はな]れないでください。",
+       "Jangan tinggalkan saat menggoreng."
+      ],
+      [
+       "洗[あら]う前[まえ]に、電源[でんげん]を切[き]ってプラグを抜[ぬ]きます。",
+       "Sebelum dicuci, matikan dan cabut."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Memasak nasi dengan aman",
+     "langkah": [
+      [
+       "米[こめ]をはかりで量[はか]ります。",
+       "Timbang beras"
+      ],
+      [
+       "米[こめ]を洗[あら]います。",
+       "Cuci beras"
+      ],
+      [
+       "炊飯器[すいはんき]に入[い]れて、水[みず]を足[た]します。",
+       "Masukkan dan tambah air"
+      ],
+      [
+       "乾[かわ]いた手[て]でプラグを入[い]れて、炊[た]きます。",
+       "Colok dengan tangan kering"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Panci",
+      "Timer",
+      "Timbangan"
+     ],
+     "benar": 2,
+     "jelas": "はかり = timbangan.",
+     "jp": "はかりを持[も]ってきてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Alat untuk mengukur suhu permukaan?",
+     "pilihan": [
+      "Higrometer",
+      "Termometer inframerah",
+      "Timer"
+     ],
+     "benar": 1,
+     "jelas": "Higrometer untuk kelembapan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pisau untuk keperluan serbaguna disebut?",
+     "pilihan": [
+      "さんとく包丁[ぼうちょう]",
+      "刺身[さしみ]包丁[ぼうちょう]",
+      "パン切[き]り包丁[ぼうちょう]"
+     ],
+     "benar": 0,
+     "jelas": "Santoku = serbaguna."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "道具[どうぐ]の場所[ばしょ]も覚[おぼ]えましたね。明日[あした]は安全[あんぜん]と火事[かじ]です。",
+     "id": "Letak alat juga sudah hafal. Besok keselamatan dan api."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Keselamatan dapur dan api",
+   "sumber": "bab2.json §6 \"Keamanan dan Keselamatan Kerja di Dapur\"; bab2.json §7 \"Pencegahan dan Pemadaman Kebakaran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は安全[あんぜん]です。忙[いそが]しくても、「大丈夫[だいじょうぶ]だろう」と思[おも]わないでください。",
+     "id": "Hari ini keselamatan. Sesibuk apa pun, jangan pikir \"mestinya aman\"."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🦺",
+       "安全[あんぜん]",
+       "keselamatan",
+       "Semua staf menjalankan prosedur."
+      ],
+      [
+       "🤕",
+       "怪我[けが]",
+       "cedera",
+       "Contoh: jari tersayat karena tidak konsentrasi."
+      ],
+      [
+       "🔥",
+       "火傷[やけど]",
+       "luka bakar",
+       "Isi panci cairan maksimal 80%."
+      ],
+      [
+       "🤸",
+       "転倒[てんとう]",
+       "terjatuh",
+       "Lantai dapur selalu kering."
+      ],
+      [
+       "📦",
+       "重[おも]い物[もの]",
+       "benda berat",
+       "Jangan lebih 35–40% berat badan; jongkok, punggung lurus."
+      ],
+      [
+       "🥓",
+       "スライサー",
+       "pengiris",
+       "Dipakai hanya setelah pelatihan."
+      ],
+      [
+       "🔌",
+       "プラグ",
+       "steker",
+       "Pegang kepala steker saat mencabut."
+      ],
+      [
+       "👉",
+       "指差呼称[しさこしょう]",
+       "menunjuk dan menyerukan",
+       "Tunjuk dan serukan untuk memastikan."
+      ],
+      [
+       "🚒",
+       "火災[かさい]",
+       "kebakaran",
+       "Api sampai langit-langit: segera evakuasi."
+      ],
+      [
+       "🧯",
+       "消火器[しょうかき]",
+       "alat pemadam",
+       "Tarik pin, arahkan, remas tuas."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "包丁[ほうちょう]を持[も]って歩[ある]く時[とき]は、「包丁[ほうちょう]が通[とお]ります」と言[い]います。",
+       "Saat membawa pisau, beri peringatan."
+      ],
+      [
+       "床[ゆか]はいつも乾[かわ]かしておきます。",
+       "Lantai selalu kering."
+      ],
+      [
+       "火[ひ]をつけたまま、台所[だいどころ]を離[はな]れないでください。",
+       "Jangan tinggalkan dapur saat api menyala."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Memakai alat pemadam",
+     "langkah": [
+      [
+       "安全[あんぜん]ピンを抜[ぬ]きます。",
+       "Tarik pin"
+      ],
+      [
+       "ホースを火元[ひもと]に向[む]けます。",
+       "Arahkan selang ke sumber api"
+      ],
+      [
+       "レバーを握[にぎ]ります。",
+       "Remas tuas"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Angkat karung dengan benar",
+     "ikon": "📦",
+     "jp": "しゃがんで、背中[せなか]をまっすぐにして持[も]ちます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Menyalakan kompor",
+      "Memindahkan pemadam ke gudang",
+      "Memastikan letak alat pemadam"
+     ],
+     "benar": 2,
+     "jelas": "消火器 = alat pemadam.",
+     "jp": "消火器[しょうかき]の場所[ばしょ]を確認[かくにん]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Troli di turunan bagaimana?",
+     "pilihan": [
+      "Didorong kencang",
+      "Ditarik perlahan",
+      "Dilepas"
+     ],
+     "benar": 1,
+     "jelas": "Biasanya didorong; di turunan ditarik."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Alkohol semprot dekat api?",
+     "pilihan": [
+      "Jauhkan, mudah terbakar",
+      "Aman saja",
+      "Bagus untuk menyalakan api"
+     ],
+     "benar": 0,
+     "jelas": "Mudah terbakar."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "今日[きょう]は怪我[けが]なしです。明日[あした]は肉[にく]の部位[ぶい]です。",
+     "id": "Hari ini tanpa cedera. Besok potongan daging."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Daging dan potongannya",
+   "sumber": "bab2.json §1 \"Jenis Daging dan Potongannya\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は肉[にく]です。部位[ぶい]によって合[あ]う料理[りょうり]が違[ちが]います。",
+     "id": "Hari ini daging. Tiap potongan cocok untuk masakan berbeda."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🐄",
+       "牛肉[ぎゅうにく]",
+       "daging sapi",
+       "Has luar dan iga: steak."
+      ],
+      [
+       "🐖",
+       "豚肉[ぶたにく]",
+       "daging babi",
+       "Loin: cutlet, buta-shabu."
+      ],
+      [
+       "🐔",
+       "鶏肉[とりにく]",
+       "daging ayam",
+       "Paha: kara-age, teriyaki."
+      ],
+      [
+       "🥩",
+       "ヒレ",
+       "has dalam (hire)",
+       "Halus, lembut, lemak rendah."
+      ],
+      [
+       "🍗",
+       "もも",
+       "paha/kapsim",
+       "Paha ayam: kaya rasa, lebih liat."
+      ],
+      [
+       "🤍",
+       "ささみ",
+       "dada bagian bawah ayam",
+       "Lemak terendah pada ayam."
+      ],
+      [
+       "🪽",
+       "手羽[てば]",
+       "sayap ayam",
+       "Kaya kolagen: kara-age, yakitori."
+      ],
+      [
+       "🍽️",
+       "ステーキ",
+       "steak",
+       "Pakai iga, has luar, atau filet."
+      ],
+      [
+       "🗓️",
+       "旬[しゅん]",
+       "sedang musim",
+       "Saat bahan paling segar dan enak."
+      ],
+      [
+       "🥒",
+       "きゅうり",
+       "timun Jepang",
+       "Sayur musim panas."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "生[なま]の肉[にく]は別[べつ]のまな板[いた]で切[き]ります。",
+       "Daging mentah di talenan terpisah."
+      ],
+      [
+       "肉[にく]は中[なか]までよく焼[や]きます。",
+       "Daging dimasak sampai dalam."
+      ],
+      [
+       "冷蔵庫[れいぞうこ]から出[だ]した肉[にく]は、すぐ下[した]ごしらえします。",
+       "Daging dari kulkas segera dikerjakan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Siapkan pesanan steak",
+     "langkah": [
+      [
+       "冷蔵庫[れいぞうこ]からサーロインを出[だ]します。",
+       "Keluarkan has luar"
+      ],
+      [
+       "すぐ下[した]ごしらえします。",
+       "Segera siapkan"
+      ],
+      [
+       "焼[や]きます。",
+       "Panggang"
+      ],
+      [
+       "まな板[いた]と包丁[ほうちょう]を消毒[しょうどく]します。",
+       "Disinfeksi alat"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Sayap ayam",
+      "Dada ayam",
+      "Has dalam sapi"
+     ],
+     "benar": 0,
+     "jelas": "手羽 = sayap.",
+     "jp": "手羽[てば]を持[も]ってきてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Potongan sengkel sapi yang keras cocok untuk?",
+     "pilihan": [
+      "Sashimi",
+      "Digoreng sebentar",
+      "Direbus lama untuk kari"
+     ],
+     "benar": 2,
+     "jelas": "Kolagen larut saat digodok lama."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Potongan babi yang berlemak, bila bertulang disebut spare ribs?",
+     "pilihan": [
+      "ヒレ",
+      "バラ",
+      "ロース"
+     ],
+     "benar": 1,
+     "jelas": "Samcan = bara."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "部位[ぶい]を間違[まちが]えませんでした。明日[あした]は魚[さかな]と野菜[やさい]です。",
+     "id": "Tidak salah potongan. Besok ikan dan sayur."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Ikan, sayur, buah musiman",
+   "sumber": "bab2.json §2 \"Hidangan Laut, Sayuran, Buah dan Musimnya\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は季節[きせつ]の食材[しょくざい]です。お客様[きゃくさま]に旬[しゅん]を説明[せつめい]できるといいですね。",
+     "id": "Hari ini bahan musiman. Bagus kalau bisa menjelaskan yang sedang musim."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🐟",
+       "魚[さかな]",
+       "ikan",
+       "Sirip, insang, tulang: kenali bagiannya."
+      ],
+      [
+       "⚪",
+       "大根[だいこん]",
+       "lobak putih",
+       "Lobak putih: musim dingin."
+      ],
+      [
+       "🥕",
+       "人参[にんじん]",
+       "wortel",
+       "Sayuran umbi."
+      ],
+      [
+       "🥬",
+       "白菜[はくさい]",
+       "sawi putih",
+       "Sayuran daun, musim dingin."
+      ],
+      [
+       "🧅",
+       "玉[たま]ねぎ",
+       "bawang bombay",
+       "Sayuran batang/daun."
+      ],
+      [
+       "🌿",
+       "ほうれん草[そう]",
+       "bayam Jepang",
+       "Sayuran daun."
+      ],
+      [
+       "🧺",
+       "下処理[したしょり]",
+       "persiapan dasar",
+       "Keluarkan secukupnya, bilas, potong, bumbui."
+      ],
+      [
+       "💧",
+       "解凍[かいとう]",
+       "defrost/mencairkan",
+       "Lewat kulkas atau air mengalir."
+      ],
+      [
+       "⭕",
+       "輪切[わぎ]り",
+       "potong bundar (wagiri)",
+       "Potongan bundar."
+      ],
+      [
+       "🌓",
+       "半月切[はんげつぎ]り",
+       "potong setengah bulan",
+       "Potongan setengah lingkaran."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "必要[ひつよう]な分[ぶん]だけ冷蔵庫[れいぞうこ]から出[だ]します。",
+       "Keluarkan hanya sejumlah yang perlu."
+      ],
+      [
+       "解凍[かいとう]は冷蔵庫[れいぞうこ]か流水[りゅうすい]でします。",
+       "Cairkan di kulkas atau air mengalir."
+      ],
+      [
+       "下処理[したしょり]と盛[も]り付[つ]けは同[おな]じ場所[ばしょ]でしないでください。",
+       "Persiapan dan penyajian jangan di tempat yang sama."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Ikan filet tiga bagian",
+     "langkah": [
+      [
+       "頭[あたま]と内臓[ないぞう]を取[と]ります。",
+       "Buang kepala dan isi perut"
+      ],
+      [
+       "中骨[なかぼね]に沿[そ]って片身[かたみ]を切[き]ります。",
+       "Potong satu sisi mengikuti tulang"
+      ],
+      [
+       "もう一方[いっぽう]の片身[かたみ]を切[き]ります。",
+       "Potong sisi lain"
+      ],
+      [
+       "右身[みぎみ]、左身[ひだりみ]、中骨[なかぼね]に分[わ]かれます。",
+       "Jadi tiga bagian"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Memotong lobak bundar",
+      "Memarut wortel",
+      "Mencincang lobak"
+     ],
+     "benar": 0,
+     "jelas": "輪切り = potong bundar.",
+     "jp": "大根[だいこん]を輪切[わぎ]りにしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ikan yang sedang musim di musim gugur?",
+     "pilihan": [
+      "ふぐ",
+      "あゆ",
+      "さんま"
+     ],
+     "benar": 2,
+     "jelas": "Gugur: cakalang, salmon, sauri, saba."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apel dicegah berubah warna dengan direndam?",
+     "pilihan": [
+      "Minyak",
+      "Air garam",
+      "Air panas"
+     ],
+     "benar": 1,
+     "jelas": "Umbi: air; akar teratai: air cuka."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "旬[しゅん]の話[はなし]が上手[じょうず]です。明日[あした]は包丁[ほうちょう]を使[つか]います。",
+     "id": "Ceritamu soal musim bagus. Besok memakai pisau."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Potong sayur",
+   "sumber": "bab2.json §3 \"Dasar Persiapan: Tujuan, Pemotongan Sayuran, dan Ikan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は切[き]り方[かた]です。指[ゆび]を切[き]らないように、集中[しゅうちゅう]してください。",
+     "id": "Hari ini teknik potong. Konsentrasi supaya jari tidak tersayat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍃",
+       "いちょう切[ぎ]り",
+       "potong seperempat (ginkgo)",
+       "Seperempat lingkaran seperti daun ginkgo."
+      ],
+      [
+       "🔥",
+       "千切[せんぎ]り",
+       "potong korek api",
+       "Seperti korek api."
+      ],
+      [
+       "🔸",
+       "みじん切[ぎ]り",
+       "cincang halus",
+       "Cincang halus."
+      ],
+      [
+       "🐠",
+       "三枚[さんまい]おろし",
+       "filet tiga bagian",
+       "Sering untuk sashimi."
+      ],
+      [
+       "🍚",
+       "炊[た]く",
+       "menanak (nasi)",
+       "Beras: minimal 20 menit pada ≥98℃."
+      ],
+      [
+       "🫕",
+       "茹[ゆ]でる",
+       "merebus",
+       "Rendam dalam air mendidih."
+      ],
+      [
+       "🍤",
+       "揚[あ]げる",
+       "menggoreng",
+       "Minyak ±180℃."
+      ],
+      [
+       "🥘",
+       "炒[いた]める",
+       "menumis",
+       "Suhu tinggi, sebentar."
+      ],
+      [
+       "🍲",
+       "煮[に]る",
+       "merebus perlahan",
+       "Dalam kaldu berbumbu."
+      ],
+      [
+       "🔥",
+       "焼[や]く",
+       "memanggang",
+       "Di atas api atau oven."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "切[き]る時[とき]は、集中[しゅうちゅう]します。",
+       "Saat memotong, konsentrasi."
+      ],
+      [
+       "包丁[ほうちょう]を台[だい]に置[お]いたままにしないでください。",
+       "Jangan tinggalkan pisau di meja."
+      ],
+      [
+       "野菜[やさい]は料理[りょうり]に合[あ]う大[おお]きさに切[き]ります。",
+       "Potong sesuai masakan."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Potong korek api",
+     "ikon": "🔪",
+     "jp": "大根[だいこん]を千切[せんぎ]りにします。",
+     "kali": 5
+    },
+    {
+     "t": "urut",
+     "judul": "Dari kulkas sampai wajan",
+     "langkah": [
+      [
+       "必要[ひつよう]な野菜[やさい]を出[だ]します。",
+       "Keluarkan sayur"
+      ],
+      [
+       "よく洗[あら]います。",
+       "Cuci"
+      ],
+      [
+       "切[き]ります。",
+       "Potong"
+      ],
+      [
+       "強火[つよび]で短[みじか]く炒[いた]めます。",
+       "Tumis api besar sebentar"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Mencincang halus bawang bombay",
+      "Memotong bundar",
+      "Merebus utuh"
+     ],
+     "benar": 0,
+     "jelas": "みじん切り = cincang halus.",
+     "jp": "玉[たま]ねぎをみじん切[ぎ]りにしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Wajan kurang panas saat menumis, hasilnya?",
+     "pilihan": [
+      "Lebih renyah",
+      "Tidak ada bedanya",
+      "Tekstur tidak merata"
+     ],
+     "benar": 2,
+     "jelas": "Jangan kebanyakan bahan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Natrium bikarbonat saat merebus membuat?",
+     "pilihan": [
+      "Putih cerah",
+      "Hijau sayur lebih jelas",
+      "Makanan lebih asin"
+     ],
+     "benar": 1,
+     "jelas": "Cuka: putih cerah."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "指[ゆび]は十本[じゅっぽん]ありますね。よかった。明日[あした]は加熱[かねつ]と非加熱[ひかねつ]です。",
+     "id": "Jarimu masih sepuluh, syukurlah. Besok masak dengan dan tanpa panas."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Memasak dengan dan tanpa panas",
+   "sumber": "bab2.json §4 \"Metode Memasak: dengan Panas dan tanpa Panas\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は蒸[む]し物[もの]と和[あ]え物[もの]です。加熱[かねつ]しない料理[りょうり]は特[とく]に注意[ちゅうい]します。",
+     "id": "Hari ini kukusan dan aduk saus. Masakan tanpa panas perlu ekstra hati-hati."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "♨️",
+       "蒸[む]す",
+       "mengukus",
+       "Uap air; bentuk tetap, contoh chawanmushi."
+      ],
+      [
+       "🥗",
+       "和[あ]える",
+       "mengaduk dengan saus",
+       "Mutu cepat turun."
+      ],
+      [
+       "🔌",
+       "IHレンジ",
+       "kompor induksi (IH)",
+       "Kompor listrik."
+      ],
+      [
+       "🍙",
+       "おにぎり",
+       "nasi kepal (onigiri)",
+       "Tidak dipanaskan lagi: cuci tangan, pakai sarung tangan."
+      ],
+      [
+       "🫕",
+       "回転釜[かいてんがま]",
+       "kuali putar (tilting kettle)",
+       "Untuk tumis/rebus jumlah besar."
+      ],
+      [
+       "🔥",
+       "ガスレンジ",
+       "kompor gas",
+       "Kompor gas."
+      ],
+      [
+       "🥞",
+       "グリドル",
+       "papan pemanggang (griddle)",
+       "Panggang dan tumis di pelat."
+      ],
+      [
+       "🫧",
+       "小型洗浄機[こがたせんじょうき]",
+       "pencuci piring kecil",
+       "Mencuci piring."
+      ],
+      [
+       "🔄",
+       "コンベアタイプ洗浄機[せんじょうき]",
+       "pencuci piring ban berjalan",
+       "Piring berjalan di ban."
+      ],
+      [
+       "🔆",
+       "殺菌庫[さっきんこ]",
+       "pensteril",
+       "Sinar UV dan udara panas."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "おにぎりは使[つか]い捨[す]て手袋[てぶくろ]をして作[つく]ります。",
+       "Onigiri dibuat dengan sarung tangan sekali pakai."
+      ],
+      [
+       "和[あ]え物[もの]は早[はや]く食[た]べてもらいます。",
+       "Hidangan aduk segera disajikan."
+      ],
+      [
+       "火[ひ]を使[つか]う時[とき]は、そばを離[はな]れないでください。",
+       "Saat pakai api jangan beranjak."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Membuat onigiri",
+     "langkah": [
+      [
+       "手[て]をよく洗[あら]います。",
+       "Cuci tangan"
+      ],
+      [
+       "使[つか]い捨[す]て手袋[てぶくろ]をします。",
+       "Pakai sarung tangan"
+      ],
+      [
+       "ご飯[はん]を握[にぎ]ります。",
+       "Bentuk nasi"
+      ],
+      [
+       "すぐ提供[ていきょう]します。",
+       "Segera sajikan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Menggoreng chawanmushi",
+      "Mengukus chawanmushi",
+      "Membekukannya"
+     ],
+     "benar": 1,
+     "jelas": "蒸す = mengukus.",
+     "jp": "茶[ちゃ]わん蒸[む]しを蒸[む]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Acar yang diaduk, apa risikonya?",
+     "pilihan": [
+      "Cairan bahan mengencerkan cuka sehingga bakteri berbiak",
+      "Jadi terlalu panas",
+      "Tidak ada risiko"
+     ],
+     "benar": 0,
+     "jelas": "Mutu aemono cepat turun."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Memanggang langsung di atas api disebut?",
+     "pilihan": [
+      "間接焼[かんせつや]き",
+      "蒸[む]し焼[や]き",
+      "直火焼[じかびや]き"
+     ],
+     "benar": 2,
+     "jelas": "Tidak langsung: pelat/wajan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "厨房[ちゅうぼう]はもう大丈夫[だいじょうぶ]ですね。明日[あした]はホールに出[で]ましょう。",
+     "id": "Dapur sudah aman di tanganmu. Besok keluar ke ruang makan."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Omotenashi dan salam",
+   "sumber": "bab3.json §1 \"Omotenashi dan Kepuasan Pelanggan (QSCA)\"; bab3.json §2 \"Dasar Kinerja: Sapaan, Penampilan, Postur, Membungkuk, Baki\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]からホールです。まず笑顔[えがお]と挨拶[あいさつ]。緊張[きんちょう]していても大丈夫[だいじょうぶ]ですよ。",
+     "id": "Mulai hari ini di ruang makan. Senyum dan sapa dulu. Tegang tidak apa."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌸",
+       "おもてなし",
+       "keramahtamahan (omotenashi)",
+       "Keramahtamahan khas Jepang."
+      ],
+      [
+       "🤵",
+       "接客[せっきゃく]",
+       "melayani pelanggan",
+       "Latih pola dasar setiap hari."
+      ],
+      [
+       "🙇",
+       "お客様[きゃくさま]",
+       "pelanggan (hormat)",
+       "Sebutan hormat untuk pelanggan."
+      ],
+      [
+       "🔁",
+       "常連客[じょうれんきゃく]",
+       "pelanggan tetap",
+       "Terus kembali karena puas."
+      ],
+      [
+       "😊",
+       "顧客満足[こきゃくまんぞく]",
+       "kepuasan pelanggan (CS)",
+       "Selisih harapan dan pengalaman."
+      ],
+      [
+       "😠",
+       "苦情[くじょう]",
+       "keluhan",
+       "Muncul bila harapan lebih besar dari pengalaman."
+      ],
+      [
+       "✨",
+       "清潔感[せいけつかん]",
+       "kesan bersih",
+       "Seragam bersih, kuku pendek, tanpa perhiasan."
+      ],
+      [
+       "🕯️",
+       "雰囲気[ふんいき]",
+       "suasana",
+       "Suhu, musik, pencahayaan."
+      ],
+      [
+       "👋",
+       "挨拶[あいさつ]",
+       "sapaan",
+       "Sapa lebih dulu, ceria."
+      ],
+      [
+       "🙂",
+       "笑顔[えがお]",
+       "senyum",
+       "Mata, mulut, dan perasaan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お客様[きゃくさま]より先[さき]に挨拶[あいさつ]します。",
+       "Sapa lebih dulu."
+      ],
+      [
+       "腕[うで]を組[く]んだり、ポケットに手[て]を入[い]れたりしないでください。",
+       "Jangan lipat tangan atau masukkan ke saku."
+      ],
+      [
+       "通路[つうろ]では、お客様[きゃくさま]を先[さき]に通[とお]します。",
+       "Persilakan pelanggan lewat dulu."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tiga jenis membungkuk dari ringan ke dalam",
+     "langkah": [
+      [
+       "会釈[えしゃく]（十五度[じゅうごど]）",
+       "Eshaku"
+      ],
+      [
+       "敬礼[けいれい]（三十度[さんじゅうど]）",
+       "Keirei"
+      ],
+      [
+       "最敬礼[さいけいれい]（四十五度[よんじゅうごど]）",
+       "Saikeirei"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Latih ojigi dengan senyum",
+     "ikon": "🙇",
+     "jp": "笑顔[えがお]で「いらっしゃいませ」と言[い]います。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Menunggu disapa dulu",
+      "Menyapa pelanggan dengan senyum",
+      "Menatap pelanggan lama"
+     ],
+     "benar": 1,
+     "jelas": "笑顔 = senyum.",
+     "jp": "お客様[きゃくさま]に笑顔[えがお]で挨拶[あいさつ]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa arti Q dalam QSCA?",
+     "pilihan": [
+      "Quality",
+      "Quick",
+      "Question"
+     ],
+     "benar": 0,
+     "jelas": "Quality, Service, Cleanliness, Atmosphere."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Harapan lebih besar daripada pengalaman, hasilnya?",
+     "pilihan": [
+      "Sangat terkesan",
+      "Biasa saja",
+      "Tidak puas, bisa jadi keluhan"
+     ],
+     "benar": 2,
+     "jelas": "Harapan > pengalaman."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "いい笑顔[えがお]でした。明日[あした]は食事[しょくじ]のマナーです。",
+     "id": "Senyummu bagus. Besok etiket makan."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Etiket makan",
+   "sumber": "bab3.json §3 \"Etiket Bersantap: Jepang, Barat, Tiongkok\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]はテーブルマナーです。和食[わしょく]、洋食[ようしょく]、中華[ちゅうか]で違[ちが]います。",
+     "id": "Hari ini etiket meja. Berbeda antara Jepang, Barat, Tiongkok."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🥢",
+       "箸[はし]",
+       "sumpit",
+       "Hanya sumpit atas yang digerakkan."
+      ],
+      [
+       "🍱",
+       "一汁三菜[いちじゅうさんさい]",
+       "satu sup tiga lauk",
+       "Nasi kiri, sup kanan, acar tengah."
+      ],
+      [
+       "⬆️",
+       "上座[かみざ]",
+       "tempat kehormatan",
+       "Untuk yang tertua/jabatan tertinggi."
+      ],
+      [
+       "⬇️",
+       "下座[しもざ]",
+       "tempat biasa",
+       "Untuk penjamu."
+      ],
+      [
+       "🍣",
+       "会席料理[かいせきりょうり]",
+       "hidangan kaiseki",
+       "Pembuka sampai buah, berurutan."
+      ],
+      [
+       "🔪",
+       "ナイフ",
+       "pisau makan",
+       "Di kanan, mata ke dalam."
+      ],
+      [
+       "🍴",
+       "フォーク",
+       "garpu",
+       "Di kiri."
+      ],
+      [
+       "⭕",
+       "円卓[えんたく]",
+       "meja bundar",
+       "Tempat terjauh dari pintu = kehormatan."
+      ],
+      [
+       "🦮",
+       "補助犬[ほじょけん]",
+       "anjing asisten",
+       "Restoran wajib menerimanya."
+      ],
+      [
+       "🦽",
+       "車椅子[くるまいす]",
+       "kursi roda",
+       "Berlutut agar sejajar pandangan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ご飯[はん]は左[ひだり]、汁物[しるもの]は右[みぎ]に置[お]きます。",
+       "Nasi kiri, sup kanan."
+      ],
+      [
+       "料理[りょうり]は左[ひだり]から、飲[の]み物[もの]は右[みぎ]から出[だ]します。",
+       "Barat: hidangan dari kiri, minuman dari kanan."
+      ],
+      [
+       "ナイフが落[お]ちたら、すぐ取[と]り替[か]えます。お客様[きゃくさま]に拾[ひろ]わせません。",
+       "Pisau jatuh: ganti, jangan pelanggan ambil."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menata ichiju sansai",
+     "langkah": [
+      [
+       "左[ひだり]にご飯[はん]を置[お]きます。",
+       "Nasi di kiri"
+      ],
+      [
+       "右[みぎ]に汁物[しるもの]を置[お]きます。",
+       "Sup di kanan"
+      ],
+      [
+       "真[ま]ん中[なか]に漬物[つけもの]を置[お]きます。",
+       "Acar di tengah"
+      ],
+      [
+       "右上[みぎうえ]に主菜[しゅさい]を置[お]きます。",
+       "Lauk utama kanan atas"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Mengambil sumpit bekas",
+      "Membawakan garpu baru",
+      "Memungut garpu lalu mengembalikannya"
+     ],
+     "benar": 1,
+     "jelas": "新しい = baru.",
+     "jp": "新[あたら]しいフォークをお持[も]ちしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pisau dan garpu sejajar diagonal artinya?",
+     "pilihan": [
+      "Selesai makan",
+      "Masih makan",
+      "Minta tambah"
+     ],
+     "benar": 0,
+     "jelas": "Posisi 8:20 = masih makan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Meja putar restoran Tiongkok diputar ke arah?",
+     "pilihan": [
+      "Berlawanan jarum jam",
+      "Bebas",
+      "Searah jarum jam"
+     ],
+     "benar": 2,
+     "jelas": "Sumpit dan gelas tidak ditaruh di meja putar."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "上座[かみざ]の案内[あんない]も正[ただ]しかったです。明日[あした]は配膳[はいぜん]です。",
+     "id": "Arahan tempat kehormatanmu benar. Besok antar pesanan."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Antar pesanan dan tamu khusus",
+   "sumber": "bab3.json §4 \"Membantu Pelanggan yang Membutuhkan, Penyajian Cepat, Bungkus\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は料理[りょうり]を運[はこ]びます。お客様[きゃくさま]一人[ひとり]ひとりに気[き]を配[くば]ってください。",
+     "id": "Hari ini mengantar hidangan. Perhatikan tiap pelanggan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👵",
+       "高齢者[こうれいしゃ]",
+       "lansia",
+       "Ingatkan barang bawaan; hitung uang dengan jelas."
+      ],
+      [
+       "🥡",
+       "持[も]ち帰[かえ]り",
+       "bungkus/take-out",
+       "Beri informasi suhu dan batas waktu."
+      ],
+      [
+       "🍲",
+       "残[のこ]り物[もの]",
+       "sisa makanan",
+       "Ikuti kebijakan restoran."
+      ],
+      [
+       "💗",
+       "配慮[はいりょ]",
+       "perhatian/pertimbangan",
+       "Kebutuhan tiap orang berbeda."
+      ],
+      [
+       "🧭",
+       "案内[あんない]",
+       "memandu",
+       "Pandu ke tempat yang sesuai."
+      ],
+      [
+       "❤️",
+       "ヘルプマーク",
+       "tanda bantuan",
+       "Tanda orang yang perlu bantuan."
+      ],
+      [
+       "🍤",
+       "揚[あ]げ物[もの]",
+       "gorengan",
+       "Sajikan panas."
+      ],
+      [
+       "🥗",
+       "オードブル",
+       "hidangan pembuka (hors d'oeuvre)",
+       "Hidangan pembuka."
+      ],
+      [
+       "🐟",
+       "お造[つく]り",
+       "sashimi (hidangan)",
+       "Sajikan dingin."
+      ],
+      [
+       "💳",
+       "会計[かいけい]",
+       "pembayaran/tagihan",
+       "Untuk lansia, sebut angka dengan jelas."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "料理[りょうり]は早[はや]くお出[だ]しします。",
+       "Sajikan segera."
+      ],
+      [
+       "どのぐらい手伝[てつだ]いが必要[ひつよう]か、決[き]めつけないでください。",
+       "Jangan menduga seberapa bantuan dibutuhkan."
+      ],
+      [
+       "持[も]ち帰[かえ]りができない時[とき]は、理由[りゆう]を伝[つた]えます。",
+       "Bila tak bisa dibungkus, jelaskan alasannya."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Mengantar dengan baki",
+     "langkah": [
+      [
+       "利[き]き手[て]でない手[て]のひらでお盆[ぼん]を支[ささ]えます。",
+       "Sangga baki tangan non-dominan"
+      ],
+      [
+       "重[おも]い物[もの]から手前[てまえ]にのせます。",
+       "Terberat dulu, sisi dekat"
+      ],
+      [
+       "お客様[きゃくさま]のところへ運[はこ]びます。",
+       "Bawa ke pelanggan"
+      ],
+      [
+       "料理[りょうり]をお客様[きゃくさま]の方[ほう]に向[む]けて出[だ]します。",
+       "Hadapkan ke pelanggan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Menolak tamu kursi roda",
+      "Menyuruhnya menunggu di luar",
+      "Memandu tamu kursi roda ke meja dalam"
+     ],
+     "benar": 2,
+     "jelas": "案内 = memandu.",
+     "jp": "車椅子[くるまいす]のお客様[きゃくさま]を奥[おく]の席[せき]へ案内[あんない]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Makanan sebaiknya dimakan dalam berapa lama setelah disiapkan?",
+     "pilihan": [
+      "12 jam",
+      "2 jam",
+      "2 hari"
+     ],
+     "benar": 1,
+     "jelas": "Aturan praktis."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu datang dengan anjing penuntun. Lalu?",
+     "pilihan": [
+      "Terima dengan baik",
+      "Tolak demi kebersihan",
+      "Minta anjing diikat di luar"
+     ],
+     "benar": 0,
+     "jelas": "Hukum Jepang mewajibkan menerima."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "お客様[きゃくさま]が「ありがとう」と言[い]っていましたよ。明日[あした]は言葉[ことば]づかいです。",
+     "id": "Tamu bilang terima kasih lho. Besok tata bahasa layanan."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Bahasa layanan dan rekomendasi",
+   "sumber": "bab3.json §5 \"Istilah Layanan, Ungkapan yang Tepat, Rekomendasi, Telepon\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は接客[せっきゃく]の言葉[ことば]です。「わかりました」ではなく「かしこまりました」です。",
+     "id": "Hari ini bahasa layanan. Bukan \"wakarimashita\", tapi \"kashikomarimashita\"."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚪",
+       "いらっしゃいませ",
+       "selamat datang",
+       "Saat pelanggan masuk."
+      ],
+      [
+       "🙏",
+       "ありがとうございます",
+       "terima kasih",
+       "Saat pelanggan pulang atau melakukan sesuatu."
+      ],
+      [
+       "⏳",
+       "お待[ま]たせしました",
+       "mohon maaf menunggu",
+       "Setelah pelanggan menunggu."
+      ],
+      [
+       "🚶",
+       "失礼[しつれい]いたします",
+       "permisi",
+       "Saat menghampiri/meninggalkan meja."
+      ],
+      [
+       "📝",
+       "かしこまりました",
+       "dipahami",
+       "Saat mencatat pesanan."
+      ],
+      [
+       "😌",
+       "恐[おそ]れ入[い]ります",
+       "maaf merepotkan",
+       "Saat merepotkan pelanggan."
+      ],
+      [
+       "🙇",
+       "申[もう]し訳[わけ]ございません",
+       "mohon maaf",
+       "Saat minta maaf."
+      ],
+      [
+       "⭐",
+       "おすすめ",
+       "rekomendasi",
+       "Tawarkan aktif, pahami produknya."
+      ],
+      [
+       "🚑",
+       "アナフィラキシーショック",
+       "syok anafilaksis",
+       "Reaksi alergi berat yang bisa fatal."
+      ],
+      [
+       "🏷️",
+       "アレルギー表示[ひょうじ]",
+       "pelabelan alergen",
+       "Wajib pada makanan olahan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "人数[にんずう]は「何名様[なんめいさま]ですか」と聞[き]きます。",
+       "Tanya jumlah dengan \"nan-meisama\"."
+      ],
+      [
+       "電話[でんわ]は、相手[あいて]が切[き]ってから切[き]ります。",
+       "Tutup telepon setelah lawan menutup."
+      ],
+      [
+       "分[わ]からないことは店長[てんちょう]に聞[き]きます。",
+       "Yang tidak tahu, tanya manajer."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Dari tamu masuk sampai pesan",
+     "langkah": [
+      [
+       "いらっしゃいませ。",
+       "Selamat datang"
+      ],
+      [
+       "何名様[なんめいさま]ですか。",
+       "Berapa orang?"
+      ],
+      [
+       "本日[ほんじつ]のおすすめはこちらです。",
+       "Rekomendasi hari ini"
+      ],
+      [
+       "かしこまりました。",
+       "Dipahami"
+      ],
+      [
+       "お待[ま]たせしました。",
+       "Maaf menunggu (mengantar)"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu memesan. Jawaban yang tepat diminta manajer?",
+     "pilihan": [
+      "分[わ]かった",
+      "うん",
+      "かしこまりました"
+     ],
+     "benar": 2,
+     "jelas": "かしこまりました lebih sopan.",
+     "jp": "注文[ちゅうもん]を受[う]けたら「かしこまりました」と言[い]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ungkapan mana yang tepat saat memberi struk?",
+     "pilihan": [
+      "こちらがレシートになります。",
+      "こちらがレシートでございます。",
+      "これレシート。"
+     ],
+     "benar": 1,
+     "jelas": "でございます = tepat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Telepon berdering lebih dari 3 kali. Awali dengan?",
+     "pilihan": [
+      "「お待[ま]たせしました」",
+      "「はい、何[なに]？」",
+      "「さようなら」"
+     ],
+     "benar": 0,
+     "jelas": "Mohon maaf sudah menunggu."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "敬語[けいご]がとても自然[しぜん]になりました。明日[あした]はアレルギーとお酒[さけ]です。",
+     "id": "Keigo-mu sudah natural. Besok alergi dan alkohol."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Alergi, alkohol, nutrisi",
+   "sumber": "bab3.json §6 \"Pengetahuan Makanan: Alergi, Alkohol, Nutrisi, Rasa, Halal\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]はアレルギーとお酒[さけ]です。間違[まちが]った情報[じょうほう]は命[いのち]にかかわります。",
+     "id": "Hari ini alergi dan alkohol. Informasi salah bisa mengancam nyawa."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🤧",
+       "アレルギー",
+       "alergi",
+       "Gejala: ruam, mual."
+      ],
+      [
+       "🥜",
+       "アレルゲン",
+       "alergen",
+       "Satu-satunya cara: hindari."
+      ],
+      [
+       "🚑",
+       "アナフィラキシー",
+       "syok anafilaksis",
+       "Sesak, tekanan turun, pingsan."
+      ],
+      [
+       "🔞",
+       "未成年[みせいねん]",
+       "di bawah umur",
+       "Di bawah 20 tahun dilarang disajikan alkohol."
+      ],
+      [
+       "🚗",
+       "飲酒運転[いんしゅうんてん]",
+       "mengemudi setelah minum",
+       "Jangan sajikan ke yang akan menyetir."
+      ],
+      [
+       "🥦",
+       "栄養[えいよう]",
+       "gizi",
+       "5 gizi utama."
+      ],
+      [
+       "🍄",
+       "うま味[み]",
+       "umami",
+       "Kaldu kombu, katsuobushi."
+      ],
+      [
+       "☪️",
+       "ハラール",
+       "halal",
+       "Boleh menurut Islam."
+      ],
+      [
+       "🌅",
+       "開店準備[かいてんじゅんび]",
+       "persiapan buka",
+       "Bersih, perlengkapan siap."
+      ],
+      [
+       "🌙",
+       "閉店作業[へいてんさぎょう]",
+       "tugas tutup",
+       "Setelah semua pelanggan pulang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "分[わ]からない時[とき]は、「確認[かくにん]します」と言[い]って店長[てんちょう]に聞[き]きます。",
+       "Kalau ragu, bilang akan cek lalu tanya manajer."
+      ],
+      [
+       "二十歳未満[はたちみまん]の方[かた]にお酒[さけ]を出[だ]してはいけません。",
+       "Dilarang menyajikan alkohol ke bawah 20 tahun."
+      ],
+      [
+       "車[くるま]を運転[うんてん]する方[かた]にお酒[さけ]を出[だ]してはいけません。",
+       "Dilarang juga ke yang akan menyetir."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tamu bertanya soal alergi",
+     "langkah": [
+      [
+       "お客様[きゃくさま]の話[はなし]をよく聞[き]きます。",
+       "Dengarkan"
+      ],
+      [
+       "「確認[かくにん]いたします」と言[い]います。",
+       "Bilang akan cek"
+      ],
+      [
+       "料理[りょうり]の材料[ざいりょう]を確認[かくにん]します。",
+       "Cek bahan"
+      ],
+      [
+       "正[ただ]しい情報[じょうほう]を伝[つた]えます。",
+       "Sampaikan info benar"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Menambahkan telur",
+      "Membuang masakan",
+      "Mengecek apakah ada telur di masakan"
+     ],
+     "benar": 2,
+     "jelas": "入っている = terkandung.",
+     "jp": "この料理[りょうり]に卵[たまご]が入[はい]っているか確認[かくにん]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana termasuk 7 bahan wajib label?",
+     "pilihan": [
+      "米[こめ]",
+      "そば",
+      "大根[だいこん]"
+     ],
+     "benar": 1,
+     "jelas": "Telur, susu, gandum, soba, kacang, udang, kepiting."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu vegan. Yang tidak boleh?",
+     "pilihan": [
+      "Telur dan susu",
+      "Sayur",
+      "Rumput laut"
+     ],
+     "benar": 0,
+     "jelas": "Vegan 100% nabati."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "確認[かくにん]してから答[こた]えましたね。それが正[ただ]しいです。明日[あした]はレジです。",
+     "id": "Kamu cek dulu baru jawab. Itu benar. Besok kasir."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Buka, tutup, kasir",
+   "sumber": "bab3.json §7 \"Pengelolaan Restoran: Buka–Tutup, Pembersihan, Pembayaran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は開店[かいてん]から閉店[へいてん]まで。レジも任[まか]せます。",
+     "id": "Hari ini dari buka sampai tutup. Kasir juga saya serahkan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧹",
+       "掃除[そうじ]",
+       "membersihkan",
+       "Dari atas ke bawah."
+      ],
+      [
+       "🪙",
+       "釣[つ]り銭[せん]",
+       "uang kembalian",
+       "Siapkan cukup sebelum buka."
+      ],
+      [
+       "💴",
+       "現金[げんきん]",
+       "tunai",
+       "Sekitar 80% pembayaran di Jepang."
+      ],
+      [
+       "📱",
+       "キャッシュレス",
+       "cashless",
+       "Terus bertambah, terutama wisatawan asing."
+      ],
+      [
+       "💳",
+       "クレジットカード",
+       "kartu kredit",
+       "Bayar belakangan."
+      ],
+      [
+       "🧾",
+       "レジ",
+       "mesin kas",
+       "Hitung kas setelah tutup."
+      ],
+      [
+       "🐛",
+       "異物混入[いぶつこんにゅう]",
+       "pencemaran benda asing",
+       "Cegah: pintu tertutup, tanpa klip/stapler."
+      ],
+      [
+       "📲",
+       "キャッシュレス決済[けっさい]",
+       "pembayaran cashless",
+       "Butuh terminal dan kontrak."
+      ],
+      [
+       "🔳",
+       "QRコード決済[けっさい]",
+       "pembayaran kode QR",
+       "Salah satu cara bayar non-tunai."
+      ],
+      [
+       "🟡",
+       "硬貨[こうか]",
+       "koin",
+       "500, 100, 50, 10, 5, 1 yen."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お客様[きゃくさま]がいる間[あいだ]は、閉店[へいてん]の掃除[そうじ]を始[はじ]めないでください。",
+       "Jangan mulai tugas tutup saat masih ada tamu."
+      ],
+      [
+       "きれいな所[ところ]と汚[きたな]い所[ところ]の道具[どうぐ]は分[わ]けます。",
+       "Pisahkan alat area bersih dan kotor."
+      ],
+      [
+       "掃除[そうじ]は上[うえ]から下[した]へします。",
+       "Bersihkan dari atas ke bawah."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tutup restoran",
+     "langkah": [
+      [
+       "最後[さいご]のお客様[きゃくさま]をお見送[みおく]りします。",
+       "Antar tamu terakhir"
+      ],
+      [
+       "店内[てんない]とトイレを掃除[そうじ]します。",
+       "Bersihkan ruang dan toilet"
+      ],
+      [
+       "レジのお金[かね]を数[かぞ]えます。",
+       "Hitung kas"
+      ],
+      [
+       "ごみを捨[す]てます。",
+       "Buang sampah"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Mengecek uang kembalian",
+      "Mengecek menu",
+      "Mengecek toilet"
+     ],
+     "benar": 0,
+     "jelas": "釣り銭 = kembalian.",
+     "jp": "釣[つ]り銭[せん]を確認[かくにん]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suica dan nanaco termasuk?",
+     "pilihan": [
+      "Kartu kredit",
+      "Uang kertas",
+      "Uang elektronik (isi dulu)"
+     ],
+     "benar": 2,
+     "jelas": "Prabayar."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suhu air rendaman sebelum mencuci menurut materi?",
+     "pilihan": [
+      "100℃",
+      "40℃",
+      "0℃"
+     ],
+     "benar": 1,
+     "jelas": "Rendam dengan detergen."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "レジの金額[きんがく]がぴったりでした。明日[あした]はクレームと緊急[きんきゅう]対応[たいおう]です。",
+     "id": "Jumlah kasir pas. Besok keluhan dan darurat."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Keluhan dan keadaan darurat",
+   "sumber": "bab3.json §8 \"Penanganan Keluhan dan Benda Asing\"; bab3.json §9 \"Respons Keadaan Darurat: Orang Sakit, Gempa, Kebakaran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今日[きょう]は難[むずか]しい場面[ばめん]です。一人[ひとり]で決[き]めないで、私[わたし]を呼[よ]んでください。",
+     "id": "Hari ini situasi sulit. Jangan putuskan sendiri, panggil saya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🏃",
+       "避難[ひなん]",
+       "evakuasi",
+       "Ikuti lokasi dan cara yang ditetapkan."
+      ],
+      [
+       "🙇",
+       "お詫[わ]び",
+       "permohonan maaf",
+       "Bila kita penyebabnya, segera minta maaf."
+      ],
+      [
+       "👨‍💼",
+       "店長[てんちょう]",
+       "manajer toko",
+       "Segera lapor; ia yang memutuskan."
+      ],
+      [
+       "🐛",
+       "混入[こんにゅう]",
+       "tercampur",
+       "Benda asing tercampur di makanan."
+      ],
+      [
+       "💇",
+       "髪[かみ]の毛[け]",
+       "rambut",
+       "Benda asing lunak."
+      ],
+      [
+       "🪲",
+       "虫[むし]",
+       "serangga",
+       "Angkat hidangan, minta maaf, ganti."
+      ],
+      [
+       "📣",
+       "報告[ほうこく]",
+       "melapor",
+       "Laporkan ke manajer."
+      ],
+      [
+       "🚑",
+       "救急車[きゅうきゅうしゃ]",
+       "ambulans",
+       "Panggil bila sesak atau pingsan."
+      ],
+      [
+       "🌏",
+       "地震[じしん]",
+       "gempa bumi",
+       "Berlindung di bawah meja."
+      ],
+      [
+       "🌊",
+       "津波[つなみ]",
+       "tsunami",
+       "Evakuasi ke tempat tinggi."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お客様[きゃくさま]の話[はなし]を最後[さいご]まで聞[き]きます。",
+       "Simak keluhan sampai selesai."
+      ],
+      [
+       "火事[かじ]の時[とき]は「火事[かじ]だ」と大[おお]きい声[こえ]で知[し]らせます。",
+       "Saat kebakaran teriakkan peringatan."
+      ],
+      [
+       "逃[に]げた後[あと]は、戻[もど]らないでください。",
+       "Setelah keluar jangan kembali."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Serangga di hidangan",
+     "langkah": [
+      [
+       "虫[むし]かどうか確認[かくにん]します。",
+       "Pastikan"
+      ],
+      [
+       "お詫[わ]びして、料理[りょうり]を下[さ]げます。",
+       "Minta maaf, angkat hidangan"
+      ],
+      [
+       "店長[てんちょう]に報告[ほうこく]します。",
+       "Lapor manajer"
+      ],
+      [
+       "厨房[ちゅうぼう]で原因[げんいん]を調[しら]べます。",
+       "Cari sumber di dapur"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Tepuk punggung tamu yang tersedak",
+     "ikon": "✋",
+     "jp": "背中[せなか]を強[つよ]く四[し]、五回[ごかい]たたきます。",
+     "kali": 5
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Memanggil ambulans",
+      "Membawakan menu",
+      "Mematikan lampu"
+     ],
+     "benar": 0,
+     "jelas": "呼ぶ = memanggil.",
+     "jp": "すぐ救急車[きゅうきゅうしゃ]を呼[よ]んでください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Gempa besar terjadi. Pertama?",
+     "pilihan": [
+      "Lari keluar tanpa bicara",
+      "Lanjut memasak",
+      "Lindungi diri dan arahkan tamu ke bawah meja"
+     ],
+     "benar": 2,
+     "jelas": "Utamakan keselamatan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tamu marah dan kamu tidak yakin siapa salah. Lalu?",
+     "pilihan": [
+      "Membantah",
+      "Bilang akan memanggil manajer dan segera lapor",
+      "Diam saja dan pergi"
+     ],
+     "benar": 1,
+     "jelas": "Serahkan ke manajer."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "落[お]ち着[つ]いて動[うご]けました。明日[あした]は金曜[きんよう]の夜[よる]です。満席[まんせき]ですよ。",
+     "id": "Kamu bergerak tenang. Besok Jumat malam. Penuh."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: malam sibuk",
+   "sumber": "bab2.json (seluruh bab: Persiapan Makanan dan Minuman); bab3.json (seluruh bab: Layanan Pelanggan)",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "👨‍🍳",
+     "jp": "今夜[こんや]は満席[まんせき]です。厨房[ちゅうぼう]もホールも、あなたを頼[たよ]りにしています。",
+     "id": "Malam ini penuh. Dapur dan ruang makan mengandalkanmu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚭",
+       "禁煙[きんえん]",
+       "dilarang merokok",
+       "Merokok hanya di tempat khusus di luar dapur."
+      ],
+      [
+       "🛢️",
+       "廃油[はいゆ]",
+       "minyak bekas",
+       "Di wadah bertutup, jauh dari api."
+      ],
+      [
+       "📰",
+       "可燃物[かねんぶつ]",
+       "bahan mudah terbakar",
+       "Jangan ada di sekitar kompor."
+      ],
+      [
+       "🔥",
+       "引火[いんか]",
+       "tersulut api",
+       "Semprotan alkohol mudah tersulut."
+      ],
+      [
+       "🙇",
+       "お辞儀[じぎ]",
+       "membungkuk",
+       "Tiga jenis sudut."
+      ],
+      [
+       "🙂",
+       "会釈[えしゃく]",
+       "membungkuk ringan (15°)",
+       "15°: berpapasan."
+      ],
+      [
+       "🙇‍♂️",
+       "敬礼[けいれい]",
+       "membungkuk sopan (30°)",
+       "30°: menyapa dan berterima kasih."
+      ],
+      [
+       "🛐",
+       "最敬礼[さいけいれい]",
+       "membungkuk hormat (45°)",
+       "45°: perpisahan dan minta maaf."
+      ],
+      [
+       "🍽️",
+       "お盆[ぼん]",
+       "baki",
+       "Disangga telapak tangan non-dominan."
+      ],
+      [
+       "😮",
+       "窒息[ちっそく]",
+       "tersedak/sesak",
+       "Tepuk punggung antara belikat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "コンロの周[まわ]りに燃[も]える物[もの]を置[お]かないでください。",
+       "Jangan taruh bahan mudah terbakar di sekitar kompor."
+      ],
+      [
+       "忙[いそが]しくても、手[て]を洗[あら]います。",
+       "Sesibuk apa pun tetap cuci tangan."
+      ],
+      [
+       "熱[あつ]い料理[りょうり]は熱[あつ]く、冷[つめ]たい料理[りょうり]は冷[つめ]たく出[だ]します。",
+       "Panas disajikan panas, dingin disajikan dingin."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Satu malam: dapur",
+     "langkah": [
+      [
+       "手[て]を洗[あら]って、身[み]だしなみを確認[かくにん]します。",
+       "Cuci tangan, cek penampilan"
+      ],
+      [
+       "冷蔵庫[れいぞうこ]の温度[おんど]を確認[かくにん]します。",
+       "Cek suhu"
+      ],
+      [
+       "下処理[したしょり]をします。",
+       "Persiapan dasar"
+      ],
+      [
+       "中[なか]までしっかり加熱[かねつ]します。",
+       "Masak matang"
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Satu malam: pelayanan",
+     "langkah": [
+      [
+       "いらっしゃいませ。",
+       "Selamat datang"
+      ],
+      [
+       "ご注文[ちゅうもん]、かしこまりました。",
+       "Pesanan dipahami"
+      ],
+      [
+       "お待[ま]たせしました。",
+       "Maaf menunggu"
+      ],
+      [
+       "ありがとうございました。",
+       "Terima kasih"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kobayashi-san minta apa?",
+     "pilihan": [
+      "Mengantar hidangan meja tiga",
+      "Membereskan meja empat",
+      "Memanggil tamu nomor tiga"
+     ],
+     "benar": 0,
+     "jelas": "運ぶ = mengantar/membawa.",
+     "jp": "三番[さんばん]テーブルの料理[りょうり]を運[はこ]んでください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bungkuk saat minta maaf kepada tamu?",
+     "pilihan": [
+      "会釈[えしゃく]",
+      "しない",
+      "最敬礼[さいけいれい]"
+     ],
+     "benar": 2,
+     "jelas": "45°."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Minyak bekas setelah ramai?",
+     "pilihan": [
+      "Tinggalkan di wajan dekat api",
+      "Wadah bertutup, jauh dari api",
+      "Tuang ke wastafel sambil menyala"
+     ],
+     "benar": 1,
+     "jelas": "Cegah kebakaran."
+    },
+    {
+     "t": "cerita",
+     "siapa": "小林[こばやし]店長[てんちょう]",
+     "ikon": "🙂",
+     "jp": "お疲[つか]れ様[さま]でした。最初[さいしょ]は手洗[てあら]いも速[はや]すぎましたね。今[いま]は安心[あんしん]して店[みせ]を任[まか]せられます。",
+     "id": "Terima kasih kerjanya. Dulu cuci tanganmu terburu-buru. Kini saya tenang menitipkan toko."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3278 @@
+{
+ "slug": "building-cleaning",
+ "nama": "Kebersihan Gedung",
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Hari pertama bekerja",
+   "sumber": "bab1.json §1 \"Kisah Mai: Hari Pertama Bekerja\"; bab1.json §4 \"Mulai Bekerja, Istirahat, Selesai Bekerja\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "はじめまして。清掃[せいそう]リーダーの山本[やまもと]です。今日[きょう]は一日[いちにち]の流[なが]れを覚[おぼ]えましょう。",
+     "id": "Salam kenal. Saya Yamamoto, pemimpin tim bersih-bersih. Hari ini kita hafalkan alur satu hari."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌅",
+       "出勤[しゅっきん]",
+       "masuk kerja; berangkat kerja",
+       "Datang tepat waktu, sudah ganti baju, lalu salam \"Selamat pagi\"."
+      ],
+      [
+       "☕",
+       "休憩[きゅうけい]",
+       "istirahat",
+       "Diambil pada waktu dan tempat yang ditentukan."
+      ],
+      [
+       "🌇",
+       "退勤[たいきん]",
+       "selesai kerja; pulang kerja",
+       "Boleh pulang setelah cek pekerjaan dan lapor ke PIC."
+      ],
+      [
+       "⏰",
+       "遅刻[ちこく]",
+       "terlambat",
+       "Merepotkan rekan kerja dan tamu, jadi tidak boleh."
+      ],
+      [
+       "🚪",
+       "早退[そうたい]",
+       "pulang lebih awal",
+       "Pulang lebih awal harus diketahui atasan."
+      ],
+      [
+       "📵",
+       "欠勤[けっきん]",
+       "tidak masuk kerja; absen",
+       "Kalau sakit atau berhalangan, wajib memberi kabar."
+      ],
+      [
+       "❗",
+       "無断[むだん]",
+       "tanpa izin",
+       "Telat atau absen tanpa izin membuat semua orang kerepotan."
+      ],
+      [
+       "🎒",
+       "準備[じゅんび]",
+       "persiapan",
+       "Rapat dan menyiapkan diri sebelum membersihkan."
+      ],
+      [
+       "🧺",
+       "後片付[あとかたづ]け",
+       "beres-beres akhir",
+       "Lapor pekerjaan lalu membereskan peralatan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "遅刻[ちこく]をしないでください。",
+       "Jangan terlambat."
+      ],
+      [
+       "仕事[しごと]の前[まえ]に、服[ふく]を着替[きが]えます。",
+       "Sebelum mulai kerja, ganti baju dulu."
+      ],
+      [
+       "休[やす]む時[とき]は、必[かなら]ず連絡[れんらく]してください。",
+       "Kalau tidak masuk, harus memberi kabar."
+      ],
+      [
+       "帰[かえ]る時[とき]は「お疲[つか]れ様[さま]でした」と言[い]います。",
+       "Saat pulang ucapkan \"Otsukaresama deshita\"."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Alur kerja satu hari",
+     "langkah": [
+      [
+       "出勤[しゅっきん]して、あいさつします。",
+       "Masuk kerja dan memberi salam"
+      ],
+      [
+       "打[う]ち合[あ]わせと準備[じゅんび]をします。",
+       "Rapat dan persiapan"
+      ],
+      [
+       "掃除[そうじ]をします。",
+       "Membersihkan"
+      ],
+      [
+       "報告[ほうこく]と後片付[あとかたづ]けをします。",
+       "Laporan dan beres-beres"
+      ],
+      [
+       "退勤[たいきん]します。",
+       "Selesai bekerja"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta kamu melakukan apa?",
+     "pilihan": [
+      "Ganti baju",
+      "Pulang",
+      "Istirahat"
+     ],
+     "benar": 0,
+     "jelas": "着替える = ganti baju. Dilakukan sebelum mulai kerja.",
+     "jp": "まず、服[ふく]を着替[きが]えてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bus terlambat, kamu akan telat. Apa yang dilakukan?",
+     "pilihan": [
+      "Diam saja lalu datang diam-diam",
+      "Tidak usah masuk hari itu",
+      "Segera hubungi tempat kerja"
+     ],
+     "benar": 2,
+     "jelas": "Telat dan absen harus dikabarkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa yang dilakukan sebelum pulang?",
+     "pilihan": [
+      "Langsung pulang begitu jam habis",
+      "Cek pekerjaan lalu lapor ke PIC",
+      "Membawa pulang kunci gedung"
+     ],
+     "benar": 1,
+     "jelas": "Setelah lapor ke PIC, baru boleh pulang."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "まだ緊張[きんちょう]していますね。大丈夫[だいじょうぶ]ですよ。明日[あした]はあいさつとルールを勉強[べんきょう]します。",
+     "id": "Kamu masih tegang ya. Tidak apa-apa. Besok kita belajar salam dan aturan."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Salam, tata krama, aturan",
+   "sumber": "bab1.json §5 \"Tata Tertib (Tata Krama)\"; bab1.json §8 \"Istilah Salam Sapa\"; bab1.json §9 \"Peraturan di Tempat Kerja\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "おはようございます。昨日[きのう]は時間[じかん]どおりに来[き]ましたね。今日[きょう]はあいさつと身[み]だしなみです。",
+     "id": "Selamat pagi. Kemarin kamu datang tepat waktu ya. Hari ini soal salam dan penampilan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👔",
+       "身[み]だしなみ",
+       "penampilan; tata krama berpakaian",
+       "Harus rapi dan bersih; ini bagian dari keselamatan."
+      ],
+      [
+       "👕",
+       "ユニフォーム",
+       "seragam",
+       "Dipakai rapi; sepatu jangan diinjak tumitnya."
+      ],
+      [
+       "🦺",
+       "事故防止[じこぼうし]",
+       "pencegahan kecelakaan",
+       "Anting dan cincin dilepas demi ini."
+      ],
+      [
+       "✨",
+       "清潔感[せいけつかん]",
+       "kesan bersih; kebersihan",
+       "Pakaian bersih memberi kesan ini kepada tamu."
+      ],
+      [
+       "🧽",
+       "清掃[せいそう]",
+       "pembersihan",
+       "Pekerjaan kita: menghasilkan kebersihan."
+      ],
+      [
+       "🙇",
+       "挨拶[あいさつ]",
+       "salam sapa",
+       "Gunakan bahasa sopan dan lihat mata lawan bicara."
+      ],
+      [
+       "🧍",
+       "お辞儀[じぎ]",
+       "membungkuk (tanda hormat)",
+       "Bungkukkan dari pinggang, kaki rapat, 15°〜45°."
+      ],
+      [
+       "🌞",
+       "おはようございます",
+       "selamat pagi",
+       "Salam saat memulai kerja."
+      ],
+      [
+       "🙏",
+       "ありがとうございました",
+       "terima kasih",
+       "Ucapan terima kasih."
+      ],
+      [
+       "👌",
+       "承知[しょうち]しました",
+       "baik, saya mengerti",
+       "Jawaban saat menerima perintah."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "アクセサリーは外[はず]してください。",
+       "Lepaskan aksesori."
+      ],
+      [
+       "清潔[せいけつ]な服[ふく]を着[き]ます。",
+       "Pakai pakaian yang bersih."
+      ],
+      [
+       "困[こま]った時[とき]は、一人[ひとり]で決[き]めないで相談[そうだん]します。",
+       "Saat kesulitan, jangan putuskan sendiri, diskusikan."
+      ],
+      [
+       "相手[あいて]の目[め]を見[み]て、あいさつします。",
+       "Lihat mata lawan bicara saat memberi salam."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Latihan ojigi",
+     "ikon": "🙇",
+     "jp": "腰[こし]からお辞儀[じぎ]をします。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta kamu melakukan apa?",
+     "pilihan": [
+      "Melepas anting",
+      "Memakai anting satunya",
+      "Membersihkan anting"
+     ],
+     "benar": 0,
+     "jelas": "外す = melepas. Aksesori bisa menyebabkan kecelakaan.",
+     "jp": "そのピアスを外[はず]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penghuni gedung menegur soal lantai yang masih kotor. Jawaban pertama yang tepat?",
+     "pilihan": [
+      "お待[ま]たせしました。",
+      "おはようございます。",
+      "申[もう]し訳[わけ]ございません。"
+     ],
+     "benar": 2,
+     "jelas": "申し訳ございません = mohon maaf. Setelah itu laporkan ke PIC."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sikap yang benar saat ditegur atasan?",
+     "pilihan": [
+      "Membantah di depan tamu",
+      "Renungkan dan usahakan tidak mengulang",
+      "Pura-pura tidak mendengar"
+     ],
+     "benar": 1,
+     "jelas": "Teguran direnungkan agar tidak terulang."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "お辞儀[じぎ]がきれいになりましたね。明日[あした]は掃除[そうじ]の種類[しゅるい]を勉強[べんきょう]しましょう。",
+     "id": "Ojigi-mu sudah bagus. Besok kita pelajari jenis pembersihan."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Prinsip dan jenis pembersihan",
+   "sumber": "bab1.json §6 \"Pembersihan Harian dan Pembersihan Berkala\"; bab1.json §7 \"5 Prinsip Cleaning Service\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "おはようございます。いいあいさつですね。今日[きょう]は「毎日[まいにち]の掃除[そうじ]」と「定期[ていき]の掃除[そうじ]」を分[わ]けます。",
+     "id": "Selamat pagi. Salam yang bagus. Hari ini kita bedakan pembersihan harian dan berkala."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📅",
+       "日常清掃[にちじょうせいそう]",
+       "pembersihan harian",
+       "Dilakukan tiap hari untuk menjaga kebersihan sehari-hari."
+      ],
+      [
+       "🗓️",
+       "定期清掃[ていきせいそう]",
+       "pembersihan berkala",
+       "Dilakukan berkala untuk kotoran yang tak bisa hilang dengan cara biasa."
+      ],
+      [
+       "🛡️",
+       "ワックス",
+       "wax (pelapis lantai)",
+       "Melindungi lantai dan memperpanjang umur bangunan."
+      ],
+      [
+       "🧱",
+       "建材[けんざい]",
+       "bahan bangunan",
+       "Prinsip 1: kenali bahan bangunannya."
+      ],
+      [
+       "🟤",
+       "汚[よご]れ",
+       "kotoran; noda",
+       "Prinsip 2: kenali jenis kotorannya."
+      ],
+      [
+       "🧴",
+       "洗剤[せんざい]",
+       "deterjen; bahan pembersih",
+       "Prinsip 3: kenali bahan pembersihnya."
+      ],
+      [
+       "🧹",
+       "作業方法[さぎょうほうほう]",
+       "cara kerja; metode kerja",
+       "Prinsip 4: kenali cara membersihkannya."
+      ],
+      [
+       "🚧",
+       "予防策[よぼうさく]",
+       "langkah pencegahan",
+       "Prinsip 5: kenali tindakan pencegahannya."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "日常清掃[にちじょうせいそう]は毎日[まいにち]します。",
+       "Pembersihan harian dilakukan tiap hari."
+      ],
+      [
+       "定期清掃[ていきせいそう]で、落[お]ちない汚[よご]れを取[と]ります。",
+       "Pembersihan berkala mengangkat kotoran yang membandel."
+      ],
+      [
+       "五[いつ]つの基本[きほん]を守[まも]りましょう。",
+       "Patuhi lima prinsip dasar."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Lima prinsip cleaning service",
+     "langkah": [
+      [
+       "建材[けんざい]の知識[ちしき]",
+       "Pengetahuan bangunan"
+      ],
+      [
+       "汚[よご]れの知識[ちしき]",
+       "Pengetahuan kotoran"
+      ],
+      [
+       "洗剤[せんざい]の知識[ちしき]",
+       "Pengetahuan pembersih"
+      ],
+      [
+       "作業方法[さぎょうほうほう]の知識[ちしき]",
+       "Pengetahuan cara membersihkan"
+      ],
+      [
+       "予防策[よぼうさく]の知識[ちしき]",
+       "Pengetahuan pencegahan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pekerjaan apa yang diminta?",
+     "pilihan": [
+      "Membuang sampah",
+      "Memoles wax di lantai",
+      "Mengisi sabun"
+     ],
+     "benar": 1,
+     "jelas": "ワックス = pelapis lantai.",
+     "jp": "今日[きょう]は床[ゆか]にワックスを塗[ぬ]りましょう。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Memoles ulang wax seluruh lantai termasuk jenis apa?",
+     "pilihan": [
+      "定期清掃[ていきせいそう]",
+      "日常清掃[にちじょうせいそう]",
+      "後片付[あとかたづ]け"
+     ],
+     "benar": 0,
+     "jelas": "Wax dan pembersihan tuntas = pembersihan berkala."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana yang BUKAN salah satu dari 5 prinsip?",
+     "pilihan": [
+      "Pengetahuan kotoran",
+      "Pengetahuan tindakan pencegahan",
+      "Pengetahuan harga jual gedung"
+     ],
+     "benar": 2,
+     "jelas": "5 prinsip: bangunan, kotoran, pembersih, cara kerja, pencegahan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "よく覚[おぼ]えましたね。明日[あした]は道具[どうぐ]を持[も]って、現場[げんば]に行[い]きます。",
+     "id": "Hafalanmu bagus. Besok kita bawa alat ke lapangan."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Alat bawaan dan keamanan",
+   "sumber": "bab2.json §1 \"Peralatan Yang Dibawa\"; bab2.json §2 \"Penjaminan Keamanan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]は初[はじ]めて現場[げんば]です。お客様[きゃくさま]の安全[あんぜん]を一番[いちばん]に考[かんが]えてください。",
+     "id": "Hari ini pertama kali ke lapangan. Utamakan keselamatan tamu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔌",
+       "掃除機[そうじき]",
+       "penyedot debu",
+       "Salah satu alat lantai; untuk debu di keramik dan karpet."
+      ],
+      [
+       "⚠️",
+       "フロアサイン",
+       "floor sign (papan tanda lantai)",
+       "Tanda bahwa petugas sedang bekerja; cegah tamu terpeleset."
+      ],
+      [
+       "🏜️",
+       "土砂[どしゃ]",
+       "tanah dan pasir",
+       "Debu pasir di lantai batu dibersihkan dengan sapu dan deck brush."
+      ],
+      [
+       "🚶",
+       "歩行動線[ほこうどうせん]",
+       "jalur lalu lalang",
+       "Jalur orang lewat; jangan taruh keranjang di situ."
+      ],
+      [
+       "🦺",
+       "安全[あんぜん]",
+       "keselamatan; aman",
+       "Utama bagi diri sendiri, tamu, dan perusahaan."
+      ],
+      [
+       "🟫",
+       "床材[ゆかざい]",
+       "material lantai",
+       "Alat dipilih sesuai jenis lantai dan kotorannya."
+      ],
+      [
+       "✋",
+       "きをつけて",
+       "hati-hati",
+       "Peringatan agar waspada."
+      ],
+      [
+       "⚡",
+       "すぐ",
+       "segera",
+       "Genangan air harus segera dilap."
+      ],
+      [
+       "🙅",
+       "〜ないでください",
+       "tolong jangan ~",
+       "Dipakai untuk melarang dengan sopan."
+      ],
+      [
+       "➡️",
+       "〜てから",
+       "setelah ~",
+       "Menyatakan urutan: setelah melakukan ~."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "水[みず]がある時[とき]は、すぐ拭[ふ]いてください。",
+       "Kalau ada air, segera lap."
+      ],
+      [
+       "作業中[さぎょうちゅう]はフロアサインを置[お]きます。",
+       "Saat bekerja pasang floor sign."
+      ],
+      [
+       "道具[どうぐ]を歩行動線[ほこうどうせん]に置[お]かないでください。",
+       "Jangan taruh alat di jalur lalu lalang."
+      ],
+      [
+       "お客様[きゃくさま]がエレベーターに乗[の]る時[とき]は、先[さき]に降[お]ります。",
+       "Kalau tamu mau naik lift, kita keluar dulu."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Bersihkan genangan di koridor",
+     "langkah": [
+      [
+       "フロアサインを置[お]きます。",
+       "Pasang floor sign"
+      ],
+      [
+       "水[みず]を拭[ふ]きます。",
+       "Lap airnya"
+      ],
+      [
+       "床[ゆか]が乾[かわ]いたか確認[かくにん]します。",
+       "Cek lantai sudah kering"
+      ],
+      [
+       "フロアサインを片付[かたづ]けます。",
+       "Angkat floor sign"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Lap dulu, baru pasang tanda",
+      "Pasang tanda dulu, baru lap",
+      "Angkat tandanya"
+     ],
+     "benar": 1,
+     "jelas": "〜てから = setelah melakukan.",
+     "jp": "フロアサインを置[お]いてから、拭[ふ]いてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Lantai karpet berdebu. Alat yang tepat?",
+     "pilihan": [
+      "Penyedot debu khusus karpet",
+      "Kain pel basah",
+      "Deck brush"
+     ],
+     "benar": 0,
+     "jelas": "Karpet memakai vacuum khusus karpet."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan toilet sebaiknya selesai dibersihkan?",
+     "pilihan": [
+      "Saat jam tamu paling ramai",
+      "Sesudah gedung dikunci seminggu",
+      "Sebelum para tamu masuk kerja"
+     ],
+     "benar": 2,
+     "jelas": "Toilet dibereskan sebelum tamu masuk kerja."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "今日[きょう]は一度[いちど]も通路[つうろ]をふさぎませんでしたね。明日[あした]はほうきを使[つか]います。",
+     "id": "Hari ini kamu tidak sekali pun menghalangi jalan. Besok pakai sapu."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Debu, sapu, pengki, lap debu",
+   "sumber": "bab2.json §3 \"Jenis dan Ukuran Kotoran (Debu)\"; bab2.json §4 \"Sapu dan Pengki (Serokan)\"; bab2.json §5 \"Dust Cloth (Lap Debu)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "昨日[きのう]の現場[げんば]は上手[じょうず]でした。今日[きょう]はほこりを散[ち]らさない掃除[そうじ]を覚[おぼ]えます。",
+     "id": "Kerjamu kemarin bagus. Hari ini belajar membersihkan tanpa menghamburkan debu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧹",
+       "自在[じざい]ぼうき",
+       "sapu ruangan",
+       "Untuk tile bercelah, lantai batu, dan tangga."
+      ],
+      [
+       "🗑️",
+       "文化[ぶんか]ちり取[と]り",
+       "pengki (serokan)",
+       "Menampung sampah yang sudah dikumpulkan di tengah."
+      ],
+      [
+       "🟦",
+       "ダストクロス",
+       "dust cloth (lap debu)",
+       "Untuk lantai keramik; didorong maju tanpa diangkat."
+      ],
+      [
+       "🪥",
+       "ブラシ",
+       "sikat (brush)",
+       "Membersihkan ujung sapu yang kotor."
+      ],
+      [
+       "📏",
+       "幅木[はばき]",
+       "plint dinding",
+       "Jangan sampai terkena sapu atau kepala pel."
+      ],
+      [
+       "🌫️",
+       "ホコリ",
+       "debu",
+       "Di keramik biasanya mengumpul di sudut ruangan."
+      ],
+      [
+       "💪",
+       "しっかり",
+       "dengan kuat; sungguh-sungguh",
+       "Melakukan sesuatu dengan sungguh-sungguh."
+      ],
+      [
+       "🤏",
+       "すこし",
+       "sedikit",
+       "Tekan sedikit ujung sapu saat berhenti."
+      ],
+      [
+       "📚",
+       "たくさん",
+       "banyak",
+       "Debu dan rambut banyak: pakai dust cloth dan vacuum."
+      ],
+      [
+       "1️⃣",
+       "まず",
+       "pertama-tama",
+       "Kata pembuka urutan kerja."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ほこりを散[ち]らさないでください。",
+       "Jangan hamburkan debu."
+      ],
+      [
+       "ほうきは床[ゆか]から離[はな]しません。",
+       "Sapu tidak lepas dari lantai."
+      ],
+      [
+       "ダストクロスは前[まえ]に進[すす]みます。持[も]ち上[あ]げません。",
+       "Dust cloth bergerak maju, jangan diangkat."
+      ],
+      [
+       "階段[かいだん]の通[とお]り道[みち]に物[もの]を置[お]かないでください。",
+       "Jangan taruh barang di jalan tangga."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Sapu dari tepi ke tengah",
+     "ikon": "🧹",
+     "jp": "端[はし]から中[なか]へ掃[は]きます。",
+     "kali": 4
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan menyapu ruangan",
+     "langkah": [
+      [
+       "入[い]り口[ぐち]から始[はじ]めます。",
+       "Mulai dari pintu masuk"
+      ],
+      [
+       "端[はし]から真[ま]ん中[なか]へ掃[は]きます。",
+       "Sapu tepi ke tengah"
+      ],
+      [
+       "ごみを一[ひと]か所[しょ]に集[あつ]めます。",
+       "Kumpulkan di satu titik"
+      ],
+      [
+       "ちり取[と]りに入[い]れます。",
+       "Masukkan ke pengki"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Alat apa yang diminta?",
+     "pilihan": [
+      "Pengki",
+      "Sapu ruangan",
+      "Kain pel"
+     ],
+     "benar": 1,
+     "jelas": "自在ぼうき = sapu ruangan. まず = pertama-tama.",
+     "jp": "まず、自在[じざい]ぼうきを持[も]ってきてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Cara memakai dust cloth yang benar?",
+     "pilihan": [
+      "Maju tanpa mengangkat kain",
+      "Angkat kain tiap satu meter",
+      "Tarik mundur lalu maju lagi"
+     ],
+     "benar": 0,
+     "jelas": "Diangkat = sampah jatuh; ditarik = sampah tertinggal."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sudut sapu saat di pinggir dinding agar tidak kena plint?",
+     "pilihan": [
+      "Sekitar 90° menekan plint",
+      "Sapu diayunkan tinggi",
+      "Sekitar 45°"
+     ],
+     "benar": 2,
+     "jelas": "Sapu miring sekitar 45°."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "階段[かいだん]の掃除[そうじ]もしっかりできました。明日[あした]はモップです。",
+     "id": "Tangga pun kamu bereskan dengan sungguh-sungguh. Besok pel."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "Pel (mop)",
+   "sumber": "bab2.json §6 \"Lap (Pel / Mop)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はモップです。ダストクロスと反対[はんたい]に、後[うし]ろへ進[すす]みますよ。",
+     "id": "Hari ini mop. Kebalikan dust cloth, kita bergerak mundur."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧽",
+       "モップ",
+       "mop (pel)",
+       "Untuk lantai basah; kain putih = umum, merah = toilet."
+      ],
+      [
+       "🪣",
+       "バケツ",
+       "ember",
+       "Tempat air untuk mencuci kain pel."
+      ],
+      [
+       "💧",
+       "水拭[みずぶ]き",
+       "mengelap basah",
+       "Mengelap lantai dengan kain basah."
+      ],
+      [
+       "🔁",
+       "〜ながら",
+       "sambil ~",
+       "Melakukan dua hal sekaligus."
+      ],
+      [
+       "🧻",
+       "雑巾[ぞうきん]",
+       "kain lap",
+       "Kain lap untuk mengelap."
+      ],
+      [
+       "🔀",
+       "他[ほか]",
+       "lain",
+       "Kain pel putih dipakai untuk tempat lain selain toilet."
+      ],
+      [
+       "🖐️",
+       "使[つか]う",
+       "memakai",
+       "Kain merah hanya dipakai di toilet."
+      ],
+      [
+       "📍",
+       "場[ば]",
+       "tempat",
+       "Tempat kerja yang sedang dibersihkan."
+      ],
+      [
+       "✅",
+       "完了[かんりょう]",
+       "selesai",
+       "Selesai setelah bagian dekat pintu dipel dan kain diangkat."
+      ],
+      [
+       "🤲",
+       "持[も]つ",
+       "memegang; membawa",
+       "Pegang tangkai dengan jempol menahan, 30〜40 cm."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "後[うし]ろに下[さ]がりながら拭[ふ]きます。",
+       "Mengepel sambil mundur."
+      ],
+      [
+       "拭[ふ]いた所[ところ]を踏[ふ]まないでください。",
+       "Jangan injak bagian yang sudah dipel."
+      ],
+      [
+       "足[あし]は肩[かた]の幅[はば]に開[ひら]きます。",
+       "Buka kaki selebar bahu."
+      ],
+      [
+       "まず、壁[かべ]のそばから拭[ふ]きます。",
+       "Pertama, pel dari pinggir dinding."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Pel kiri-kanan sambil mundur",
+     "ikon": "🧽",
+     "jp": "左右[さゆう]に動[うご]かしながら下[さ]がります。",
+     "kali": 5
+    },
+    {
+     "t": "urut",
+     "judul": "Cuci dan rapikan kain pel",
+     "langkah": [
+      [
+       "モップを柄[え]から外[はず]します。",
+       "Lepas kain pel dari tangkai"
+      ],
+      [
+       "水[みず]で洗[あら]います。",
+       "Cuci dengan air"
+      ],
+      [
+       "二[ふた]つに分[わ]けます。",
+       "Belah jadi dua bagian"
+      ],
+      [
+       "絞[しぼ]ります。",
+       "Peras"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Mengosongkan ember",
+      "Membawa sapu",
+      "Mengisi ember dengan air"
+     ],
+     "benar": 2,
+     "jelas": "バケツ = ember.",
+     "jp": "バケツに水[みず]を入[い]れてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Rute mengepel yang efisien?",
+     "pilihan": [
+      "Mulai dari tengah lalu acak",
+      "Mulai dari pintu masuk dan berakhir di pintu masuk",
+      "Maju menginjak bagian basah"
+     ],
+     "benar": 1,
+     "jelas": "Satu rute, tanpa menginjak yang sudah dipel."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kain pel mulai kotor. Apa yang dilakukan?",
+     "pilihan": [
+      "Balik ke sisi yang masih bersih",
+      "Tekan lebih kuat",
+      "Lanjutkan sampai satu lantai selesai"
+     ],
+     "benar": 0,
+     "jelas": "Balik sisi, sekitar tiap 2 meter."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "一度[いちど]も踏[ふ]まないで出口[でぐち]まで戻[もど]れましたね。明日[あした]は掃除機[そうじき]です。",
+     "id": "Kamu kembali ke pintu tanpa sekali pun menginjak. Besok vacuum."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Penyedot debu",
+   "sumber": "bab2.json §7 \"Penyedot Debu\"; bab2.json §8 \"Penyedot Debu Tipe Upright\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]は掃除機[そうじき]です。電気[でんき]の道具[どうぐ]ですから、コードをよく見[み]てください。",
+     "id": "Hari ini vacuum. Ini alat listrik, jadi perhatikan kabelnya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👤",
+       "責任者[せきにんしゃ]",
+       "penanggung jawab (PIC); atasan",
+       "Kerusakan alat segera dilaporkan kepadanya."
+      ],
+      [
+       "📣",
+       "報告[ほうこく]",
+       "melapor; laporan",
+       "Lapor bila ada bunyi aneh, panas, atau rusak."
+      ],
+      [
+       "⚡",
+       "漏電[ろうでん]",
+       "kebocoran listrik",
+       "Colokkan ke stop kontak berpengaman kebocoran listrik."
+      ],
+      [
+       "🔌",
+       "プラグ",
+       "steker (colokan)",
+       "Dicabut dengan memegang badannya, bukan menarik kabel."
+      ],
+      [
+       "〰️",
+       "コード",
+       "kabel listrik",
+       "Urai dulu; setelah selesai dilap dan digulung."
+      ],
+      [
+       "🔻",
+       "ノズル",
+       "nosel",
+       "Saat maju angkat sedikit ujung depan."
+      ],
+      [
+       "🦯",
+       "ウォンド",
+       "wand (tongkat penyedot)",
+       "Tongkat yang menghubungkan nosel dan selang."
+      ],
+      [
+       "🐍",
+       "ホース",
+       "selang",
+       "Jangan ditarik untuk memindahkan mesin."
+      ],
+      [
+       "🛍️",
+       "紙袋[かみぶくろ]",
+       "kantung kertas (penyedot debu)",
+       "Ganti kalau sudah terisi 2/3."
+      ],
+      [
+       "📦",
+       "本体[ほんたい]",
+       "body (badan mesin)",
+       "Pindahkan dengan tangan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "コードを引[ひ]っ張[ぱ]らないでください。",
+       "Jangan tarik kabel."
+      ],
+      [
+       "ノズルを幅木[はばき]にぶつけないでください。",
+       "Jangan sampai nosel menabrak plint."
+      ],
+      [
+       "壊[こわ]れた時[とき]は、責任者[せきにんしゃ]に報告[ほうこく]します。",
+       "Kalau rusak, lapor ke PIC."
+      ],
+      [
+       "紙袋[かみぶくろ]は三分[さんぶん]の二[に]で交換[こうかん]します。",
+       "Kantung diganti saat terisi 2/3."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Selesai memakai vacuum",
+     "langkah": [
+      [
+       "プラグを持[も]って抜[ぬ]きます。",
+       "Cabut dengan memegang steker"
+      ],
+      [
+       "コードをまっすぐに伸[の]ばします。",
+       "Luruskan kabel"
+      ],
+      [
+       "コードを布[ぬの]で拭[ふ]きます。",
+       "Lap kabel"
+      ],
+      [
+       "絡[から]まないように巻[ま]きます。",
+       "Gulung tanpa terbelit"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Tarik kabelnya kuat-kuat",
+      "Nyalakan mesinnya",
+      "Cabut dengan memegang steker"
+     ],
+     "benar": 2,
+     "jelas": "持って = sambil memegang; 抜く = mencabut.",
+     "jp": "プラグを持[も]って抜[ぬ]いてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Vacuum untuk karpet, sikatnya memukul bulu karpet. Tipe apa?",
+     "pilihan": [
+      "Wet (basah)",
+      "Upright",
+      "Handy"
+     ],
+     "benar": 1,
+     "jelas": "Upright mengangkat kotoran karpet dengan sikat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mesin berbunyi aneh dan panas tidak wajar. Lalu?",
+     "pilihan": [
+      "Hentikan dan lapor ke PIC",
+      "Siram dengan air",
+      "Pakai terus sampai selesai"
+     ],
+     "benar": 0,
+     "jelas": "Ketidaknormalan mesin harus dilaporkan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "コードの巻[ま]き方[かた]が上手[じょうず]になりました。明日[あした]はタオルです。",
+     "id": "Gulungan kabelmu sudah rapi. Besok handuk lap."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Lap pembersih horizontal dan vertikal",
+   "sumber": "bab2.json §9 \"Lap Pembersih (Horizontal)\"; bab2.json §10 \"Lap Pembersih (Vertikal)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はタオルの使[つか]い方[かた]です。色[いろ]と順番[じゅんばん]に注意[ちゅうい]してください。",
+     "id": "Hari ini cara memakai lap. Perhatikan warna dan urutan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🟦",
+       "タオル",
+       "lap; handuk lap",
+       "Warnanya menandakan fungsi; jangan dipakai untuk lantai."
+      ],
+      [
+       "🌬️",
+       "乾拭[からぶ]き",
+       "mengelap kering",
+       "Lap kering setelah lap basah."
+      ],
+      [
+       "⏩",
+       "はやく",
+       "cepat",
+       "Kata untuk meminta cepat."
+      ],
+      [
+       "🟰",
+       "おなじ",
+       "sama",
+       "Fungsi lap tidak sama menurut warna."
+      ],
+      [
+       "2️⃣",
+       "二回[にかい]",
+       "dua kali",
+       "Lap basah lalu lap kering: dua kali."
+      ],
+      [
+       "◼️",
+       "四隅[よすみ]",
+       "empat sudut",
+       "Sudut meja dan kaca dilap khusus."
+      ],
+      [
+       "⚠️",
+       "注意[ちゅうい]",
+       "perhatian, hati-hati",
+       "Jangan memeras lap dengan posisi horizontal."
+      ],
+      [
+       "🔍",
+       "確認[かくにん]",
+       "pengecekan",
+       "Cek dengan mata apakah masih ada sisa kotoran."
+      ],
+      [
+       "🔢",
+       "順番[じゅんばん]",
+       "urutan",
+       "Meja: tepi dulu, baru tengah."
+      ],
+      [
+       "🟤",
+       "汚[よご]れる",
+       "kotor",
+       "Kalau sisi lap kotor, lipat ke bagian bersih."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "机[つくえ]のタオルで床[ゆか]を拭[ふ]かないでください。",
+       "Jangan lap lantai dengan lap meja."
+      ],
+      [
+       "汚[よご]れたら、きれいな面[めん]に折[お]ります。",
+       "Kalau kotor, lipat ke sisi bersih."
+      ],
+      [
+       "ぐるぐる回[まわ]して拭[ふ]かないでください。",
+       "Jangan mengelap berputar-putar."
+      ],
+      [
+       "最後[さいご]に目[め]で確認[かくにん]します。",
+       "Terakhir cek dengan mata."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Mengelap meja",
+     "langkah": [
+      [
+       "端[はし]と角[かど]を拭[ふ]きます。",
+       "Lap tepi dan sudut"
+      ],
+      [
+       "タオルをきれいな面[めん]に折[お]ります。",
+       "Lipat ke sisi bersih"
+      ],
+      [
+       "真[ま]ん中[なか]を拭[ふ]きます。",
+       "Lap bagian tengah"
+      ],
+      [
+       "汚[よご]れがないか確認[かくにん]します。",
+       "Cek sisa kotoran"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Lap kaca dari atas ke bawah",
+     "ikon": "🪟",
+     "jp": "上[うえ]から下[した]へ拭[ふ]きます。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Mengepel lantai",
+      "Menyiram meja dengan air",
+      "Mengelap meja dengan lap kering"
+     ],
+     "benar": 2,
+     "jelas": "乾拭き = lap kering.",
+     "jp": "机[つくえ]を乾拭[からぶ]きしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa lap punya warna berbeda?",
+     "pilihan": [
+      "Supaya kelihatan indah saja",
+      "Fungsinya berbeda sehingga pemakaiannya dibedakan",
+      "Menurut jabatan pemakainya"
+     ],
+     "benar": 1,
+     "jelas": "Warna = fungsi."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Cara memeras lap yang benar?",
+     "pilihan": [
+      "Lipat, lalu peras dengan siku dilebarkan",
+      "Peras dengan posisi horizontal",
+      "Tidak diperas sama sekali"
+     ],
+     "benar": 0,
+     "jelas": "Siku dilebarkan, jangan posisi horizontal."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "色[いろ]を一度[いちど]も間違[まちが]えませんでしたね。明日[あした]からトイレ掃除[そうじ]です。",
+     "id": "Kamu tak sekali pun salah warna. Mulai besok membersihkan toilet."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Toilet: tempat sampah dan wastafel",
+   "sumber": "bab2.json §11 \"Pembersihan Toilet\"; bab2.json §12 \"Toilet ① Tempat Sampah dan Pengisian Ulang\"; bab2.json §13 \"Toilet ② Wastafel\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はトイレです。汚[よご]れが少[すく]ない所[ところ]から始[はじ]めます。",
+     "id": "Hari ini toilet. Mulai dari tempat yang kotorannya paling sedikit."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧤",
+       "手袋[てぶくろ]",
+       "sarung tangan",
+       "Dipakai untuk mengolah sampah dan membersihkan toilet."
+      ],
+      [
+       "🟩",
+       "養生[ようじょう]マット",
+       "curing mat (alas peralatan)",
+       "Alas tempat menaruh peralatan."
+      ],
+      [
+       "⬜",
+       "白[しろ]パッド",
+       "pad putih",
+       "Disemprot pembersih untuk menggosok wastafel."
+      ],
+      [
+       "🚹",
+       "小便器[しょうべんき]",
+       "urinoir",
+       "Dibersihkan sesudah wastafel."
+      ],
+      [
+       "🚽",
+       "大便器[だいべんき]",
+       "kloset (WC)",
+       "Dibersihkan sesudah urinoir."
+      ],
+      [
+       "🚰",
+       "洗面台[せんめんだい]",
+       "wastafel",
+       "Dibersihkan mulai dari bagian atas."
+      ],
+      [
+       "🚿",
+       "蛇口[じゃぐち]",
+       "keran",
+       "Dibersihkan pertama di area wastafel."
+      ],
+      [
+       "🕳️",
+       "排水口[はいすいこう]",
+       "lubang pembuangan (afur)",
+       "Bersihkan sampah dan rambut."
+      ],
+      [
+       "🗑️",
+       "ごみ箱[ばこ]",
+       "tempat sampah",
+       "Ganti kantung; lap tutup yang kotor dengan lap biru."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "まず、フロアサインを置[お]きます。",
+       "Pertama pasang floor sign."
+      ],
+      [
+       "石[せっ]けんと紙[かみ]が三分[さんぶん]の一[いち]になったら、補充[ほじゅう]します。",
+       "Isi ulang bila sabun/tisu tinggal 1/3."
+      ],
+      [
+       "水[みず]あかを残[のこ]さないでください。",
+       "Jangan sisakan kerak air."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan membersihkan wastafel",
+     "langkah": [
+      [
+       "手袋[てぶくろ]をします。",
+       "Pakai sarung tangan"
+      ],
+      [
+       "白[しろ]パッドに洗剤[せんざい]をかけます。",
+       "Semprot pembersih ke pad putih"
+      ],
+      [
+       "蛇口[じゃぐち]・洗面台[せんめんだい]・排水口[はいすいこう]を洗[あら]います。",
+       "Cuci keran, wastafel, afur"
+      ],
+      [
+       "濡[ぬ]れたタオルで拭[ふ]きます。",
+       "Lap basah"
+      ],
+      [
+       "乾[かわ]いたタオルで拭[ふ]きます。",
+       "Lap kering"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Gosok wastafel",
+     "ikon": "🚰",
+     "jp": "白[しろ]パッドで洗面台[せんめんだい]を洗[あら]います。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Menaruh alat di atas curing mat",
+      "Menaruh alat di dalam wastafel",
+      "Membuang curing mat"
+     ],
+     "benar": 0,
+     "jelas": "〜の上に置く = taruh di atas ~.",
+     "jp": "道具[どうぐ]を養生[ようじょう]マットの上[うえ]に置[お]いてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Urutan umum membersihkan toilet?",
+     "pilihan": [
+      "Lantai → kloset → urinoir → wastafel → tempat sampah",
+      "Kloset → lantai → wastafel → tempat sampah → urinoir",
+      "Tempat sampah → wastafel → urinoir → kloset → lantai"
+     ],
+     "benar": 2,
+     "jelas": "Dari yang sedikit kotor ke yang paling kotor."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Dari mana mulai membersihkan debu di toilet?",
+     "pilihan": [
+      "Dari lantai",
+      "Dari tempat yang tinggi",
+      "Dari dalam kloset"
+     ],
+     "benar": 1,
+     "jelas": "Debu tempat tinggi dulu, pakai kemoceng."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "鏡[かがみ]の裏側[うらがわ]まで拭[ふ]きましたね。明日[あした]は便器[べんき]と床[ゆか]です。",
+     "id": "Sampai sisi belakang cermin kamu lap. Besok urinoir, kloset, lantai."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Toilet: urinoir, kloset, lantai",
+   "sumber": "bab2.json §14 \"Toilet ③ Urinoir\"; bab2.json §15 \"Toilet ④ Kloset (WC)\"; bab2.json §16 \"Toilet ⑤ Lantai\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はトイレの後半[こうはん]です。昨日[きのう]のように、順番[じゅんばん]を守[まも]ってください。",
+     "id": "Hari ini bagian kedua toilet. Seperti kemarin, ikuti urutan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🕸️",
+       "目皿[めざら]",
+       "penutup lubang urinoir",
+       "Dicuci bersih agar tidak bau; hati-hati jangan pecah."
+      ],
+      [
+       "⭕",
+       "リム",
+       "rim (tepi dalam kloset)",
+       "Sisi belakangnya sering menyimpan kotoran."
+      ],
+      [
+       "📡",
+       "人感[じんかん]センサー",
+       "sensor manusia",
+       "Ditutup kain dulu sebelum membersihkan urinoir."
+      ],
+      [
+       "💧",
+       "汚水[おすい]",
+       "air kotor",
+       "Sikat ditiriskan; kotak menampung air kotornya."
+      ],
+      [
+       "📍",
+       "場所[ばしょ]",
+       "tempat",
+       "Rak dan pegangan: tempat yang sering disentuh."
+      ],
+      [
+       "🤔",
+       "忘[わす]れる",
+       "lupa",
+       "Jangan lupa lantai di bawah tempat sampah."
+      ],
+      [
+       "🌊",
+       "流[なが]す",
+       "mengalirkan",
+       "Bagian dalam urinoir dibilas sekali dengan air."
+      ],
+      [
+       "🔓",
+       "外[はず]す",
+       "melepas",
+       "Penutup lubang dilepas, sarung tangan dilepas di akhir."
+      ],
+      [
+       "🤲",
+       "取[と]る",
+       "mengambil",
+       "Mengambil kain lap atau alat."
+      ],
+      [
+       "🔧",
+       "作業[さぎょう]",
+       "pekerjaan, operasi",
+       "Diurutkan dari bersih ke kotor."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "センサーをタオルで覆[おお]ってから掃除[そうじ]します。",
+       "Tutup sensor dengan kain, baru bersihkan."
+      ],
+      [
+       "ひざを床[ゆか]につけないでください。",
+       "Lutut jangan menyentuh lantai."
+      ],
+      [
+       "小便器[しょうべんき]は割[わ]れやすいです。モップをぶつけないでください。",
+       "Urinoir mudah pecah. Jangan tabrak dengan pel."
+      ],
+      [
+       "トイレの床[ゆか]は赤[あか]いモップで拭[ふ]きます。",
+       "Lantai toilet dipel dengan pel merah."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tiga langkah kloset",
+     "langkah": [
+      [
+       "内側[うちがわ]を洗[あら]います。",
+       "Bersihkan bagian dalam"
+      ],
+      [
+       "外側[そとがわ]を濡[ぬ]れたタオルで拭[ふ]きます。",
+       "Bagian luar, lap basah"
+      ],
+      [
+       "外側[そとがわ]を乾[かわ]いたタオルで拭[ふ]きます。",
+       "Bagian luar, lap kering"
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Membersihkan urinoir",
+     "langkah": [
+      [
+       "センサーを覆[おお]います。",
+       "Tutup sensor"
+      ],
+      [
+       "目皿[めざら]を外[はず]します。",
+       "Lepas penutup lubang"
+      ],
+      [
+       "内側[うちがわ]を上[うえ]から下[した]へ洗[あら]います。",
+       "Cuci dalam dari atas ke bawah"
+      ],
+      [
+       "外側[そとがわ]を拭[ふ]きます。",
+       "Lap bagian luar"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Melepas penutup lubang urinoir",
+      "Menekan sensor",
+      "Mengisi ulang tisu"
+     ],
+     "benar": 0,
+     "jelas": "目皿 = penutup lubang urinoir.",
+     "jp": "目皿[めざら]を外[はず]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pel warna apa untuk lantai toilet?",
+     "pilihan": [
+      "Putih",
+      "Biru",
+      "Merah"
+     ],
+     "benar": 2,
+     "jelas": "Merah khusus toilet, putih untuk lainnya."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa penutup lubang urinoir harus dicuci teliti?",
+     "pilihan": [
+      "Supaya sensor menyala",
+      "Kalau kotor jadi penyebab bau",
+      "Supaya air tidak pernah mengalir"
+     ],
+     "benar": 1,
+     "jelas": "Kotoran di situ menimbulkan bau."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "においが全然[ぜんぜん]ありません。完璧[かんぺき]です。明日[あした]はごみと衛生[えいせい]です。",
+     "id": "Tidak ada bau sama sekali. Sempurna. Besok sampah dan kebersihan diri."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Limbah dan kontrol kebersihan",
+   "sumber": "bab2.json §17 \"Mengolah Limbah\"; bab2.json §18 \"Mengenai Kontrol Kebersihan\"; bab2.json §19 \"Proses Cleaning dan Keamanannya\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はごみの分別[ぶんべつ]と安全[あんぜん]です。少[すこ]し信頼[しんらい]して、あなたに回収[かいしゅう]を任[まか]せます。",
+     "id": "Hari ini pemilahan sampah dan keselamatan. Saya mulai percaya, pengumpulan sampah saya serahkan padamu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔍",
+       "点検[てんけん]",
+       "pemeriksaan; inspeksi",
+       "Alat dan mesin dicek sebelum mulai kerja."
+      ],
+      [
+       "🛠️",
+       "不具合[ふぐあい]",
+       "kerusakan; gangguan fungsi",
+       "Gangguan mesin bisa menimbulkan kecelakaan."
+      ],
+      [
+       "❓",
+       "紛失[ふんしつ]",
+       "kehilangan; hilang",
+       "Barang hilang menimbulkan komplain."
+      ],
+      [
+       "💬",
+       "相談[そうだん]",
+       "konsultasi; berdiskusi",
+       "Barang tak jelas dikonsultasikan ke PIC."
+      ],
+      [
+       "🗑️",
+       "廃棄物[はいきぶつ]",
+       "limbah; sampah",
+       "Dikumpulkan dengan keranjang limbah dan sarung tangan."
+      ],
+      [
+       "♻️",
+       "分別[ぶんべつ]",
+       "pemisahan jenis sampah",
+       "Dilakukan setelah semua sampah terkumpul."
+      ],
+      [
+       "🧼",
+       "手洗[てあら]い",
+       "cuci tangan",
+       "Dilakukan lebih dari 20 detik setelah bekerja."
+      ],
+      [
+       "🦠",
+       "感染予防[かんせんよぼう]",
+       "pencegahan infeksi",
+       "Cuci tangan melindungi dirimu sendiri."
+      ],
+      [
+       "🧴",
+       "衛生[えいせい]",
+       "kebersihan; sanitasi",
+       "Perhatikan masker, penutup kepala, sarung tangan."
+      ],
+      [
+       "🤸",
+       "転倒[てんとう]",
+       "terjungkal; jatuh terpeleset",
+       "Sekitar 40% kecelakaan di pekerjaan ini."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ごみか分[わ]からない物[もの]は、捨[す]てないでください。",
+       "Barang yang belum jelas sampah, jangan dibuang."
+      ],
+      [
+       "新聞[しんぶん]と本[ほん]は、ごみ袋[ぶくろ]に入[い]れません。",
+       "Koran dan buku tidak dimasukkan ke kantong sampah."
+      ],
+      [
+       "手[て]は二十秒以上[にじゅうびょういじょう]洗[あら]います。",
+       "Cuci tangan lebih dari 20 detik."
+      ],
+      [
+       "注射[ちゅうしゃ]の針[はり]は手[て]で触[さわ]らないでください。",
+       "Jarum suntik jangan disentuh tangan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan mencuci tangan",
+     "langkah": [
+      [
+       "水[みず]でぬらして、石[せっ]けんで手[て]のひらを洗[あら]います。",
+       "Basahi, sabuni telapak"
+      ],
+      [
+       "手[て]の甲[こう]を洗[あら]います。",
+       "Punggung tangan"
+      ],
+      [
+       "指先[ゆびさき]と爪[つめ]を洗[あら]います。",
+       "Ujung jari dan kuku"
+      ],
+      [
+       "指[ゆび]の間[あいだ]と親指[おやゆび]を洗[あら]います。",
+       "Sela jari dan ibu jari"
+      ],
+      [
+       "手首[てくび]を洗[あら]います。",
+       "Pergelangan tangan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Memisahkan kaleng dan botol plastik",
+      "Mencampur semua sampah",
+      "Membuang koran ke kantong"
+     ],
+     "benar": 0,
+     "jelas": "分別 = memisahkan jenis sampah.",
+     "jp": "缶[かん]とペットボトルを分別[ぶんべつ]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ada tas kertas di samping tempat sampah. Lalu?",
+     "pilihan": [
+      "Langsung buang",
+      "Bawa pulang",
+      "Jangan dibuang, konsultasikan ke PIC"
+     ],
+     "benar": 2,
+     "jelas": "Bisa jadi barang milik orang."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Campuran apa yang sangat berbahaya?",
+     "pilihan": [
+      "Air dengan sabun tangan",
+      "Pembersih klorin dengan pembersih asam",
+      "Lap kering dengan air"
+     ],
+     "benar": 1,
+     "jelas": "Klorin + asam menimbulkan keracunan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "落[お]とし物[もの]をすぐ相談[そうだん]してくれて、助[たす]かりました。明日[あした]から定期清掃[ていきせいそう]です。",
+     "id": "Kamu langsung konsultasi soal barang temuan, sangat membantu. Mulai besok pembersihan berkala."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Bahan lantai dan jenis kotoran",
+   "sumber": "bab3.json §1 \"Membersihkan Permukaan Lantai: Material Lantai\"; bab3.json §2 \"Pengetahuan Mengenai Kotoran\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]から定期清掃[ていきせいそう]です。床[ゆか]と汚[よご]れの種類[しゅるい]を見分[みわ]けます。",
+     "id": "Mulai hari ini pembersihan berkala. Kita bedakan jenis lantai dan kotoran."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🟫",
+       "弾性床材[だんせいゆかざい]",
+       "lantai elastis (vinil, linoleum, karet)",
+       "Lantai tipe plastik, linoleum, atau karet."
+      ],
+      [
+       "🧶",
+       "カーペット",
+       "karpet",
+       "Menyimpan noda dan debu di celahnya."
+      ],
+      [
+       "🏜️",
+       "無機質[むきしつ]",
+       "anorganik",
+       "Kotoran seperti debu pasir, kapas, debu rokok."
+      ],
+      [
+       "💧",
+       "水溶性[すいようせい]",
+       "larut air",
+       "Noda cair dan minuman."
+      ],
+      [
+       "🛢️",
+       "油溶性[ゆようせい]",
+       "larut minyak",
+       "Bekas hak sepatu dan minyak kulit."
+      ],
+      [
+       "🦠",
+       "感染性[かんせんせい]",
+       "dapat menularkan penyakit",
+       "Jamur dan kutu."
+      ],
+      [
+       "🗂️",
+       "種類[しゅるい]",
+       "jenis",
+       "Material lantai dasar dibagi 5 jenis."
+      ],
+      [
+       "🫧",
+       "落[お]ちる",
+       "jatuh, terlepas",
+       "Bekas sinar matahari tidak bisa hilang dengan cara biasa."
+      ],
+      [
+       "↔️",
+       "違[ちが]う",
+       "berbeda",
+       "Kotoran berbeda menurut lantai dan tempat."
+      ],
+      [
+       "📐",
+       "原則[げんそく]",
+       "prinsip",
+       "Pilih cara sesuai material lantai dan kotoran."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "床材[ゆかざい]と汚[よご]れに合[あ]う方法[ほうほう]を選[えら]びます。",
+       "Pilih cara yang cocok dengan lantai dan kotoran."
+      ],
+      [
+       "定期清掃[ていきせいそう]では、ポリッシャーを使[つか]います。",
+       "Pembersihan berkala memakai polisher."
+      ],
+      [
+       "日[ひ]に焼[や]けた跡[あと]は、普通[ふつう]の掃除[そうじ]では落[お]ちません。",
+       "Bekas terbakar matahari tak hilang dengan cara biasa."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Sebelum memilih cara membersihkan",
+     "langkah": [
+      [
+       "床材[ゆかざい]を確認[かくにん]します。",
+       "Cek material lantai"
+      ],
+      [
+       "汚[よご]れの種類[しゅるい]を確認[かくにん]します。",
+       "Cek jenis kotoran"
+      ],
+      [
+       "洗剤[せんざい]と道具[どうぐ]を選[えら]びます。",
+       "Pilih pembersih dan alat"
+      ],
+      [
+       "掃除[そうじ]を始[はじ]めます。",
+       "Mulai membersihkan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Lantai mana yang ditunjuk?",
+     "pilihan": [
+      "Goresan di lantai batu",
+      "Noda di karpet",
+      "Jamur di tatami"
+     ],
+     "benar": 1,
+     "jelas": "染み = noda.",
+     "jp": "カーペットの染[し]みを見[み]てください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bekas hak sepatu termasuk kotoran apa?",
+     "pilihan": [
+      "油溶性[ゆようせい]",
+      "水溶性[すいようせい]",
+      "無機質[むきしつ]"
+     ],
+     "benar": 0,
+     "jelas": "Bekas hak dan minyak kulit = tipe minyak."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana termasuk lantai batu/keras?",
+     "pilihan": [
+      "Flooring dan cork",
+      "Vinil dan karet",
+      "Marmer, keramik, semen"
+     ],
+     "benar": 2,
+     "jelas": "Lantai keras: batu, keramik, semen."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "汚[よご]れを見[み]る目[め]ができてきましたね。明日[あした]は洗剤[せんざい]です。",
+     "id": "Matamu mulai jeli melihat kotoran. Besok deterjen."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Deterjen dan pencegahan",
+   "sumber": "bab3.json §3 \"Pengetahuan Mengenai Karbol (Deterjen)\"; bab3.json §4 \"Cara Membersihkan dan Tindakan Pencegahan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]は洗剤[せんざい]です。危[あぶ]ないですから、使[つか]う前[まえ]に必[かなら]ず種類[しゅるい]を確認[かくにん]してください。",
+     "id": "Hari ini deterjen. Berbahaya, jadi selalu cek jenisnya sebelum dipakai."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "☣️",
+       "塩素系[えんそけい]",
+       "berbahan dasar klorin",
+       "Jangan pernah dicampur dengan asam."
+      ],
+      [
+       "🔴",
+       "酸性[さんせい]",
+       "asam",
+       "pH 0: pembersih toilet asam dan karat besi."
+      ],
+      [
+       "🟢",
+       "中性[ちゅうせい]",
+       "netral",
+       "Sekitar pH 6–8: untuk lantai, karpet, sabun tangan."
+      ],
+      [
+       "🔵",
+       "アルカリ性[せい]",
+       "bersifat basa (alkali)",
+       "pH 11–14: pembersih cat, jamur, oven."
+      ],
+      [
+       "⬆️",
+       "〜すぎる",
+       "terlalu ~",
+       "Dipakai untuk \"terlalu ~\"."
+      ],
+      [
+       "⚖️",
+       "〜より",
+       "dibandingkan ~",
+       "Dipakai untuk membandingkan."
+      ],
+      [
+       "🫧",
+       "界面活性剤[かいめんかっせいざい]",
+       "surfaktan",
+       "Punya bagian suka air dan tidak suka air."
+      ],
+      [
+       "💉",
+       "浸透[しんとう]",
+       "penetrasi; meresap",
+       "Langkah pertama: meresap ke kotoran."
+      ],
+      [
+       "🧪",
+       "樹脂[じゅし]",
+       "resin",
+       "Bahan wax resin: uretan atau akrilik."
+      ],
+      [
+       "🛢️",
+       "油[あぶら]",
+       "minyak; lemak",
+       "Kotoran tipe minyak."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "洗剤[せんざい]を使[つか]う時[とき]は、手袋[てぶくろ]をします。",
+       "Selalu pakai sarung tangan saat memakai deterjen."
+      ],
+      [
+       "塩素系[えんそけい]と酸性[さんせい]を混[ま]ぜないでください。",
+       "Jangan campur klorin dengan asam."
+      ],
+      [
+       "目[め]に入[はい]ったら、すぐ病院[びょういん]へ行[い]きます。",
+       "Kalau kena mata, segera ke rumah sakit."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cara deterjen bekerja",
+     "langkah": [
+      [
+       "汚[よご]れに浸透[しんとう]します。",
+       "Meresap ke kotoran"
+      ],
+      [
+       "汚[よご]れを離[はな]します。",
+       "Memisahkan"
+      ],
+      [
+       "汚[よご]れを浮[う]かせます。",
+       "Mengangkat"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Deterjen asam",
+      "Deterjen netral",
+      "Pemutih klorin"
+     ],
+     "benar": 1,
+     "jelas": "中性 = netral.",
+     "jp": "中性[ちゅうせい]の洗剤[せんざい]を持[も]ってきてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Deterjen pH 0 termasuk apa?",
+     "pilihan": [
+      "酸性[さんせい]",
+      "中性[ちゅうせい]",
+      "アルカリ性[せい]"
+     ],
+     "benar": 0,
+     "jelas": "pH rendah = asam."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Rute pembersihan dasar yang benar?",
+     "pilihan": [
+      "Dari bawah ke atas",
+      "Dari tempat luas lalu berhenti di mana saja",
+      "Dari atas ke bawah, dari yang sedikit ke yang banyak kotor"
+     ],
+     "benar": 2,
+     "jelas": "Atas→bawah, sedikit kotor→banyak kotor."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "ラベルを読[よ]んでから使[つか]いましたね。安心[あんしん]しました。明日[あした]はポリッシャーです。",
+     "id": "Kamu baca label dulu. Saya tenang. Besok polisher."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Polisher: persiapan dan kendali",
+   "sumber": "bab3.json §5 \"Polisher: Peralatan dan Persiapan\"; bab3.json §6 \"Polisher: Menegakkan dan Mengendalikan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "いよいよポリッシャーです。怖[こわ]くなったら、レバーを離[はな]してください。",
+     "id": "Akhirnya polisher. Kalau takut, lepaskan tuasnya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌀",
+       "ポリッシャー",
+       "polisher (mesin pembersih lantai)",
+       "Mesin pencuci lantai berputar."
+      ],
+      [
+       "⚪",
+       "パッド",
+       "pad",
+       "Dipasang saat polisher dibaringkan."
+      ],
+      [
+       "🔘",
+       "フロアパッド",
+       "floor pad",
+       "Alas pad ditempel padanya lalu diputar dan dikunci."
+      ],
+      [
+       "🦯",
+       "ハンドル",
+       "pegangan (handle)",
+       "Tingginya menentukan arah gerak."
+      ],
+      [
+       "🔒",
+       "セーフティロック",
+       "safety lock",
+       "Didorong sambil memegang tuas kanan."
+      ],
+      [
+       "🦵",
+       "スタンド",
+       "penyangga (stand)",
+       "Penyangga saat polisher dibaringkan."
+      ],
+      [
+       "🖐️",
+       "使用[しよう]",
+       "penggunaan",
+       "Cek dulu apakah mesin berfungsi sebelum dipakai."
+      ],
+      [
+       "✋",
+       "離[はな]す",
+       "melepaskan",
+       "Lepas tuas = mesin berhenti."
+      ],
+      [
+       "⚙️",
+       "動作[どうさ]",
+       "gerakan, bekerja (mesin)",
+       "Tuas kanan putaran, tuas kiri semprot pembersih."
+      ],
+      [
+       "🦶",
+       "足[あし]",
+       "kaki",
+       "Roda dikunci dan didorong dengan kaki."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "道具[どうぐ]は養生[ようじょう]マットの上[うえ]に置[お]きます。",
+       "Alat ditaruh di atas curing mat."
+      ],
+      [
+       "あわてないで、レバーを離[はな]します。",
+       "Jangan panik, lepaskan tuas."
+      ],
+      [
+       "パッドは水平[すいへい]にします。",
+       "Pad harus horizontal."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menegakkan polisher",
+     "langkah": [
+      [
+       "スタンドを戻[もど]します。",
+       "Tarik kembali penyangga"
+      ],
+      [
+       "車輪[しゃりん]をロックします。",
+       "Kunci roda"
+      ],
+      [
+       "ハンドルの高[たか]さを合[あ]わせます。",
+       "Sesuaikan posisi pegangan"
+      ],
+      [
+       "セーフティロックを押[お]してレバーを握[にぎ]ります。",
+       "Dorong safety lock, pegang tuas"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Kendalikan polisher",
+     "ikon": "🌀",
+     "jp": "ハンドルを上[あ]げたり下[さ]げたりします。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Genggam tuas lebih kuat",
+      "Lepaskan tuas",
+      "Angkat kabelnya"
+     ],
+     "benar": 1,
+     "jelas": "離して = lepaskan.",
+     "jp": "危[あぶ]ない！レバーを離[はな]して！"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pegangan dinaikkan sedikit. Polisher bergerak ke mana?",
+     "pilihan": [
+      "Ke kanan",
+      "Ke kiri",
+      "Berhenti total"
+     ],
+     "benar": 0,
+     "jelas": "Naik → kanan, turun → kiri."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tuas kiri berfungsi untuk apa?",
+     "pilihan": [
+      "Memutar pad",
+      "Mengunci roda",
+      "Menyemprotkan karbol"
+     ],
+     "benar": 2,
+     "jelas": "Kanan = putaran, kiri = semprot."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "最初[さいしょ]は逃[に]げましたが、最後[さいご]は上手[じょうず]でした。明日[あした]は床[ゆか]を洗[あら]いましょう。",
+     "id": "Awalnya mesinnya lari, akhirnya kamu mahir. Besok kita cuci lantai."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Polisher: bersihkan dan rapikan",
+   "sumber": "bab3.json §7 \"Polisher: Cara Membersihkan Lantai\"; bab3.json §8 \"Polisher: Setelah Selesai\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はポリッシャーで床[ゆか]を洗[あら]います。コードに気[き]をつけてください。",
+     "id": "Hari ini cuci lantai dengan polisher. Hati-hati kabelnya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔄",
+       "反時計回[はんとけいまわ]り",
+       "berlawanan arah jarum jam",
+       "Sisi luar dibersihkan dengan arah ini."
+      ],
+      [
+       "⬇️",
+       "圧[あつ]",
+       "tekanan",
+       "Pad horizontal agar merata."
+      ],
+      [
+       "❗",
+       "必要[ひつよう]",
+       "perlu",
+       "Furnitur dipindah bila perlu."
+      ],
+      [
+       "📦",
+       "片付[かたづ]ける",
+       "membereskan",
+       "Langkah terakhir setelah mencuci."
+      ],
+      [
+       "🦶",
+       "踏[ふ]む",
+       "menginjak",
+       "Kabel tidak boleh terinjak."
+      ],
+      [
+       "💧",
+       "受[う]ける",
+       "menerima",
+       "Air kotor dikumpulkan jangan sampai menetes."
+      ],
+      [
+       "🏟️",
+       "広[ひろ]い",
+       "luas",
+       "Area luas dibagi dulu jadi beberapa bagian."
+      ],
+      [
+       "📋",
+       "手順[てじゅん]",
+       "prosedur",
+       "Debu → cuci → kumpulkan air kotor → wax."
+      ],
+      [
+       "🧭",
+       "方[かた]",
+       "cara",
+       "Cara: gerakkan dari pegangan, tanpa banyak tenaga."
+      ],
+      [
+       "👀",
+       "気[き]",
+       "perhatian",
+       "気をつける = berhati-hati."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "コンセントから遠[とお]い所[ところ]から始[はじ]めます。",
+       "Mulai dari tempat terjauh dari stop kontak."
+      ],
+      [
+       "コードを踏[ふ]まないでください。",
+       "Jangan injak kabel."
+      ],
+      [
+       "パッドを外[はず]す前[まえ]に、プラグを抜[ぬ]きます。",
+       "Sebelum melepas pad, cabut colokan."
+      ],
+      [
+       "幅[はば]の三分[さんぶん]の一[いち]を重[かさ]ねます。",
+       "Tumpuk 1/3 lebar pad."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Dari mencuci sampai menyimpan",
+     "langkah": [
+      [
+       "外側[そとがわ]を反時計回[はんとけいまわ]りに洗[あら]います。",
+       "Sisi luar, lawan jarum jam"
+      ],
+      [
+       "真[ま]ん中[なか]を後[うし]ろに下[さ]がりながら洗[あら]います。",
+       "Tengah, sambil mundur"
+      ],
+      [
+       "プラグを抜[ぬ]いてパッドを外[はず]します。",
+       "Cabut colokan, lepas pad"
+      ],
+      [
+       "本体[ほんたい]とコードを拭[ふ]いて片付[かたづ]けます。",
+       "Lap badan mesin dan kabel, bereskan"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Cuci lantai",
+     "ikon": "🌀",
+     "jp": "床[ゆか]を洗[あら]います。",
+     "kali": 5
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Memulai mencuci",
+      "Membuang alat",
+      "Membereskan alat setelah selesai"
+     ],
+     "benar": 2,
+     "jelas": "片付ける = membereskan.",
+     "jp": "終[お]わったら、道具[どうぐ]を片付[かたづ]けてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Maju dengan polisher, badan dimiringkan ke mana?",
+     "pilihan": [
+      "Ke kanan",
+      "Ke kiri",
+      "Ke belakang sampai rebah"
+     ],
+     "benar": 1,
+     "jelas": "Maju = miring kiri; mundur = miring kanan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bagaimana melepas colokan?",
+     "pilihan": [
+      "Pegang colokannya",
+      "Tarik kabelnya",
+      "Tendang dengan kaki"
+     ],
+     "benar": 0,
+     "jelas": "Pegang colokan, jangan tarik kabel."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "一人[ひとり]で最後[さいご]までできましたね。明日[あした]はガラスです。",
+     "id": "Kamu bisa sampai akhir sendirian. Besok kaca."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Kaca",
+   "sumber": "bab3.json §9 \"Membersihkan Kaca: Peralatan dan Aplikasi Sabun\"; bab3.json §10 \"Membersihkan Kaca: Menghilangkan Kotoran (Squeegee)\"; bab3.json §11 \"Membersihkan Kaca: Lap Basah dan Penutup\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はガラスです。お客様[きゃくさま]がよく見[み]る所[ところ]ですよ。",
+     "id": "Hari ini kaca. Tempat yang sering dilihat tamu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧴",
+       "シャンパー",
+       "window washer (alat oles sabun kaca)",
+       "Mengoleskan sabun kaca: 4 sudut dulu."
+      ],
+      [
+       "🪟",
+       "ウインドスクイジー",
+       "window cleaner (squeegee)",
+       "Ditarik lurus ke bawah sambil dimiringkan sedikit."
+      ],
+      [
+       "💼",
+       "仕事[しごと]",
+       "pekerjaan",
+       "Bukan hanya membersihkan, juga aman dan nyaman."
+      ],
+      [
+       "🆕",
+       "新[あたら]しい",
+       "baru",
+       "Lipat lap ke bagian yang masih baru/bersih."
+      ],
+      [
+       "✨",
+       "清潔[せいけつ]",
+       "bersih",
+       "Lingkungan bersih memberi kenyamanan."
+      ],
+      [
+       "🧹",
+       "除去[じょきょ]",
+       "penghilangan",
+       "Sisa sabun segera dihilangkan dengan lap."
+      ],
+      [
+       "📄",
+       "折[お]る",
+       "melipat",
+       "Lipat lap selebar bingkai."
+      ],
+      [
+       "📐",
+       "角度[かくど]",
+       "sudut (derajat)",
+       "Sesuaikan sudut squeegee saat menarik."
+      ],
+      [
+       "🔨",
+       "作[つく]る",
+       "membuat",
+       "Kita membuat lingkungan yang bersih."
+      ],
+      [
+       "✅",
+       "終[お]わる",
+       "selesai",
+       "Setelah selesai cek sisa sabun."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "まず、四隅[よすみ]に洗剤[せんざい]を塗[ぬ]ります。",
+       "Pertama oleskan sabun ke 4 sudut."
+      ],
+      [
+       "残[のこ]った洗剤[せんざい]はすぐ拭[ふ]きます。",
+       "Sisa sabun segera dilap."
+      ],
+      [
+       "枠[わく]を拭[ふ]く時[とき]、ガラスに触[さわ]らないでください。",
+       "Saat mengelap bingkai, jangan sentuh kaca."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Proses membersihkan kaca",
+     "langkah": [
+      [
+       "シャンパーで洗剤[せんざい]を塗[ぬ]ります。",
+       "Oleskan sabun"
+      ],
+      [
+       "スクイジーで汚[よご]れを取[と]ります。",
+       "Angkat dengan squeegee"
+      ],
+      [
+       "タオルで枠[わく]と床[ゆか]を拭[ふ]きます。",
+       "Lap bingkai dan lantai"
+      ],
+      [
+       "道具[どうぐ]を片付[かたづ]けます。",
+       "Bereskan alat"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Tarik squeegee",
+     "ikon": "🪟",
+     "jp": "上[うえ]から下[した]へまっすぐ引[ひ]きます。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Alat apa yang diminta?",
+     "pilihan": [
+      "Window washer",
+      "Polisher",
+      "Squeegee"
+     ],
+     "benar": 2,
+     "jelas": "ウインドスクイジー = window cleaner.",
+     "jp": "スクイジーを取[と]ってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Berapa lebar squeegee ditumpuk tiap tarikan?",
+     "pilihan": [
+      "Tidak ditumpuk",
+      "1/4",
+      "Seluruhnya"
+     ],
+     "benar": 1,
+     "jelas": "Tumpuk 1/4 lebar."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bagian tengah kaca diolesi sabun bagaimana?",
+     "pilihan": [
+      "Zig-zag tanpa ada yang terlewat",
+      "Satu titik saja",
+      "Tidak diolesi"
+     ],
+     "benar": 0,
+     "jelas": "Zig-zag, jangan ada yang belum teroles."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "ガラスに跡[あと]がありません。明日[あした]はホテルの客室[きゃくしつ]です。",
+     "id": "Kaca tanpa bekas. Besok kamar tamu hotel."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Kamar tamu: alur",
+   "sumber": "bab4.json §1 \"Alur Pembersihan Kamar Tamu (6.1)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]は客室[きゃくしつ]です。あなたを信[しん]じて、一緒[いっしょ]に部屋[へや]に入[はい]ります。",
+     "id": "Hari ini kamar tamu. Saya percaya padamu, kita masuk bersama."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🛏️",
+       "客室清掃[きゃくしつせいそう]",
+       "pembersihan kamar tamu",
+       "Dilakukan berurutan 10 langkah."
+      ],
+      [
+       "🚪",
+       "入室[にゅうしつ]",
+       "masuk kamar",
+       "Ketuk lalu ucapkan \"Housekeeping\"."
+      ],
+      [
+       "🪟",
+       "換気[かんき]",
+       "ventilasi",
+       "Buka jendela."
+      ],
+      [
+       "🗑️",
+       "回収[かいしゅう]",
+       "pengambilan, pengumpulan",
+       "Sampah diambil sambil cek barang tertinggal."
+      ],
+      [
+       "🔍",
+       "確認[かくにん]",
+       "pengecekan",
+       "Cek akhir lalu lapor."
+      ],
+      [
+       "🛁",
+       "浴室[よくしつ]",
+       "kamar mandi",
+       "Dibersihkan bersama toilet."
+      ],
+      [
+       "🧽",
+       "掃除[そうじ]",
+       "bersih-bersih",
+       "Kerja kering dulu, basah kemudian."
+      ],
+      [
+       "🔌",
+       "掃除機[そうじき]",
+       "penyedot debu",
+       "Dari dalam ke arah pintu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "上[うえ]から下[した]へ。",
+       "Dari atas ke bawah."
+      ],
+      [
+       "奥[おく]から出口[でぐち]へ。",
+       "Dari dalam ke pintu."
+      ],
+      [
+       "リネンは床[ゆか]に置[お]かないでください。",
+       "Linen jangan ditaruh di lantai."
+      ],
+      [
+       "ドアをノックして「ハウスキーピングです」と言[い]います。",
+       "Ketuk pintu dan ucapkan \"Housekeeping desu\"."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Alur kamar tamu",
+     "langkah": [
+      [
+       "入室[にゅうしつ]と換気[かんき]",
+       "Masuk dan buka jendela"
+      ],
+      [
+       "ごみの回収[かいしゅう]とリネンを外[はず]す",
+       "Ambil sampah, lepas linen"
+      ],
+      [
+       "浴室[よくしつ]の掃除[そうじ]とベッドメイク",
+       "Kamar mandi dan bed making"
+      ],
+      [
+       "拭[ふ]き掃除[そうじ]と掃除機[そうじき]",
+       "Lap debu dan sedot debu"
+      ],
+      [
+       "アメニティの補充[ほじゅう]と最終点検[さいしゅうてんけん]",
+       "Isi amenities dan cek akhir"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Menutup tirai",
+      "Mengambil linen",
+      "Membuka jendela untuk ventilasi"
+     ],
+     "benar": 2,
+     "jelas": "換気 = ventilasi.",
+     "jp": "窓[まど]を開[あ]けて、換気[かんき]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sebelum masuk kamar, apa yang diucapkan?",
+     "pilihan": [
+      "お疲[つか]れ様[さま]でした。",
+      "ハウスキーピングです。",
+      "いただきます。"
+     ],
+     "benar": 1,
+     "jelas": "Ketuk lalu \"Housekeeping desu\"."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Linen kotor ditaruh di mana?",
+     "pilihan": [
+      "Di troli",
+      "Di lantai",
+      "Di atas meja tamu"
+     ],
+     "benar": 0,
+     "jelas": "Masukkan ke troli."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "順番[じゅんばん]を全部[ぜんぶ]覚[おぼ]えましたね。明日[あした]はベッドメイクです。",
+     "id": "Kamu hafal semua urutan. Besok bed making."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Bed making",
+   "sumber": "bab4.json §2 \"Cara Bed Making dan Ujian Praktik Kadai 2 (6.2–6.3)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はベッドメイクです。腰[こし]を痛[いた]めないように、ひざを曲[ま]げてください。",
+     "id": "Hari ini bed making. Tekuk lutut supaya punggung tidak cedera."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📋",
+       "手順[てじゅん]",
+       "prosedur",
+       "Tujuh langkah bed making."
+      ],
+      [
+       "🧼",
+       "準備[じゅんび]",
+       "persiapan",
+       "Cuci tangan, siapkan troli linen."
+      ],
+      [
+       "🛒",
+       "用意[ようい]",
+       "menyiapkan",
+       "Siapkan linen sebelum mulai."
+      ],
+      [
+       "🔍",
+       "点検[てんけん]",
+       "pemeriksaan",
+       "Bersihkan dan cek kasur."
+      ],
+      [
+       "🛌",
+       "布団[ふとん]",
+       "selimut tebal, duvet",
+       "掛け布団 dipasang sesudah seprai."
+      ],
+      [
+       "✅",
+       "最終点検[さいしゅうてんけん]",
+       "pemeriksaan akhir",
+       "Seprai tanpa kerut dan noda."
+      ],
+      [
+       "🔺",
+       "三角折[さんかくお]り",
+       "lipatan sudut segitiga",
+       "Untuk sudut seprai."
+      ],
+      [
+       "🦶",
+       "足元[あしもと]",
+       "bagian kaki kasur",
+       "Seprai diselipkan di bagian ini lebih dulu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ひざを曲[ま]げます。腰[こし]だけで持[も]たないでください。",
+       "Tekuk lutut. Jangan angkat hanya dengan punggung."
+      ],
+      [
+       "シーツをぴんと張[は]ります。",
+       "Tarik seprai sampai kencang."
+      ],
+      [
+       "枕[まくら]の数[かず]を確認[かくにん]します。",
+       "Cek jumlah bantal."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan bed making",
+     "langkah": [
+      [
+       "手[て]を洗[あら]って準備[じゅんび]します。",
+       "Cuci tangan, persiapan"
+      ],
+      [
+       "ベッドを点検[てんけん]します。",
+       "Cek kasur"
+      ],
+      [
+       "シーツを広[ひろ]げて角[かど]を折[お]り込[こ]みます。",
+       "Bentangkan seprai, selipkan sudut"
+      ],
+      [
+       "掛[か]け布団[ぶとん]と枕[まくら]を置[お]きます。",
+       "Pasang duvet dan bantal"
+      ],
+      [
+       "最終点検[さいしゅうてんけん]をします。",
+       "Cek akhir"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Tarik seprai dan lipat sudut",
+     "ikon": "🛏️",
+     "jp": "シーツの角[かど]を三角[さんかく]に折[お]ります。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Menyelipkan sudut seprai",
+      "Melipat handuk",
+      "Membuang seprai"
+     ],
+     "benar": 0,
+     "jelas": "角 = sudut; 折り込む = menyelipkan.",
+     "jp": "シーツの角[かど]を折[お]り込[こ]んでください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Waktu standar menangani seprai dalam ujian Kadai 2?",
+     "pilihan": [
+      "10 menit",
+      "30 detik",
+      "2 menit (maksimal 3 menit)"
+     ],
+     "benar": 2,
+     "jelas": "Standar 2 menit, maksimal 3."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Cara menjaga punggung?",
+     "pilihan": [
+      "Bungkuk dari punggung dengan lutut lurus",
+      "Tekuk lutut",
+      "Angkat cepat dengan satu tangan"
+     ],
+     "benar": 1,
+     "jelas": "Jaga punggung: tekuk lutut."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "シーツにしわが一[ひと]つもありません。明日[あした]は最後[さいご]の点検[てんけん]を任[まか]せます。",
+     "id": "Seprai tanpa satu kerut pun. Besok cek akhir saya serahkan padamu."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Kamar mandi, cek akhir, keselamatan",
+   "sumber": "bab4.json §3 \"Pembersihan Kamar Mandi dan Toilet (6.4)\"; bab4.json §4 \"Cek Akhir dan Keselamatan Kerja (6.5–6.6)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "今日[きょう]はあなたが点検[てんけん]します。私[わたし]は後[うし]ろで見[み]ています。",
+     "id": "Hari ini kamu yang memeriksa. Saya mengawasi dari belakang."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧤",
+       "手袋[てぶくろ]",
+       "sarung tangan",
+       "Dipakai bersama masker di kamar mandi."
+      ],
+      [
+       "🚧",
+       "清掃中[せいそうちゅう]",
+       "sedang dibersihkan",
+       "Papan dipasang sebelum mulai."
+      ],
+      [
+       "📢",
+       "表示[ひょうじ]",
+       "papan penanda, label",
+       "Label pembersih dibaca dulu."
+      ],
+      [
+       "🔄",
+       "補充[ほじゅう]",
+       "pengisian ulang",
+       "Amenities diisi lengkap."
+      ],
+      [
+       "🚰",
+       "洗面台[せんめんだい]",
+       "wastafel",
+       "Kran juga dilap."
+      ],
+      [
+       "🚿",
+       "蛇口[じゃぐち]",
+       "keran",
+       "Bebas kerak air."
+      ],
+      [
+       "🚽",
+       "便器[べんき]",
+       "kloset",
+       "Sikat dan lap juga bagian luar."
+      ],
+      [
+       "↪️",
+       "外側[そとがわ]",
+       "bagian luar",
+       "Jangan terlewat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "混[ま]ぜるな危険[きけん]！",
+       "Jangan dicampur, berbahaya!"
+      ],
+      [
+       "忘[わす]れ物[もの]は、上[うえ]の人[ひと]に報告[ほうこく]します。",
+       "Barang tertinggal dilaporkan ke atasan."
+      ],
+      [
+       "お客様[きゃくさま]の物[もの]に触[さわ]らないでください。",
+       "Jangan sentuh barang tamu."
+      ],
+      [
+       "部屋[へや]で見[み]たことを話[はな]さないでください。",
+       "Jangan ceritakan yang dilihat di kamar."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan kamar mandi",
+     "langkah": [
+      [
+       "洗面台[せんめんだい]と鏡[かがみ]",
+       "Wastafel dan cermin"
+      ],
+      [
+       "便器[べんき]",
+       "Kloset"
+      ],
+      [
+       "浴槽[よくそう]",
+       "Bak mandi"
+      ],
+      [
+       "床[ゆか]",
+       "Lantai"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Periksa kamar, cari yang terlewat",
+     "ikon": "🔍",
+     "jp": "ベッドの下[した]も確認[かくにん]します。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Yamamoto-san minta apa?",
+     "pilihan": [
+      "Melapor setelah selesai",
+      "Langsung pulang",
+      "Mengulang dari awal"
+     ],
+     "benar": 0,
+     "jelas": "報告 = lapor.",
+     "jp": "終[お]わったら、報告[ほうこく]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Menemukan dompet tamu di bawah kasur. Lalu?",
+     "pilihan": [
+      "Buang ke tempat sampah",
+      "Simpan sendiri",
+      "Lapor ke atasan"
+     ],
+     "benar": 2,
+     "jelas": "忘れ物 selalu dilaporkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa yang TIDAK lolos cek akhir?",
+     "pilihan": [
+      "Tempat sampah kosong",
+      "Ada rambut di atas kasur",
+      "Duvet tertata lurus"
+     ],
+     "benar": 1,
+     "jelas": "Kasur harus bebas rambut dan sampah."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "見落[みお]としは一[ひと]つもありませんでした。明日[あした]は実技試験[じつぎしけん]の練習[れんしゅう]です。",
+     "id": "Tidak ada satu pun yang terlewat. Besok latihan ujian praktik."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: ujian praktik",
+   "sumber": "bab3.json §7 \"Polisher: Cara Membersihkan Lantai\"; bab3.json §10 \"Membersihkan Kaca: Menghilangkan Kotoran (Squeegee)\"; bab4.json §2 \"Cara Bed Making dan Ujian Praktik Kadai 2 (6.2–6.3)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🧹",
+     "jp": "いよいよ今日[きょう]は実技試験[じつぎしけん]です。床[ゆか]、ガラス、客室[きゃくしつ]。あなたならできます。",
+     "id": "Hari ini ujian praktik: lantai, kaca, kamar. Kamu pasti bisa."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔁",
+       "繰[く]り返[かえ]す",
+       "mengulang",
+       "Tarikan squeegee diulang dari ujung ke ujung."
+      ],
+      [
+       "↩️",
+       "返[かえ]す",
+       "mengembalikan",
+       "Barang pinjaman dikembalikan."
+      ],
+      [
+       "⬆️",
+       "進[すす]む",
+       "maju",
+       "Miring kiri: polisher maju."
+      ],
+      [
+       "↔️",
+       "移動[いどう]",
+       "berpindah",
+       "Pindahkan furnitur untuk memberi ruang."
+      ],
+      [
+       "📏",
+       "端[はし]",
+       "tepi",
+       "Kaca dibersihkan dari ujung ke ujung."
+      ],
+      [
+       "🟫",
+       "床[ゆか]",
+       "lantai",
+       "Tugas pertama: cuci dengan polisher."
+      ],
+      [
+       "🧻",
+       "拭[ふ]く",
+       "mengelap",
+       "Sisa sabun segera dilap."
+      ],
+      [
+       "🛟",
+       "確保[かくほ]",
+       "memastikan",
+       "Berikan jarak agar polisher bisa bergerak."
+      ],
+      [
+       "🚪",
+       "入[はい]る",
+       "masuk",
+       "Ketuk sebelum masuk kamar."
+      ],
+      [
+       "🕳️",
+       "込[こ]む",
+       "masuk ke dalam",
+       "Sudut seprai diselipkan ke bawah kasur."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ポリッシャーは力[ちから]を入[い]れないで使[つか]います。",
+       "Pakai polisher tanpa banyak tenaga."
+      ],
+      [
+       "まず、外側[そとがわ]を反時計回[はんとけいまわ]りに洗[あら]います。",
+       "Pertama, sisi luar berlawanan jarum jam."
+      ],
+      [
+       "ガラスの洗剤[せんざい]はすぐ拭[ふ]きます。",
+       "Sabun kaca segera dilap."
+      ],
+      [
+       "ひざを曲[ま]げて、ベッドを作[つく]ります。",
+       "Tekuk lutut saat merapikan kasur."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tugas 1: lantai",
+     "langkah": [
+      [
+       "道具[どうぐ]を養生[ようじょう]マットに置[お]きます。",
+       "Alat di curing mat"
+      ],
+      [
+       "外側[そとがわ]を洗[あら]います。",
+       "Cuci sisi luar"
+      ],
+      [
+       "真[ま]ん中[なか]を下[さ]がりながら洗[あら]います。",
+       "Cuci tengah sambil mundur"
+      ],
+      [
+       "プラグを抜[ぬ]いて片付[かたづ]けます。",
+       "Cabut colokan, bereskan"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Tugas 2: kaca",
+     "ikon": "🪟",
+     "jp": "上[うえ]から下[した]へ引[ひ]いて、すぐ拭[ふ]きます。",
+     "kali": 5
+    },
+    {
+     "t": "tahan",
+     "judul": "Tugas 3: seprai (standar 2 menit)",
+     "ikon": "🛏️",
+     "jp": "シーツを広[ひろ]げて、ぴんと張[は]ります。",
+     "kali": 5
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penguji memberi perintah. Apa maksudnya?",
+     "pilihan": [
+      "Silakan mulai",
+      "Silakan berhenti",
+      "Silakan pulang"
+     ],
+     "benar": 0,
+     "jelas": "始めてください = silakan mulai.",
+     "jp": "では、始[はじ]めてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Urutan proses kaca yang benar?",
+     "pilihan": [
+      "Lap basah → oles sabun → squeegee",
+      "Squeegee → oles sabun → biarkan",
+      "Oles sabun → squeegee → lap basah"
+     ],
+     "benar": 2,
+     "jelas": "Sabun, squeegee, lalu lap."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Selesai ujian, masih ada air kotor di pad. Lalu?",
+     "pilihan": [
+      "Bawa berkeliling gedung",
+      "Kumpulkan jangan sampai menetes dan lap",
+      "Biarkan di lantai"
+     ],
+     "benar": 1,
+     "jelas": "Air kotor dikumpulkan dan dilap."
+    },
+    {
+     "t": "cerita",
+     "siapa": "山本[やまもと]さん",
+     "ikon": "🙂",
+     "jp": "合格[ごうかく]です！最初[さいしょ]の日[ひ]を覚[おぼ]えていますか。今[いま]は安心[あんしん]して現場[げんば]を任[まか]せられます。",
+     "id": "Lulus! Ingat hari pertama? Sekarang saya tenang menyerahkan lapangan padamu."
+    }
+   ]
+  }
+ ]
+}

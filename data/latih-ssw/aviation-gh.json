@@ -1,0 +1,3354 @@
+{
+ "slug": "aviation-gh",
+ "nama": "Penerbangan (Ground Handling)",
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Apa itu ground handling",
+   "sumber": "bab1.json §1 \"Apa itu Ground Handling & Proses Kerja\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "初[はじ]めまして。グランドスタッフ主任[しゅにん]の高橋[たかはし]です。今日[きょう]はエプロンを案内[あんない]します。",
+     "id": "Salam kenal. Saya Takahashi, kepala staf darat. Hari ini saya antar keliling apron."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🛠️",
+       "グランドハンドリング",
+       "ground handling",
+       "Pekerjaan di darat yang menyiapkan pesawat untuk terbang."
+      ],
+      [
+       "✈️",
+       "航空機[こうくうき]",
+       "pesawat terbang",
+       "Yang kita layani di spot."
+      ],
+      [
+       "🛡️",
+       "安全性[あんぜんせい]",
+       "keselamatan",
+       "Tujuan pertama: berangkat dengan aman."
+      ],
+      [
+       "⏱️",
+       "定時性[ていじせい]",
+       "ketepatan waktu",
+       "Berangkat sesuai jadwal."
+      ],
+      [
+       "💺",
+       "快適性[かいてきせい]",
+       "kenyamanan",
+       "Kabin bersih, penumpang nyaman."
+      ],
+      [
+       "👨‍✈️",
+       "機長[きちょう]",
+       "kapten pesawat",
+       "Diberi tahu soal muatan berbahaya, berat, dan titik berat."
+      ],
+      [
+       "🔧",
+       "整備士[せいびし]",
+       "mekanik pesawat",
+       "Diberi tahu kalau ada penyok di badan pesawat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "安全[あんぜん]、時間[じかん]どおり、快適[かいてき]を目指[めざ]します。",
+       "Targetnya: aman, tepat waktu, nyaman."
+      ],
+      [
+       "飛行機[ひこうき]が着[つ]く前[まえ]は、安全[あんぜん]な場所[ばしょ]で待[ま]ちます。",
+       "Sebelum pesawat tiba, tunggu di tempat aman."
+      ],
+      [
+       "機体[きたい]に凹[へこ]みを見[み]つけたら、整備士[せいびし]に報告[ほうこく]します。",
+       "Temukan penyok di badan pesawat: lapor mekanik."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pesawat",
+     "judul": "Alur kerja: pesawat datang sampai pergi",
+     "jp": "順番[じゅんばん]に作業[さぎょう]してください。",
+     "langkah": [
+      [
+       "飛行機[ひこうき]を誘導[ゆうどう]する",
+       "pandu pesawat parkir",
+       "datang"
+      ],
+      [
+       "コンテナを降[お]ろす",
+       "turunkan kontainer",
+       "turunkan"
+      ],
+      [
+       "水[みず]を入[い]れる",
+       "isi air",
+       "air"
+      ],
+      [
+       "機内[きない]を掃除[そうじ]する",
+       "bersihkan kabin",
+       "bersih"
+      ],
+      [
+       "コンテナを積[つ]む",
+       "muat kontainer",
+       "muat"
+      ],
+      [
+       "飛行機[ひこうき]を押[お]し出[だ]す",
+       "dorong pesawat keluar",
+       "dorong"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "安全[あんぜん]な場所[ばしょ]で待[ま]ってください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Tunggu di tempat yang aman",
+      "Naik ke pesawat sekarang",
+      "Pulang dulu"
+     ],
+     "benar": 0,
+     "jelas": "待[ま]つ = menunggu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa tugas マーシャラー?",
+     "pilihan": [
+      "Memandu pesawat ke posisi berhenti",
+      "Mengisi bahan bakar",
+      "Memeriksa tiket"
+     ],
+     "benar": 0,
+     "jelas": "Marshaller memandu pesawat parkir."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa tiga tujuan ground handling?",
+     "pilihan": [
+      "Murah, cepat, ramai",
+      "Besar, berat, tinggi",
+      "安全性[あんぜんせい], 定時性[ていじせい], 快適性[かいてきせい]"
+     ],
+     "benar": 2,
+     "jelas": "Aman, tepat waktu, nyaman."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "最初[さいしょ]の日[ひ]、お疲[つか]れ様[さま]でした。明日[あした]は便[びん]の情報[じょうほう]を読[よ]みます。",
+     "id": "Terima kasih untuk hari pertama. Besok membaca informasi penerbangan."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Informasi penerbangan dan muatan",
+   "sumber": "bab1.json §2 \"Informasi Penerbangan & Muatan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "おはよう。今日[きょう]は作業[さぎょう]の前[まえ]にモニターを確認[かくにん]します。",
+     "id": "Pagi. Hari ini cek monitor sebelum kerja."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📋",
+       "基本情報[きほんじょうほう]",
+       "informasi dasar",
+       "Dicek di monitor: nomor penerbangan, jam, spot."
+      ],
+      [
+       "🔢",
+       "便名[びんめい]",
+       "nomor penerbangan",
+       "Di monitor tertulis FLT."
+      ],
+      [
+       "🛫",
+       "発地[はっち]",
+       "tempat asal",
+       "FRM: dari mana pesawat datang."
+      ],
+      [
+       "🛬",
+       "着地[ちゃくち]",
+       "tempat tujuan",
+       "TO: ke mana pesawat pergi."
+      ],
+      [
+       "🅿️",
+       "駐機場[ちゅうきじょう]",
+       "tempat parkir pesawat",
+       "SPOT: tempat kita bekerja."
+      ],
+      [
+       "📦",
+       "搭載物[とうさいぶつ]",
+       "muatan",
+       "Bagasi, kargo, dan pos."
+      ],
+      [
+       "📝",
+       "搭載計画[とうさいけいかく]",
+       "rencana muat",
+       "Diberikan controller lewat Instruction Sheet."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "作業[さぎょう]の前[まえ]に、便名[びんめい]と時間[じかん]を確認[かくにん]します。",
+       "Sebelum kerja, cek nomor penerbangan dan jam."
+      ],
+      [
+       "分[わ]からない情報[じょうほう]はコントローラーに聞[き]きます。",
+       "Info yang tidak jelas: tanya controller."
+      ],
+      [
+       "指示書[しじしょ]の通[とお]りに積[つ]みます。",
+       "Muat sesuai lembar instruksi."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Baca lembar info: kelompokkan datanya",
+     "jp": "情報[じょうほう]を分[わ]けてください。",
+     "wadah": [
+      [
+       "基本情報[きほんじょうほう]",
+       "informasi dasar",
+       "#2f6fb5"
+      ],
+      [
+       "搭載情報[とうさいじょうほう]",
+       "informasi muatan",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "便名[びんめい] FLT",
+       "nomor penerbangan",
+       0
+      ],
+      [
+       "駐機場[ちゅうきじょう] SPOT",
+       "tempat parkir",
+       0
+      ],
+      [
+       "到着時間[とうちゃくじかん] STA",
+       "jadwal tiba",
+       0
+      ],
+      [
+       "位置[いち] POS",
+       "posisi muat",
+       1
+      ],
+      [
+       "個数[こすう] PCS",
+       "jumlah",
+       1
+      ],
+      [
+       "重量[じゅうりょう] WGT",
+       "berat",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "この便[びん]の駐機場[ちゅうきじょう]はどこですか。",
+     "tanya": "高橋[たかはし]さんは何[なに]を聞[き]いていますか？",
+     "pilihan": [
+      "Berapa harga tiketnya",
+      "Di mana tempat parkir penerbangan ini",
+      "Siapa nama kaptennya"
+     ],
+     "benar": 1,
+     "jelas": "どこ = di mana."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Di monitor, apa arti STD?",
+     "pilihan": [
+      "Jadwal tiba",
+      "Jadwal berangkat",
+      "Tempat parkir"
+     ],
+     "benar": 1,
+     "jelas": "STA tiba, STD berangkat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Maskapai lain, info 機移[きうつ]し tidak muncul di monitor. Apa yang dilakukan?",
+     "pilihan": [
+      "Tanya ke controller",
+      "Tebak sendiri",
+      "Tunda sampai besok"
+     ],
+     "benar": 0,
+     "jelas": "Sumber: tanyakan ke controller."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "情報[じょうほう]の確認[かくにん]、よくできました。明日[あした]は制服[せいふく]と天気[てんき]です。",
+     "id": "Pengecekan info bagus. Besok seragam dan cuaca."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Seragam, APD, cuaca",
+   "sumber": "bab8.json §5 \"Keselamatan Kerja: Aturan, Cuaca, Seragam & APD\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "おはよう。今日[きょう]は体[からだ]を守[まも]る服装[ふくそう]です。",
+     "id": "Pagi. Hari ini pakaian pelindung badan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⛑️",
+       "保護帽[ほごぼう]",
+       "helm pengaman",
+       "Wajib saat memuat dan menurunkan muatan."
+      ],
+      [
+       "🎧",
+       "耳栓[みみせん]",
+       "sumbat telinga",
+       "Mencegah tuli karena bising."
+      ],
+      [
+       "🥵",
+       "熱中症[ねっちゅうしょう]",
+       "heatstroke",
+       "Minum dan garam sedikit-sedikit."
+      ],
+      [
+       "📦",
+       "搭載[とうさい]",
+       "memuat",
+       "Saat memuat, helm wajib dipakai."
+      ],
+      [
+       "⚠️",
+       "注意[ちゅうい]",
+       "hati-hati",
+       "Cuaca buruk sangat terasa di ramp."
+      ],
+      [
+       "✅",
+       "正[ただ]しく",
+       "dengan benar",
+       "Tali dagu dipasang dengan benar."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ヘルメットのあごひもを締[し]めます。",
+       "Kencangkan tali dagu helm."
+      ],
+      [
+       "ボタンとファスナーを閉[し]めます。",
+       "Tutup kancing dan ritsleting."
+      ],
+      [
+       "作業中止[さぎょうちゅうし]の指示[しじ]が出[で]たら、安全[あんぜん]な場所[ばしょ]へ避難[ひなん]します。",
+       "Kalau ada perintah berhenti kerja, mengungsi ke tempat aman."
+      ],
+      [
+       "暑[あつ]い日[ひ]は、水[みず]と塩[しお]を少[すこ]しずつ取[と]ります。",
+       "Hari panas: minum dan garam sedikit-sedikit."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan bersiap sebelum ke ramp",
+     "langkah": [
+      [
+       "制服[せいふく]のボタンを閉[し]める",
+       "Kancingkan seragam"
+      ],
+      [
+       "靴[くつ]ひもを結[むす]ぶ",
+       "Ikat tali sepatu"
+      ],
+      [
+       "保護帽[ほごぼう]をかぶる",
+       "Pakai helm"
+      ],
+      [
+       "あごひもを締[し]める",
+       "Kencangkan tali dagu"
+      ],
+      [
+       "耳栓[みみせん]をする",
+       "Pasang sumbat telinga"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "指差[ゆびさ]して確認[かくにん]: tali dagu",
+     "ikon": "⛑️",
+     "jp": "あごひも、ヨーシ！",
+     "kali": 2
+    },
+    {
+     "t": "kuis",
+     "jp": "耳栓[みみせん]をしてください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Lepas helm",
+      "Pakai sumbat telinga",
+      "Buka kancing"
+     ],
+     "benar": 1,
+     "jelas": "耳栓[みみせん] = sumbat telinga."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa tali sepatu harus terikat benar?",
+     "pilihan": [
+      "Agar sepatu awet",
+      "Agar terlihat mahal",
+      "Agar tidak tergulung ban berjalan atau tersangkut"
+     ],
+     "benar": 2,
+     "jelas": "Tersangkut bisa mencelakakan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ada perintah berhenti kerja karena petir. Apa yang dilakukan?",
+     "pilihan": [
+      "Mengungsi ke tempat aman",
+      "Lanjut supaya cepat selesai",
+      "Berteduh di bawah sayap"
+     ],
+     "benar": 0,
+     "jelas": "Ramp tidak punya bangunan tinggi."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "服装[ふくそう]は合格[ごうかく]です。明日[あした]は飛行機[ひこうき]の優先[ゆうせん]を覚[おぼ]えます。",
+     "id": "Pakaianmu lulus. Besok prioritas pesawat."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Prioritas pesawat dan isyarat watchman",
+   "sumber": "bab8.json §2 \"Prioritas Pesawat: Visibilitas, Isyarat Watchman, Tanda Keberangkatan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]は飛行機[ひこうき]に道[みち]を譲[ゆず]る練習[れんしゅう]です。",
+     "id": "Hari ini latihan memberi jalan pada pesawat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧱",
+       "車輪止[しゃりんど]め",
+       "ganjal roda",
+       "Dilepas saat pesawat akan berangkat."
+      ],
+      [
+       "🚧",
+       "制限区域[せいげんくいき]",
+       "area terlarang",
+       "Di sini pesawat selalu diutamakan."
+      ],
+      [
+       "🙋",
+       "ウォッチマン",
+       "watchman",
+       "Mengawasi dan memandu pesawat dengan isyarat."
+      ],
+      [
+       "🔴",
+       "衝突防止灯[しょうとつぼうしとう]",
+       "lampu anti tabrakan",
+       "Menyala: pesawat akan bergerak."
+      ],
+      [
+       "🟢",
+       "翼端灯[よくたんとう]",
+       "lampu ujung sayap",
+       "Kanan hijau, kiri merah."
+      ],
+      [
+       "🧭",
+       "誘導[ゆうどう]",
+       "pemanduan",
+       "Marshaller memandu pesawat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "制限区域[せいげんくいき]では、飛行機[ひこうき]が一番[いちばん]優先[ゆうせん]です。",
+       "Di area terlarang, pesawat nomor satu."
+      ],
+      [
+       "誘導[ゆうどう]がない時[とき]、飛行機[ひこうき]の前[まえ]40mに入[はい]ってはいけません。",
+       "Tanpa pemandu, jangan masuk 40 m di depan pesawat."
+      ],
+      [
+       "合図[あいず]は決[き]められた形[かたち]で、はっきり出[だ]します。",
+       "Isyarat sesuai standar, jelas."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tanda pesawat akan berangkat",
+     "langkah": [
+      [
+       "衝突防止灯[しょうとつぼうしとう]がつく",
+       "Lampu anti tabrakan menyala"
+      ],
+      [
+       "エンジンがかかる",
+       "Mesin hidup"
+      ],
+      [
+       "車輪止[しゃりんど]めを外[はず]す",
+       "Ganjal roda dilepas"
+      ],
+      [
+       "オールクリアの合図[あいず]を出[だ]す",
+       "Beri isyarat all clear"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pesawat",
+     "judul": "Beri jalan dan antar pesawat",
+     "jp": "合図[あいず]を出[だ]してください。",
+     "langkah": [
+      [
+       "車輪止[しゃりんど]めを外[はず]す",
+       "lepas ganjal roda",
+       "lepas"
+      ],
+      [
+       "飛行機[ひこうき]を押[お]し出[だ]す",
+       "dorong pesawat keluar",
+       "dorong"
+      ],
+      [
+       "手[て]を振[ふ]る",
+       "lambaikan tangan",
+       "lambai"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "止[と]まって！飛行機[ひこうき]が先[さき]です。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Jalan cepat di depan pesawat",
+      "Berhenti! Pesawat lebih dulu",
+      "Parkir di bawah sayap"
+     ],
+     "benar": 1,
+     "jelas": "飛行機[ひこうき]が先[さき] = pesawat dulu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa warna lampu ujung sayap kanan?",
+     "pilihan": [
+      "Hijau",
+      "Merah",
+      "Kuning"
+     ],
+     "benar": 0,
+     "jelas": "Kanan hijau, kiri merah."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa pesawat diprioritaskan?",
+     "pilihan": [
+      "Geraknya tidak lincah dan pandangan dari kokpit sempit",
+      "Karena pesawat paling baru",
+      "Karena kapten paling tua"
+     ],
+     "benar": 0,
+     "jelas": "Juga membawa banyak bahan bakar dan sangat mahal."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "周[まわ]りがよく見[み]えていました。明日[あした]はエンジンの危険区域[きけんくいき]です。",
+     "id": "Kamu awas pada sekitar. Besok zona bahaya mesin."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Zona bahaya mesin",
+   "sumber": "bab8.json §3 \"Zona Bahaya Mesin: Blast (Exhaust) dan Intake (Inlet)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]は一番[いちばん]こわい話[はなし]です。エンジンの前[まえ]と後[うし]ろです。",
+     "id": "Hari ini yang paling seram: depan dan belakang mesin."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "☠️",
+       "危険区域[きけんくいき]",
+       "area bahaya",
+       "Ada di depan dan belakang mesin yang hidup."
+      ],
+      [
+       "💨",
+       "ブラスト",
+       "semburan mesin",
+       "Panas dan sangat kencang, tidak terlihat."
+      ],
+      [
+       "🌀",
+       "インテーク",
+       "sisi hisap mesin",
+       "Bisa menghisap orang dan benda."
+      ],
+      [
+       "🔥",
+       "排気[はいき]",
+       "gas buang",
+       "Keluar dari belakang mesin."
+      ],
+      [
+       "🌬️",
+       "空気[くうき]",
+       "udara",
+       "Dihisap dari depan mesin."
+      ],
+      [
+       "👀",
+       "確認[かくにん]",
+       "pengecekan",
+       "Pastikan tidak ada benda yang bisa terhisap."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "エンジンが回[まわ]っている時[とき]、危険区域[きけんくいき]に入[はい]ってはいけません。",
+       "Mesin hidup: jangan masuk zona bahaya."
+      ],
+      [
+       "帽子[ぼうし]が飛[と]んでも、エンジンの前[まえ]へ取[と]りに行[い]きません。",
+       "Topi terbang pun, jangan ambil ke depan mesin."
+      ],
+      [
+       "吸[す]い込[こ]まれる物[もの]がないか確認[かくにん]します。",
+       "Cek tidak ada benda yang bisa terhisap."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Tandai: area blast atau intake?",
+     "jp": "危険区域[きけんくいき]を分[わ]けてください。",
+     "wadah": [
+      [
+       "ブラスト",
+       "semburan, belakang",
+       "#c4572f"
+      ],
+      [
+       "インテーク",
+       "hisapan, depan",
+       "#2f6fb5"
+      ]
+     ],
+     "benda": [
+      [
+       "エンジンの後[うし]ろ",
+       "belakang mesin",
+       0
+      ],
+      [
+       "高[たか]い温度[おんど]",
+       "suhu tinggi",
+       0
+      ],
+      [
+       "強[つよ]い風[かぜ]",
+       "angin kencang",
+       0
+      ],
+      [
+       "エンジンの前[まえ]",
+       "depan mesin",
+       1
+      ],
+      [
+       "吸[す]い込[こ]み",
+       "terhisap",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "指差呼称[ゆびさしこしょう]: zona aman",
+     "ikon": "👉",
+     "jp": "エンジン停止[ていし]、ヨーシ！",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "jp": "エンジンの前[まえ]に立[た]たないでください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Berdirilah di depan mesin",
+      "Jangan berdiri di depan mesin",
+      "Pegang bilah mesin"
+     ],
+     "benar": 1,
+     "jelas": "立[た]たないで = jangan berdiri."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Topimu terbang ke depan mesin yang hidup. Apa yang dilakukan?",
+     "pilihan": [
+      "Jangan dikejar, ikuti aturan zona bahaya",
+      "Lari mengambilnya",
+      "Merangkak ke depan mesin"
+     ],
+     "benar": 0,
+     "jelas": "Bisa ikut terhisap."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Angin blast 25 m/s setara apa?",
+     "pilihan": [
+      "Topan, bisa menerbangkan orang",
+      "Angin sepoi",
+      "Kipas angin"
+     ],
+     "benar": 0,
+     "jelas": "Dan blast tidak terlihat."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "区域[くいき]をきちんと覚[おぼ]えましたね。明日[あした]は車[くるま]の運転[うんてん]と誘導[ゆうどう]です。",
+     "id": "Zonanya sudah hafal. Besok mengemudi dan memandu."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "Mengemudi dan memandu kendaraan",
+   "sumber": "bab8.json §6 \"Mengemudi Kendaraan & Memandu Kendaraan\"; §9 \"Marka Jalur Kendaraan & Definisi Area Apron\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]は車両[しゃりょう]です。運転[うんてん]には許可[きょか]が必要[ひつよう]ですが、まず練習[れんしゅう]しましょう。",
+     "id": "Hari ini kendaraan. Mengemudi butuh izin, tapi kita latihan dulu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🦺",
+       "誘導者[ゆうどうしゃ]",
+       "pemandu kendaraan",
+       "Berdiri di tempat yang terlihat pengemudi."
+      ],
+      [
+       "🏛️",
+       "航空局[こうくうきょく]",
+       "biro penerbangan sipil",
+       "Pengemudi harus lulus ujiannya."
+      ],
+      [
+       "⛔",
+       "機材制限区域[きざいせいげんくいき]",
+       "ERA, dilarang bagi peralatan",
+       "Saat pesawat masuk, semua kendaraan dilarang masuk."
+      ],
+      [
+       "🅿️",
+       "機材待機区域[きざいたいきくいき]",
+       "ESA, area tunggu peralatan",
+       "Tempat menunggu, di luar ERA."
+      ],
+      [
+       "🟫",
+       "パレット",
+       "palet",
+       "Dilarang mengangkut orang di atasnya."
+      ],
+      [
+       "📦",
+       "貨物[かもつ]",
+       "kargo",
+       "Diangkut kendaraan di apron."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "飛行機[ひこうき]の下[した]を通[とお]ったり、車[くるま]を止[と]めたりしません。",
+       "Jangan lewat atau parkir di bawah pesawat."
+      ],
+      [
+       "後退[こうたい]の時[とき]、誘導者[ゆうどうしゃ]は車[くるま]の真後[まうし]ろに立[た]ちません。",
+       "Saat mundur, pemandu tidak berdiri tepat di belakang."
+      ],
+      [
+       "フォークやパレットに人[ひと]を乗[の]せてはいけません。",
+       "Dilarang membawa orang di garpu atau palet."
+      ],
+      [
+       "危[あぶ]ないと思[おも]ったら、すぐ止[と]めます。",
+       "Merasa bahaya: hentikan segera."
+      ]
+     ]
+    },
+    {
+     "t": "3d-kendali",
+     "judul": "Ikuti isyarat pemandu dengan forklift",
+     "jp": "誘導[ゆうどう]に従[したが]ってください。",
+     "jenis": "forklift",
+     "kali": 1,
+     "periksa": [
+      [
+       "ブレーキ",
+       "rem"
+      ],
+      [
+       "周[まわ]り",
+       "sekeliling"
+      ],
+      [
+       "誘導者[ゆうどうしゃ]の位置[いち]",
+       "posisi pemandu"
+      ]
+     ],
+     "catatan": "Di bandara, mengemudi perlu ujian dan izin."
+    },
+    {
+     "t": "kuis",
+     "jp": "危[あぶ]ない！止[と]まってください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Tambah kecepatan",
+      "Mundur tanpa melihat",
+      "Bahaya! Tolong berhenti"
+     ],
+     "benar": 2,
+     "jelas": "止[と]まって = berhentilah."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Di mana posisi pemandu yang benar?",
+     "pilihan": [
+      "Tepat di belakang kendaraan",
+      "Terlihat pengemudi, tidak tepat di belakang",
+      "Di bawah pesawat"
+     ],
+     "benar": 1,
+     "jelas": "Pemandu juga harus bisa menyelamatkan diri."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa itu ESA?",
+     "pilihan": [
+      "Area tunggu peralatan di spot",
+      "Area tunggu penumpang",
+      "Tempat mengisi bahan bakar"
+     ],
+     "benar": 0,
+     "jelas": "機材待機区域[きざいたいきくいき]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "誘導[ゆうどう]をよく見[み]ていました。明日[あした]はヒヤリ・ハットです。",
+     "id": "Kamu memperhatikan isyarat. Besok nyaris celaka."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Hiyari-Hatto dan tunjuk-panggil",
+   "sumber": "bab8.json §8 \"Pencegahan: Hiyari-Hatto Report & Tunjuk-Panggil\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "昨日[きのう]、あぶない場面[ばめん]はありませんでしたか。今日[きょう]は報告[ほうこく]の日[ひ]です。",
+     "id": "Kemarin ada momen berbahaya? Hari ini belajar melapor."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👉",
+       "指差呼称[ゆびさしこしょう]",
+       "tunjuk-sebut",
+       "Menunjuk sambil bersuara: ヨーシ."
+      ],
+      [
+       "😱",
+       "ヒヤリ・ハット",
+       "nyaris celaka",
+       "Kejadian yang hampir jadi kecelakaan."
+      ],
+      [
+       "🔙",
+       "後[うし]ろ",
+       "belakang",
+       "Tunjuk juga ke belakang."
+      ],
+      [
+       "📍",
+       "状態[じょうたい]",
+       "keadaan",
+       "Cek ada keadaan tidak aman."
+      ],
+      [
+       "📣",
+       "報告[ほうこく]",
+       "laporan",
+       "Dibagikan agar tidak terulang."
+      ],
+      [
+       "💡",
+       "大切[たいせつ]",
+       "penting",
+       "Laporan sekecil apa pun penting."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "指[ゆび]を差[さ]して「ヨーシ」と声[こえ]を出[だ]します。",
+       "Tunjuk lalu serukan \"yoshi\"."
+      ],
+      [
+       "ヒヤリ・ハットは隠[かく]さないで報告[ほうこく]します。",
+       "Jangan sembunyikan nyaris celaka, laporkan."
+      ],
+      [
+       "報告[ほうこく]した人[ひと]を責[せ]めません。",
+       "Jangan menyalahkan pelapor."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "指差呼称[ゆびさしこしょう]: depan",
+     "ikon": "👉",
+     "jp": "前[まえ]、ヨーシ！",
+     "kali": 2
+    },
+    {
+     "t": "tahan",
+     "judul": "指差呼称[ゆびさしこしょう]: belakang",
+     "ikon": "👈",
+     "jp": "後[うし]ろ、ヨーシ！",
+     "kali": 2
+    },
+    {
+     "t": "urut",
+     "judul": "Cara melapor nyaris celaka",
+     "langkah": [
+      [
+       "作業[さぎょう]を止[と]める",
+       "Hentikan kerja"
+      ],
+      [
+       "周[まわ]りの安全[あんぜん]を確[たし]かめる",
+       "Pastikan sekitar aman"
+      ],
+      [
+       "責任者[せきにんしゃ]に報告[ほうこく]する",
+       "Lapor penanggung jawab"
+      ],
+      [
+       "みんなで情報[じょうほう]を共有[きょうゆう]する",
+       "Bagikan info ke semua"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "すぐ報告[ほうこく]してください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Segera lapor",
+      "Rahasiakan saja",
+      "Lapor bulan depan"
+     ],
+     "benar": 0,
+     "jelas": "すぐ = segera."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa yang diucapkan saat tunjuk-panggil?",
+     "pilihan": [
+      "おやすみ！",
+      "ヨーシ！",
+      "いただきます！"
+     ],
+     "benar": 1,
+     "jelas": "指差呼称[ゆびさしこしょう] memakai ヨーシ."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa kesalahan sering tidak dilaporkan?",
+     "pilihan": [
+      "Karena malu atau takut dihukum",
+      "Karena tidak penting",
+      "Karena dilarang melapor"
+     ],
+     "benar": 0,
+     "jelas": "Maka suasana kerja harus terbuka."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "正直[しょうじき]に話[はな]せましたね。明日[あした]は運[はこ]ぶ車[くるま]、GSEです。",
+     "id": "Kamu bisa jujur. Besok kendaraan pengangkut, GSE."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Alat pengangkut (GSE)",
+   "sumber": "bab2.json §1 \"GSE Pengangkutan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]は仲間[なかま]の車[くるま]を紹介[しょうかい]します。名前[なまえ]と仕事[しごと]を覚[おぼ]えてください。",
+     "id": "Hari ini kenalan dengan kendaraan rekan kita. Hafalkan nama dan tugasnya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚜",
+       "トーイング・トラクター",
+       "towing tractor",
+       "Menarik dolly dan cart."
+      ],
+      [
+       "🛒",
+       "ドーリー",
+       "dolly",
+       "Kereta pembawa kontainer dan palet."
+      ],
+      [
+       "🧳",
+       "バルク・カート",
+       "bulk cart",
+       "Kereta bagasi dan kargo curah."
+      ],
+      [
+       "🏗️",
+       "ハイリフト・ローダー",
+       "high-lift loader",
+       "Memuat dan menurunkan ULD."
+      ],
+      [
+       "🎢",
+       "ベルト・ローダー",
+       "belt loader",
+       "Konveyor untuk muatan curah."
+      ],
+      [
+       "🚪",
+       "貨物室[かもつしつ]",
+       "ruang kargo",
+       "Ada ruang kontainer dan ruang bulk."
+      ],
+      [
+       "📍",
+       "機側[きそく]",
+       "sisi pesawat",
+       "Loader hanya dipakai di sini."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "動[うご]いているベルトに乗[の]ってはいけません。",
+       "Dilarang naik sabuk yang berjalan."
+      ],
+      [
+       "ドーリーを外[はず]す時[とき]は、ブレーキをかけます。",
+       "Saat melepas dolly, rem harus dipasang."
+      ],
+      [
+       "ベルトを動[うご]かす前[まえ]に、人[ひと]がいないか確[たし]かめます。",
+       "Sebelum sabuk jalan, pastikan tidak ada orang."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Alat ini untuk ruang kargo yang mana?",
+     "jp": "車両[しゃりょう]を分[わ]けてください。",
+     "wadah": [
+      [
+       "コンテナ室[しつ]",
+       "ruang kontainer",
+       "#2f6fb5"
+      ],
+      [
+       "バルク室[しつ]",
+       "ruang muatan curah",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "ハイリフト・ローダー",
+       "high-lift loader",
+       0
+      ],
+      [
+       "コンテナドーリー",
+       "dolly kontainer",
+       0
+      ],
+      [
+       "パレットドーリー",
+       "dolly palet",
+       0
+      ],
+      [
+       "ベルト・ローダー",
+       "belt loader",
+       1
+      ],
+      [
+       "バルク・カート",
+       "bulk cart",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "3d-kendali",
+     "judul": "Tarik dolly dengan towing tractor",
+     "jp": "ゆっくり運転[うんてん]してください。",
+     "jenis": "traktor",
+     "kali": 1,
+     "periksa": [
+      [
+       "ブレーキ",
+       "rem"
+      ],
+      [
+       "連結[れんけつ]",
+       "sambungan"
+      ],
+      [
+       "周[まわ]り",
+       "sekeliling"
+      ]
+     ],
+     "catatan": "Saat belok, dolly bisa mendekat karena gaya sentrifugal."
+    },
+    {
+     "t": "kuis",
+     "jp": "ベルト・ローダーを持[も]ってきてください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Bawakan belt loader",
+      "Bawakan mobil air",
+      "Bawakan tangga penumpang"
+     ],
+     "benar": 0,
+     "jelas": "持[も]ってきて = bawakan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Alat apa yang memuat ULD ke dek pesawat?",
+     "pilihan": [
+      "ベルト・ローダー",
+      "ハイリフト・ローダー",
+      "バルク・カート"
+     ],
+     "benar": 1,
+     "jelas": "High-lift loader untuk ULD."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa bahaya saat traktor belok?",
+     "pilihan": [
+      "Dolly bisa mendekat karena gaya sentrifugal",
+      "Dolly terbang",
+      "Mesin pesawat menyala"
+     ],
+     "benar": 0,
+     "jelas": "遠心力[えんしんりょく] = gaya sentrifugal."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "名前[なまえ]を全部[ぜんぶ]言[い]えましたね。明日[あした]はコンテナの積[つ]み降[お]ろしです。",
+     "id": "Semua namanya bisa disebut. Besok bongkar muat kontainer."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Memuat dan menurunkan ULD",
+   "sumber": "bab2.json §2 \"Persiapan & Memuat/Menurunkan ULD\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]の便[びん]はコンテナが多[おお]いです。打[う]ち合[あ]わせをしてから始[はじ]めましょう。",
+     "id": "Penerbangan hari ini banyak kontainer. Rapat dulu baru mulai."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧑‍💼",
+       "作業責任者[さぎょうせきにんしゃ]",
+       "penanggung jawab kerja",
+       "Memimpin rapat singkat."
+      ],
+      [
+       "🤝",
+       "役割分担[やくわりぶんたん]",
+       "pembagian peran",
+       "Diputuskan sebelum pesawat tiba."
+      ],
+      [
+       "🔄",
+       "搭降載[とうこうさい]",
+       "muat dan bongkar",
+       "Pekerjaan utama tim pengangkut."
+      ],
+      [
+       "🔗",
+       "連結[れんけつ]",
+       "sambungan",
+       "Cek traktor dan dolly sebelum lepas."
+      ],
+      [
+       "🛬",
+       "到着便[とうちゃくびん]",
+       "penerbangan datang",
+       "Siap 10-5 menit sebelum tiba."
+      ],
+      [
+       "🪽",
+       "翼下[よくか]",
+       "bawah sayap",
+       "Jangan lewat di sini."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "到着[とうちゃく]の10分[ぷん]から5分[ふん]前[まえ]に準備[じゅんび]を終[お]えます。",
+       "Siap 10-5 menit sebelum tiba."
+      ],
+      [
+       "翼[つばさ]の下[した]を通[とお]ってはいけません。",
+       "Dilarang lewat di bawah sayap."
+      ],
+      [
+       "飛行機[ひこうき]の近[ちか]くでは、時速[じそく]5km以下[いか]で走[はし]ります。",
+       "Dekat pesawat, maksimal 5 km/jam."
+      ],
+      [
+       "重[おも]いパレットは二人[ふたり]以上[いじょう]で動[うご]かします。",
+       "Palet berat digerakkan 2 orang atau lebih."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cek sebelum traktor melepas dolly",
+     "langkah": [
+      [
+       "ULDの扉[とびら]のロックを確認[かくにん]する",
+       "Cek kunci pintu ULD"
+      ],
+      [
+       "ULDのタグを確認[かくにん]する",
+       "Cek tag ULD"
+      ],
+      [
+       "ドーリーのストッパーをかける",
+       "Kunci stopper dolly"
+      ],
+      [
+       "トラクターとの連結[れんけつ]を確認[かくにん]する",
+       "Cek sambungan traktor"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Naikkan kontainer lalu kunci",
+     "jp": "順番[じゅんばん]にコンテナを載[の]せてください。",
+     "bentuk": "kontainer",
+     "bagian": [
+      [
+       "ローダーを付[つ]ける",
+       "pasang loader"
+      ],
+      [
+       "コンテナを上[あ]げる",
+       "naikkan kontainer"
+      ],
+      [
+       "貨物室[かもつしつ]に入[い]れる",
+       "masukkan ke ruang kargo"
+      ],
+      [
+       "ロックする",
+       "kunci"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "翼[つばさ]の下[した]を通[とお]らないでください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Lewat di bawah sayap saja",
+      "Jangan lewat di bawah sayap",
+      "Parkir di bawah mesin"
+     ],
+     "benar": 1,
+     "jelas": "通[とお]らないで = jangan lewat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sebelum mulai, apa yang dilakukan tim?",
+     "pilihan": [
+      "Rapat singkat: jumlah ULD, muatan khusus, pembagian tugas",
+      "Langsung muat tanpa cek",
+      "Menunggu penumpang turun semua lalu pulang"
+     ],
+     "benar": 0,
+     "jelas": "Cek informasi lalu briefing."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Berapa kecepatan maksimal towing tractor di sisi pesawat?",
+     "pilihan": [
+      "30 km/jam",
+      "60 km/jam",
+      "5 km/jam"
+     ],
+     "benar": 2,
+     "jelas": "Sumber: maks. 5 km/jam."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "手順[てじゅん]どおりでした。明日[あした]は手荷物[てにもつ]を手[て]で積[つ]みます。",
+     "id": "Sesuai prosedur. Besok muat bagasi dengan tangan."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Muatan bulk",
+   "sumber": "bab2.json §3 \"Memuat Bulk & Menangani Muatan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]はバルクです。一[ひと]つずつ、ていねいに積[つ]みます。",
+     "id": "Hari ini muatan bulk. Satu per satu, hati-hati."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧳",
+       "手荷物[てにもつ]",
+       "bagasi penumpang",
+       "Ditaruh di tengah sabuk berjarak ± 50 cm."
+      ],
+      [
+       "🏷️",
+       "貨物識別[かもつしきべつ]ラベル",
+       "label identifikasi kargo",
+       "Cek tujuan pada label."
+      ],
+      [
+       "🧱",
+       "荷崩[にくず]れ",
+       "muatan roboh",
+       "Dicegah dengan susunan yang stabil."
+      ],
+      [
+       "🙅",
+       "積[つ]み残[のこ]し",
+       "muatan tertinggal",
+       "Tidak boleh terjadi."
+      ],
+      [
+       "✋",
+       "合図[あいず]",
+       "isyarat",
+       "Beri tahu penerima untuk barang berat."
+      ],
+      [
+       "🏋️",
+       "重[おも]い",
+       "berat",
+       "Yang berat di bawah."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "重[おも]い物[もの]は下[した]、壊[こわ]れやすい物[もの]は上[うえ]に置[お]きます。",
+       "Berat di bawah, mudah pecah di atas."
+      ],
+      [
+       "二人[ふたり]で個数[こすう]を数[かぞ]えます。",
+       "Dua orang menghitung jumlah."
+      ],
+      [
+       "指定[してい]された場所[ばしょ]に積[つ]みます。",
+       "Muat di posisi yang ditentukan."
+      ],
+      [
+       "雨[あめ]の日[ひ]は水[みず]にぬれないようにします。",
+       "Hari hujan: beri pelindung air."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Susun bagasi dari bawah ke atas",
+     "jp": "重[おも]い物[もの]から積[つ]んでください。",
+     "bentuk": "susun",
+     "bagian": [
+      [
+       "重[おも]いスーツケース",
+       "koper berat"
+      ],
+      [
+       "段[だん]ボール箱[ばこ]",
+       "kardus"
+      ],
+      [
+       "軽[かる]いかばん",
+       "tas ringan"
+      ],
+      [
+       "こわれもの",
+       "barang mudah pecah"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "指差呼称[ゆびさしこしょう]: tidak ada yang tertinggal",
+     "ikon": "👉",
+     "jp": "積[つ]み残[のこ]しなし、ヨーシ！",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "jp": "数[かず]をもう一度[いちど]数[かぞ]えてください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Buang satu koper",
+      "Hitung jumlahnya sekali lagi",
+      "Tutup pintu sekarang"
+     ],
+     "benar": 1,
+     "jelas": "もう一度[いちど] = sekali lagi."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Barang mana yang ditaruh paling atas?",
+     "pilihan": [
+      "Yang mudah pecah",
+      "Yang paling berat",
+      "Mesin tanpa pengikat"
+     ],
+     "benar": 0,
+     "jelas": "Berat di bawah, mudah pecah di atas."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Koper rusak saat serah terima. Apa yang dilakukan?",
+     "pilihan": [
+      "Sembunyikan di bawah",
+      "Biarkan saja",
+      "Lapor ke bagian terkait"
+     ],
+     "benar": 2,
+     "jelas": "Cek kondisi dan jumlah."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "きれいに積[つ]めました。明日[あした]は乗[の]り継[つ]ぎの手荷物[てにもつ]です。",
+     "id": "Susunanmu rapi. Besok bagasi transit."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Bagasi sambungan",
+   "sumber": "bab2.json §4 \"Pemindahan Bagasi Sambungan (手荷物機移し)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "乗[の]り継[つ]ぎの時間[じかん]が短[みじか]い便[びん]があります。急[いそ]いで、でも正確[せいかく]に。",
+     "id": "Ada penerbangan dengan waktu transit pendek. Cepat, tapi akurat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⏳",
+       "最小接続時間[さいしょうせつぞくじかん]",
+       "waktu transit minimum",
+       "MCT: beda tiap bandara dan maskapai."
+      ],
+      [
+       "📣",
+       "完了報告[かんりょうほうこく]",
+       "laporan selesai",
+       "Disampaikan segera setelah selesai."
+      ],
+      [
+       "🛩️",
+       "航空会社[こうくうがいしゃ]",
+       "maskapai",
+       "Transit bisa antar maskapai."
+      ],
+      [
+       "⚡",
+       "短[みじか]い",
+       "pendek",
+       "Waktu pendek: dahulukan."
+      ],
+      [
+       "🔢",
+       "個数[こすう]",
+       "jumlah buah",
+       "Harus cocok."
+      ],
+      [
+       "🔍",
+       "照合[しょうごう]",
+       "pencocokan",
+       "Cocokkan info dengan hasil kerja."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "便名[びんめい]と個数[こすう]を照合[しょうごう]します。",
+       "Cocokkan nomor penerbangan dan jumlah."
+      ],
+      [
+       "終[お]わったら、すぐ報告[ほうこく]します。",
+       "Selesai: segera lapor."
+      ],
+      [
+       "時間[じかん]が短[みじか]い手荷物[てにもつ]を先[さき]に運[はこ]びます。",
+       "Bagasi yang waktunya sempit didahulukan."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Pisahkan bagasi transit",
+     "jp": "手荷物[てにもつ]を分[わ]けてください。",
+     "wadah": [
+      [
+       "乗[の]り継[つ]ぎ",
+       "pindah pesawat",
+       "#c4572f"
+      ],
+      [
+       "到着[とうちゃく]",
+       "diambil di sini",
+       "#2f6fb5"
+      ]
+     ],
+     "benda": [
+      [
+       "シンガポールへ乗[の]り継[つ]ぎ",
+       "lanjut ke Singapura",
+       0
+      ],
+      [
+       "ここで受[う]け取[と]る",
+       "diambil di sini",
+       1
+      ],
+      [
+       "ソウルへ乗[の]り継[つ]ぎ",
+       "lanjut ke Seoul",
+       0
+      ],
+      [
+       "この空港[くうこう]が目的地[もくてきち]",
+       "bandara ini tujuan akhir",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan pemindahan bagasi",
+     "langkah": [
+      [
+       "情報[じょうほう]を共有[きょうゆう]する",
+       "Bagikan informasi"
+      ],
+      [
+       "手荷物[てにもつ]を分[わ]ける",
+       "Pisahkan bagasi"
+      ],
+      [
+       "次[つぎ]の飛行機[ひこうき]へ運[はこ]ぶ",
+       "Antar ke pesawat berikut"
+      ],
+      [
+       "個数[こすう]を照合[しょうごう]する",
+       "Cocokkan jumlah"
+      ],
+      [
+       "完了[かんりょう]を報告[ほうこく]する",
+       "Lapor selesai"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "終[お]わったら報告[ほうこく]してください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Kalau selesai, laporkan",
+      "Kalau selesai, pulang diam-diam",
+      "Jangan dihitung"
+     ],
+     "benar": 0,
+     "jelas": "終[お]わったら = kalau sudah selesai."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa singkatan waktu transit minimum?",
+     "pilihan": [
+      "HHT",
+      "MCT",
+      "GPU"
+     ],
+     "benar": 1,
+     "jelas": "Minimum Connecting Time."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa yang dicocokkan setelah pemindahan?",
+     "pilihan": [
+      "Nomor penerbangan, jumlah, ship no., tempat parkir",
+      "Warna koper saja",
+      "Nama pilot"
+     ],
+     "benar": 0,
+     "jelas": "Lalu segera laporkan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "時間[じかん]に間[ま]に合[あ]いました。明日[あした]は手荷物[てにもつ]の仕分[しわ]けです。",
+     "id": "Tepat waktu. Besok sortir bagasi."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Sortir bagasi",
+   "sumber": "bab4.json §1 \"Penyortiran Bagasi (手荷物仕分け)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]は仕分[しわ]け場[ば]です。タグをよく読[よ]んでください。",
+     "id": "Hari ini tempat sortir. Baca tag baik-baik."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🗂️",
+       "手荷物仕分[てにもつしわ]け",
+       "sortir bagasi",
+       "Menurut maskapai dan tujuan."
+      ],
+      [
+       "🏷️",
+       "クレーム・タグ",
+       "claim tag",
+       "Tanda terima bagasi."
+      ],
+      [
+       "📟",
+       "ハンディターミナル",
+       "handheld terminal",
+       "Memindai barcode tag."
+      ],
+      [
+       "❌",
+       "誤搭載[ごとうさい]",
+       "salah muat",
+       "Dicegah dengan cek layar."
+      ],
+      [
+       "✋",
+       "取扱注意[とりあつかいちゅうい]",
+       "tangani hati-hati",
+       "Tag khusus."
+      ],
+      [
+       "🏋️",
+       "重量物[じゅうりょうぶつ]",
+       "barang berat",
+       "Jangan memaksakan pinggang."
+      ],
+      [
+       "📦",
+       "コンテナ",
+       "kontainer",
+       "Diisi menurut kota transit, kelas, tag."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "画面[がめん]を目[め]で確認[かくにん]します。",
+       "Cek layar dengan mata."
+      ],
+      [
+       "ペットは涼[すず]しい日陰[ひかげ]に置[お]きます。",
+       "Hewan peliharaan di tempat teduh berangin."
+      ],
+      [
+       "重[おも]い手荷物[てにもつ]は無理[むり]をしません。",
+       "Barang berat jangan dipaksakan."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Sortir menurut tag tujuan",
+     "jp": "タグを見[み]て仕分[しわ]けてください。",
+     "wadah": [
+      [
+       "札幌[さっぽろ]",
+       "Sapporo",
+       "#2f6fb5"
+      ],
+      [
+       "福岡[ふくおか]",
+       "Fukuoka",
+       "#c4572f"
+      ],
+      [
+       "那覇[なは]",
+       "Naha",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "CTS 札幌[さっぽろ]",
+       "tag CTS",
+       0
+      ],
+      [
+       "FUK 福岡[ふくおか]",
+       "tag FUK",
+       1
+      ],
+      [
+       "OKA 那覇[なは]",
+       "tag OKA",
+       2
+      ],
+      [
+       "札幌[さっぽろ]行[ゆ]き",
+       "tujuan Sapporo",
+       0
+      ],
+      [
+       "那覇[なは]行[ゆ]き",
+       "tujuan Naha",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Perlakuan menurut tag khusus",
+     "jp": "特別[とくべつ]なタグを分[わ]けてください。",
+     "wadah": [
+      [
+       "取扱注意[とりあつかいちゅうい]",
+       "hati-hati",
+       "#c4572f"
+      ],
+      [
+       "ペット",
+       "tempat teduh",
+       "#3a7d5b"
+      ],
+      [
+       "重量物[じゅうりょうぶつ]",
+       "jaga pinggang",
+       "#6b7280"
+      ]
+     ],
+     "benda": [
+      [
+       "楽器[がっき]",
+       "alat musik",
+       0
+      ],
+      [
+       "犬[いぬ]のケージ",
+       "kandang anjing",
+       1
+      ],
+      [
+       "とても重[おも]い箱[はこ]",
+       "kotak sangat berat",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "タグをもう一度[いちど]確認[かくにん]してください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Buang tagnya",
+      "Tukar tagnya",
+      "Cek tag sekali lagi"
+     ],
+     "benar": 2,
+     "jelas": "確認[かくにん] = cek."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Untuk apa ハンディターミナル dipakai?",
+     "pilihan": [
+      "Menelepon penumpang",
+      "Menimbang pesawat",
+      "Memindai barcode tag bagasi dan kontainer"
+     ],
+     "benar": 2,
+     "jelas": "Terhubung ke sistem bagasi maskapai."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Setelah selesai, di mana lagi dicek agar tidak ada yang tertinggal?",
+     "pilihan": [
+      "Di ruang makan",
+      "Di kokpit",
+      "Di dalam kontainer, bulk cart, dan di bawah GSE"
+     ],
+     "benar": 2,
+     "jelas": "Sumber: cek lagi semuanya."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "誤搭載[ごとうさい]ゼロです。明日[あした]は貨物[かもつ]と危険物[きけんぶつ]です。",
+     "id": "Nol salah muat. Besok kargo dan barang berbahaya."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Sortir kargo dan barang berbahaya",
+   "sumber": "bab4.json §2 \"Penyortiran Kargo (貨物仕分け)\"; bab8.json §4 \"Barang Berbahaya, Weight & Balance, Keamanan Penerbangan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]の貨物[かもつ]にはマークがあります。意味[いみ]を間違[まちが]えると事故[じこ]になります。",
+     "id": "Kargo hari ini ada tandanya. Salah arti bisa jadi kecelakaan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📦",
+       "航空貨物[こうくうかもつ]",
+       "kargo udara",
+       "Disortir menurut tujuan."
+      ],
+      [
+       "🔖",
+       "ケアマーク",
+       "care mark",
+       "Tanda cara penanganan."
+      ],
+      [
+       "🐟",
+       "生鮮食料品[せいせんしょくりょうひん]",
+       "makanan segar",
+       "Waspada bocor air."
+      ],
+      [
+       "🍷",
+       "こわれもの",
+       "barang pecah belah",
+       "Kaca dan keramik."
+      ],
+      [
+       "☔",
+       "水濡[みずぬ]れ厳禁[げんきん]",
+       "dilarang kena air",
+       "Contoh: komponen elektronik."
+      ],
+      [
+       "⬆️",
+       "天地無用[てんちむよう]",
+       "jangan dibalik",
+       "Jangan dibalik atau ditumpuk menyamping."
+      ],
+      [
+       "🧨",
+       "危険物[きけんぶつ]",
+       "barang berbahaya",
+       "Ada aturan deklarasi, label, dan kemasan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "マークを見[み]て、正[ただ]しく扱[あつか]います。",
+       "Lihat tanda, tangani dengan benar."
+      ],
+      [
+       "爆発物[ばくはつぶつ]や燃[も]えやすい物[もの]は、勝手[かって]に運[はこ]べません。",
+       "Bahan peledak dan mudah terbakar tidak boleh sembarangan diangkut."
+      ],
+      [
+       "分[わ]からない時[とき]は、送[おく]った人[ひと]に確[たし]かめます。",
+       "Kalau kurang jelas, tanyakan ke pengirim."
+      ],
+      [
+       "フォークから1.5m以内[いない]に近[ちか]づきません。",
+       "Jangan mendekat dalam 1,5 m dari garpu forklift."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Pisahkan menurut care mark",
+     "jp": "ケアマークを見[み]て分[わ]けてください。",
+     "wadah": [
+      [
+       "こわれもの",
+       "pecah belah",
+       "#c4572f"
+      ],
+      [
+       "水濡[みずぬ]れ厳禁[げんきん]",
+       "jangan kena air",
+       "#2f6fb5"
+      ],
+      [
+       "天地無用[てんちむよう]",
+       "jangan dibalik",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "ガラス",
+       "kaca",
+       0
+      ],
+      [
+       "陶器[とうき]",
+       "keramik",
+       0
+      ],
+      [
+       "電子部品[でんしぶひん]",
+       "komponen elektronik",
+       1
+      ],
+      [
+       "逆[さか]さにできない箱[はこ]",
+       "kotak tak boleh dibalik",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Bawaan berbahaya atau bukan?",
+     "jp": "危険物[きけんぶつ]を分[わ]けてください。",
+     "wadah": [
+      [
+       "危険物[きけんぶつ]",
+       "barang berbahaya",
+       "#c4572f"
+      ],
+      [
+       "危険物[きけんぶつ]ではない",
+       "bukan",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "花火[はなび]",
+       "kembang api",
+       0
+      ],
+      [
+       "ライターのガス",
+       "gas pemantik",
+       0
+      ],
+      [
+       "リチウム電池[でんち]",
+       "baterai lithium",
+       0
+      ],
+      [
+       "本[ほん]",
+       "buku",
+       1
+      ],
+      [
+       "タオル",
+       "handuk",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "この箱[はこ]は逆[さか]さにしないでください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Balik kotak ini",
+      "Siram kotak ini",
+      "Jangan balik kotak ini"
+     ],
+     "benar": 2,
+     "jelas": "逆[さか]さにしないで = jangan dibalik."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa arti 水濡[みずぬ]れ厳禁[げんきん]?",
+     "pilihan": [
+      "Harus disiram",
+      "Dilarang kena air",
+      "Boleh kehujanan"
+     ],
+     "benar": 1,
+     "jelas": "厳禁[げんきん] = dilarang keras."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana yang termasuk barang berbahaya?",
+     "pilihan": [
+      "Baju kaus",
+      "Buku pelajaran",
+      "Power bank (baterai lithium)"
+     ],
+     "benar": 2,
+     "jelas": "Sumber memberi contoh モバイルバッテリー."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "危険物[きけんぶつ]を見分[みわ]けましたね。明日[あした]は水[みず]とトイレです。",
+     "id": "Kamu bisa mengenali barang berbahaya. Besok air dan toilet."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Air minum dan toilet pesawat",
+   "sumber": "bab3.json §1 \"Water Service (Air Minum)\"; §2 \"Lavatory Service (Toilet)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]は水[みず]の仕事[しごと]と汚水[おすい]の仕事[しごと]です。絶対[ぜったい]に混[ま]ぜないでください。",
+     "id": "Hari ini kerja air bersih dan air kotor. Jangan sampai tertukar."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚰",
+       "給水[きゅうすい]",
+       "pengisian air",
+       "Untuk minum dan cuci tangan."
+      ],
+      [
+       "💧",
+       "排水[はいすい]",
+       "pengurasan air",
+       "Air tidak boleh disimpan lebih dari 1 hari."
+      ],
+      [
+       "🚚",
+       "給水車[きゅうすいしゃ]",
+       "mobil air",
+       "Tangki sekitar 4.000 L."
+      ],
+      [
+       "🚛",
+       "汚水車[おすいしゃ]",
+       "mobil toilet",
+       "Menyedot air kotor."
+      ],
+      [
+       "🥤",
+       "飲料水[いんりょうすい]",
+       "air minum",
+       "Harus bersih."
+      ],
+      [
+       "🧴",
+       "殺菌消臭剤[さっきんしょうしゅうざい]",
+       "disinfektan penghilang bau",
+       "Diisi ke tangki toilet."
+      ],
+      [
+       "➰",
+       "ホース",
+       "selang",
+       "Selang air dan toilet berbeda."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "給水[きゅうすい]の後[あと]はバルブを閉[し]め、漏[も]れがないか確[たし]かめます。",
+       "Setelah isi air: tutup valve, cek bocor."
+      ],
+      [
+       "汚水[おすい]を地面[じめん]にこぼしません。",
+       "Jangan tumpahkan air kotor ke tanah."
+      ],
+      [
+       "水[みず]の量[りょう]は指定[してい]された単位[たんい]で報告[ほうこく]します。",
+       "Laporkan jumlah air dengan satuan yang ditentukan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan servis toilet",
+     "langkah": [
+      [
+       "タンクの汚水[おすい]を出[だ]す",
+       "Keluarkan isi tangki"
+      ],
+      [
+       "タンクを水[みず]で洗[あら]う",
+       "Bilas tangki"
+      ],
+      [
+       "決[き]まった量[りょう]の水[みず]と薬剤[やくざい]を入[い]れる",
+       "Isi air sesuai takaran dan disinfektan"
+      ],
+      [
+       "ホースを外[はず]す",
+       "Lepas selang"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Isi air minum",
+     "jp": "順番[じゅんばん]に給水[きゅうすい]してください。",
+     "bentuk": "selang",
+     "bagian": [
+      [
+       "アクセスパネルを開[あ]ける",
+       "buka access panel"
+      ],
+      [
+       "ホースをつなぐ",
+       "sambung selang"
+      ],
+      [
+       "水[みず]を入[い]れる",
+       "isi air"
+      ],
+      [
+       "バルブを閉[し]めてホースを外[はず]す",
+       "tutup valve, lepas selang"
+      ],
+      [
+       "漏[も]れを確認[かくにん]する",
+       "cek bocor"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "漏[も]れがないか見[み]てください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Biarkan airnya menetes",
+      "Lihat apakah ada bocor",
+      "Buka semua valve"
+     ],
+     "benar": 1,
+     "jelas": "漏[も]れ = bocor."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa bocoran air berbahaya?",
+     "pilihan": [
+      "Membuat kabin harum",
+      "Bisa membeku di ketinggian jadi es dan merusak komponen",
+      "Menambah bahan bakar"
+     ],
+     "benar": 1,
+     "jelas": "Es juga bisa jatuh ke tanah."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa air minum dikuras tiap malam?",
+     "pilihan": [
+      "Supaya pesawat ringan selamanya",
+      "Untuk dijual",
+      "Tidak boleh disimpan lebih dari 1 hari"
+     ],
+     "benar": 2,
+     "jelas": "排水車[はいすいしゃ] menguras air."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "混[ま]ぜずに、きれいにできました。明日[あした]は空調[くうちょう]と電源[でんげん]です。",
+     "id": "Tidak tertukar dan bersih. Besok AC dan listrik."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Pendingin kabin dan GPU",
+   "sumber": "bab3.json §3 \"Pendingin Kabin (Low-pressure Air)\"; §4 \"Listrik Darat (GPU)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "飛行機[ひこうき]が止[と]まっている間[あいだ]も、空調[くうちょう]と電気[でんき]が必要[ひつよう]です。",
+     "id": "Saat parkir pun pesawat butuh AC dan listrik."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "❄️",
+       "機内空調[きないくうちょう]",
+       "pendingin kabin",
+       "Udara dikirim lewat selang besar."
+      ],
+      [
+       "🏢",
+       "地上空調供給設備[ちじょうくうちょうきょうきゅうせつび]",
+       "fasilitas AC darat",
+       "Ada di bawah apron."
+      ],
+      [
+       "🔌",
+       "地上電源[ちじょうでんげん]",
+       "listrik darat",
+       "GPU."
+      ],
+      [
+       "⚙️",
+       "補助動力装置[ほじょどうりょくそうち]",
+       "APU",
+       "Mesin kecil pesawat; dimatikan kalau pakai GPU."
+      ],
+      [
+       "🌱",
+       "脱炭素[だつたんそ]",
+       "dekarbonisasi",
+       "GPU mengurangi emisi."
+      ],
+      [
+       "🔘",
+       "スイッチ",
+       "saklar",
+       "Dinyalakan setelah tersambung."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "空調[くうちょう]を使[つか]う前[まえ]に、ドアが開[あ]いていることを確[たし]かめます。",
+       "Sebelum AC jalan, pastikan pintu pesawat terbuka."
+      ],
+      [
+       "ホースのねじれを直[なお]します。",
+       "Luruskan selang yang terpuntir."
+      ],
+      [
+       "電圧[でんあつ]と周波数[しゅうはすう]を確認[かくにん]します。",
+       "Cek tegangan dan frekuensi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan sambung GPU",
+     "langkah": [
+      [
+       "電圧[でんあつ]と周波数[しゅうはすう]を確認[かくにん]する",
+       "Cek tegangan dan frekuensi"
+      ],
+      [
+       "機体[きたい]の電源[でんげん]パネルを開[あ]ける",
+       "Buka panel listrik pesawat"
+      ],
+      [
+       "ケーブルをつなぐ",
+       "Sambung kabel"
+      ],
+      [
+       "スイッチを入[い]れる",
+       "Nyalakan saklar"
+      ],
+      [
+       "ランプの点灯[てんとう]を確認[かくにん]する",
+       "Pastikan lampu menyala"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Sambung selang AC",
+     "jp": "順番[じゅんばん]につないでください。",
+     "bentuk": "selang",
+     "bagian": [
+      [
+       "ホースを伸[の]ばす",
+       "tarik selang"
+      ],
+      [
+       "ねじれを直[なお]す",
+       "luruskan puntiran"
+      ],
+      [
+       "パネルを開[あ]けてつなぐ",
+       "buka panel dan sambung"
+      ],
+      [
+       "スイッチを入[い]れる",
+       "nyalakan saklar"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "スイッチを入[い]れてください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Nyalakan saklarnya",
+      "Cabut kabelnya",
+      "Tutup pintu pesawat"
+     ],
+     "benar": 0,
+     "jelas": "入[い]れる = menyalakan (saklar)."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa pintu pesawat harus terbuka saat AC darat jalan?",
+     "pilihan": [
+      "Supaya burung masuk",
+      "Sebagai jalan keluar udara",
+      "Supaya murah"
+     ],
+     "benar": 1,
+     "jelas": "Sumber: jalan keluar udara."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa manfaat GPU?",
+     "pilihan": [
+      "Menambah bising",
+      "Mengisi air minum",
+      "Mematikan APU sehingga emisi berkurang"
+     ],
+     "benar": 2,
+     "jelas": "脱炭素[だつたんそ]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "接続[せつぞく]が正確[せいかく]でした。明日[あした]は機内[きない]の掃除[そうじ]です。",
+     "id": "Sambunganmu tepat. Besok bersih-bersih kabin."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Pembersihan dan perlengkapan kabin",
+   "sumber": "bab5.json §1 \"Pembersihan Kabin (機内清掃)\"; §2 \"Perlengkapan Kabin (客室用品の搭降載)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "次[つぎ]の出発[しゅっぱつ]まで時間[じかん]が少[すく]ないです。手分[てわ]けして掃除[そうじ]しましょう。",
+     "id": "Waktu sampai berangkat sedikit. Bagi tugas bersih-bersih."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧹",
+       "機内清掃[きないせいそう]",
+       "bersih kabin",
+       "Dikerjakan antar penerbangan."
+      ],
+      [
+       "💺",
+       "座席[ざせき]ポケット",
+       "kantong kursi",
+       "Majalah, kartu keselamatan, kantong muntah."
+      ],
+      [
+       "📄",
+       "安全[あんぜん]のしおり",
+       "kartu keselamatan",
+       "Wajib ada di semua kursi."
+      ],
+      [
+       "👛",
+       "忘[わす]れ物[もの]",
+       "barang tertinggal",
+       "Lapor beserta lokasinya."
+      ],
+      [
+       "🎒",
+       "不審物[ふしんぶつ]",
+       "benda mencurigakan",
+       "Lapor penanggung jawab."
+      ],
+      [
+       "🍱",
+       "ギャレー",
+       "galley",
+       "Dapur pesawat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "安全[あんぜん]のしおりは、表[おもて]を前[まえ]にして全部[ぜんぶ]の席[せき]に入[い]れます。",
+       "Kartu keselamatan: judul menghadap depan, di semua kursi."
+      ],
+      [
+       "忘[わす]れ物[もの]は、見[み]つけた場所[ばしょ]を伝[つた]えて報告[ほうこく]します。",
+       "Barang tertinggal: lapor dengan lokasi temuan."
+      ],
+      [
+       "トイレにはトイレットペーパー以外[いがい]を流[なが]しません。",
+       "Jangan buang selain tisu toilet ke kloset."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Bersihkan baris kursi",
+     "jp": "見[み]つけた物[もの]を分[わ]けてください。",
+     "wadah": [
+      [
+       "ゴミ",
+       "sampah",
+       "#6b7280"
+      ],
+      [
+       "忘[わす]れ物[もの]",
+       "barang tertinggal",
+       "#2f6fb5"
+      ],
+      [
+       "不審物[ふしんぶつ]",
+       "mencurigakan",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "紙[かみ]コップ",
+       "gelas kertas",
+       0
+      ],
+      [
+       "お菓子[かし]の袋[ふくろ]",
+       "bungkus camilan",
+       0
+      ],
+      [
+       "財布[さいふ]",
+       "dompet",
+       1
+      ],
+      [
+       "パスポート",
+       "paspor",
+       1
+      ],
+      [
+       "中身[なかみ]の分[わ]からない荷物[にもつ]",
+       "bungkusan tak jelas isinya",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan isi perlengkapan dari gudang",
+     "langkah": [
+      [
+       "種類[しゅるい]と数[かず]を確認[かくにん]する",
+       "Cek jenis dan jumlah"
+      ],
+      [
+       "便[びん]ごとにキットに入[い]れる",
+       "Masukkan ke kit per penerbangan"
+      ],
+      [
+       "もう一度[いちど]確認[かくにん]する",
+       "Cek ulang"
+      ],
+      [
+       "飛行機[ひこうき]へ運[はこ]ぶ",
+       "Angkut ke pesawat"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "忘[わす]れ物[もの]があったら知[し]らせてください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Barang tertinggal boleh diambil",
+      "Buang semua barang",
+      "Kalau ada barang tertinggal, beri tahu"
+     ],
+     "benar": 2,
+     "jelas": "知[し]らせて = beri tahu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bagaimana memasang 安全[あんぜん]のしおり?",
+     "pilihan": [
+      "Di semua kursi, judul menghadap depan",
+      "Hanya di kursi depan",
+      "Ditumpuk di galley"
+     ],
+     "benar": 0,
+     "jelas": "Wajib."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Membawa pulang majalah dari kabin internasional disebut apa?",
+     "pilihan": [
+      "密輸[みつゆ] (penyelundupan), dihukum",
+      "Hadiah",
+      "Kebersihan"
+     ],
+     "benar": 0,
+     "jelas": "Kabin internasional diperlakukan seperti luar negeri."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "席[せき]がきれいになりました。明日[あした]は燃料[ねんりょう]です。",
+     "id": "Kursinya bersih. Besok bahan bakar."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Pengisian bahan bakar",
+   "sumber": "bab6.json §1 \"Pengisian Bahan Bakar\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "給油[きゅうゆ]は整備[せいび]の仕事[しごと]の一[ひと]つです。今日[きょう]は見学[けんがく]と確認[かくにん]です。",
+     "id": "Isi bahan bakar bagian dari perawatan. Hari ini mengamati dan mengecek."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⛽",
+       "給油[きゅうゆ]",
+       "pengisian bahan bakar",
+       "Mengikuti manual maskapai."
+      ],
+      [
+       "🛢️",
+       "航空燃料[こうくうねんりょう]",
+       "bahan bakar penerbangan",
+       "Jet fuel dan bensin penerbangan."
+      ],
+      [
+       "🧾",
+       "燃料[ねんりょう]オーダー",
+       "fuel order",
+       "Tujuan + alternatif + cadangan."
+      ],
+      [
+       "🛬",
+       "代替空港[だいたいくうこう]",
+       "bandara alternatif",
+       "Dipakai kalau tujuan tak bisa didarati."
+      ],
+      [
+       "➕",
+       "予備燃料[よびねんりょう]",
+       "bahan bakar cadangan",
+       "Bagian dari fuel order."
+      ],
+      [
+       "⚡",
+       "静電気[せいでんき]",
+       "listrik statis",
+       "Dicegah dengan arde."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "給油[きゅうゆ]の前[まえ]にアースをつなぎます。",
+       "Pasang arde sebelum mengisi."
+      ],
+      [
+       "危険区域[きけんくいき]の印[しるし]を置[お]きます。",
+       "Pasang tanda area bahaya."
+      ],
+      [
+       "最後[さいご]の確認[かくにん]は整備士[せいびし]がします。",
+       "Pemeriksaan akhir oleh mekanik berlisensi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan pengisian dengan fueler",
+     "langkah": [
+      [
+       "フューエラーを決[き]まった位置[いち]に止[と]める",
+       "Parkir fueler di posisi"
+      ],
+      [
+       "車輪止[しゃりんど]めをする",
+       "Pasang ganjal roda"
+      ],
+      [
+       "危険区域[きけんくいき]の印[しるし]を置[お]く",
+       "Pasang tanda bahaya"
+      ],
+      [
+       "アースをつなぐ",
+       "Pasang arde anti statis"
+      ],
+      [
+       "燃料[ねんりょう]の量[りょう]を確認[かくにん]して入[い]れる",
+       "Cek jumlah lalu isi"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pesawat",
+     "judul": "Isi bahan bakar di sayap",
+     "jp": "安全[あんぜん]を確認[かくにん]してから給油[きゅうゆ]してください。",
+     "langkah": [
+      [
+       "車輪止[しゃりんど]めをする",
+       "pasang ganjal roda",
+       "ganjal"
+      ],
+      [
+       "燃料[ねんりょう]を入[い]れる",
+       "isi bahan bakar",
+       "bbm"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "アースをつないでください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Nyalakan api",
+      "Sambungkan arde",
+      "Lepas ganjal roda"
+     ],
+     "benar": 1,
+     "jelas": "アース = arde."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa pesawat biasanya tidak diisi penuh?",
+     "pilihan": [
+      "Tangkinya bocor",
+      "Tidak ada selang",
+      "Bahan bakar menambah berat sehingga konsumsi naik"
+     ],
+     "benar": 2,
+     "jelas": "Kecuali penerbangan sangat jauh."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tiga hal terpenting saat mengisi bahan bakar?",
+     "pilihan": [
+      "Cepat, murah, banyak",
+      "Diam, gelap, dingin",
+      "Cek kualitas, keselamatan, isi sesuai order dengan tepat dan cepat"
+     ],
+     "benar": 2,
+     "jelas": "Sumber bab6."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "安全[あんぜん]の順番[じゅんばん]を守[まも]れました。明日[あした]はお客様[きゃくさま]の対応[たいおう]です。",
+     "id": "Urutan keselamatan terjaga. Besok melayani penumpang."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Layanan penumpang dan kode bandara",
+   "sumber": "bab7.json §1 \"Layanan Keberangkatan\"; §2 \"Kedatangan, Transit, Special Assistance, Irregular\"; §3 \"Kode Bandara/Maskapai\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]はターミナルです。笑顔[えがお]で、はっきり話[はな]してください。",
+     "id": "Hari ini di terminal. Senyum dan bicara jelas."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧍",
+       "旅客[りょかく]",
+       "penumpang",
+       "Yang kita layani."
+      ],
+      [
+       "🎫",
+       "搭乗券[とうじょうけん]",
+       "boarding pass",
+       "Berisi nama, jam, gate, kursi."
+      ],
+      [
+       "🧳",
+       "預[あず]け入[い]れ手荷物[てにもつ]",
+       "bagasi tercatat",
+       "Ditimbang dan diberi tag."
+      ],
+      [
+       "🚪",
+       "搭乗口[とうじょうぐち]",
+       "gate",
+       "Tempat naik pesawat."
+      ],
+      [
+       "🔁",
+       "乗[の]り継[つ]ぎ",
+       "transit",
+       "Dahulukan yang waktunya sempit."
+      ],
+      [
+       "♿",
+       "車椅子[くるまいす]",
+       "kursi roda",
+       "Cek ukuran dan jenis baterai."
+      ],
+      [
+       "🩺",
+       "診断書[しんだんしょ]",
+       "surat dokter",
+       "Bukti layak terbang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "パスポートの期限[きげん]を確認[かくにん]します。",
+       "Cek masa berlaku paspor."
+      ],
+      [
+       "刃物[はもの]は機内[きない]に持[も]ち込[こ]めません。",
+       "Benda tajam tidak boleh dibawa ke kabin."
+      ],
+      [
+       "車椅子[くるまいす]のお客様[きゃくさま]は先[さき]に案内[あんない]します。",
+       "Pengguna kursi roda didahulukan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan check-in",
+     "langkah": [
+      [
+       "パスポートと航空券[こうくうけん]を確認[かくにん]する",
+       "Cek paspor dan tiket"
+      ],
+      [
+       "座席[ざせき]を決[き]める",
+       "Tentukan kursi"
+      ],
+      [
+       "手荷物[てにもつ]の重[おも]さを量[はか]る",
+       "Timbang bagasi"
+      ],
+      [
+       "タグを付[つ]けてクレーム・タグを渡[わた]す",
+       "Pasang tag, beri claim tag"
+      ],
+      [
+       "搭乗券[とうじょうけん]を渡[わた]す",
+       "Serahkan boarding pass"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Tebak kode bandara",
+     "jp": "コードを見[み]て分[わ]けてください。",
+     "wadah": [
+      [
+       "ジャカルタ",
+       "CGK",
+       "#c4572f"
+      ],
+      [
+       "シンガポール",
+       "SIN",
+       "#2f6fb5"
+      ],
+      [
+       "ソウル",
+       "ICN",
+       "#3a7d5b"
+      ]
+     ],
+     "benda": [
+      [
+       "CGK",
+       "kode Jakarta",
+       0
+      ],
+      [
+       "SIN",
+       "kode Singapura",
+       1
+      ],
+      [
+       "ICN",
+       "kode Seoul Incheon",
+       2
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "パスポートを見[み]せていただけますか。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Boleh saya simpan paspornya selamanya",
+      "Silakan pulang",
+      "Boleh saya lihat paspornya"
+     ],
+     "benar": 2,
+     "jelas": "見[み]せていただけますか = permintaan sopan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penumpang membawa gunting. Apa yang disarankan?",
+     "pilihan": [
+      "Masukkan ke bagasi tercatat",
+      "Bawa ke kabin",
+      "Sembunyikan di saku"
+     ],
+     "benar": 0,
+     "jelas": "Benda tajam dilarang di kabin."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kode bandara Jakarta Soekarno-Hatta?",
+     "pilihan": [
+      "JFK",
+      "BKK",
+      "CGK"
+     ],
+     "benar": 2,
+     "jelas": "Dari tabel kode bandara."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "お客様[きゃくさま]に丁寧[ていねい]に話[はな]せましたね。明日[あした]は重[おも]さのバランスです。",
+     "id": "Bicaramu sopan. Besok keseimbangan berat."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Kualitas dan keseimbangan muatan",
+   "sumber": "bab8.json §4 \"Weight & Balance, Keamanan\"; §7 \"Kualitas Transportasi Udara & Dasar Cara Kerja\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "ここまでよく頑張[がんば]りました。今日[きょう]は重[おも]さと仕事[しごと]の質[しつ]です。",
+     "id": "Sudah berjuang sampai sini. Hari ini berat dan mutu kerja."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⚖️",
+       "重量超過[じゅうりょうちょうか]",
+       "kelebihan berat",
+       "Memperburuk kinerja terbang."
+      ],
+      [
+       "🛂",
+       "保安検査[ほあんけんさ]",
+       "pemeriksaan keamanan",
+       "Mencegah pembajakan dan peledakan."
+      ],
+      [
+       "🪪",
+       "標準[ひょうじゅん]IDカード",
+       "kartu ID standar",
+       "Harus terlihat jelas, dilarang dipinjamkan."
+      ],
+      [
+       "🧍",
+       "乗客[じょうきゃく]",
+       "penumpang",
+       "Jumlahnya dilaporkan pasti."
+      ],
+      [
+       "✈️",
+       "機内[きない]",
+       "dalam pesawat",
+       "Perkakas dilarang ditinggal."
+      ],
+      [
+       "⏱️",
+       "時間[じかん]",
+       "waktu",
+       "Kerja dalam waktu terbatas."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "重[おも]さと数[かず]を正確[せいかく]に報告[ほうこく]します。",
+       "Laporkan berat dan jumlah dengan tepat."
+      ],
+      [
+       "必要[ひつよう]がない時[とき]、機体[きたい]や荷物[にもつ]に触[さわ]りません。",
+       "Jangan sentuh pesawat dan muatan tanpa perlu."
+      ],
+      [
+       "終[お]わったら、自分[じぶん]の仕事[しごと]をもう一度[いちど]確認[かくにん]します。",
+       "Selesai: periksa ulang hasil kerja sendiri."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pasang",
+     "judul": "Atur posisi muatan sesuai Instruction Sheet",
+     "jp": "指示書[しじしょ]の順番[じゅんばん]に載[の]せてください。",
+     "bentuk": "kontainer",
+     "bagian": [
+      [
+       "位置[いち]1のコンテナ",
+       "kontainer posisi 1"
+      ],
+      [
+       "位置[いち]2のコンテナ",
+       "kontainer posisi 2"
+      ],
+      [
+       "位置[いち]3のコンテナ",
+       "kontainer posisi 3"
+      ],
+      [
+       "ロックを確認[かくにん]する",
+       "cek kunci"
+      ]
+     ]
+    },
+    {
+     "t": "3d-pilah",
+     "judul": "Cara kerja yang benar atau salah?",
+     "jp": "正[ただ]しい仕事[しごと]を選[えら]んでください。",
+     "wadah": [
+      [
+       "よい",
+       "benar",
+       "#3a7d5b"
+      ],
+      [
+       "だめ",
+       "salah",
+       "#c4572f"
+      ]
+     ],
+     "benda": [
+      [
+       "はっきり合図[あいず]をする",
+       "memberi isyarat jelas",
+       0
+      ],
+      [
+       "荷物[にもつ]を投[な]げる",
+       "melempar barang",
+       1
+      ],
+      [
+       "終[お]わったら確認[かくにん]する",
+       "cek setelah selesai",
+       0
+      ],
+      [
+       "お客様[きゃくさま]の前[まえ]でふざける",
+       "bercanda di depan penumpang",
+       1
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "正[ただ]しい重[おも]さを報告[ほうこく]してください。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Laporkan berat yang benar",
+      "Kira-kira saja",
+      "Jangan dilaporkan"
+     ],
+     "benar": 0,
+     "jelas": "正[ただ]しい = benar."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tiga tolok ukur kualitas angkutan udara?",
+     "pilihan": [
+      "安全性[あんぜんせい], 定時性[ていじせい], 快適性[かいてきせい]",
+      "Harga, warna, ukuran",
+      "Cepat, ramai, mewah"
+     ],
+     "benar": 0,
+     "jelas": "Sama seperti hari pertama."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Jumlah penumpang check-in dan yang naik tidak cocok. Apa yang dilakukan?",
+     "pilihan": [
+      "Ditangani sesuai aturan sebelum berangkat",
+      "Diabaikan",
+      "Langsung berangkat"
+     ],
+     "benar": 0,
+     "jelas": "Demi keamanan penerbangan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "もう一人[ひとり]で考[かんが]えて動[うご]けますね。明日[あした]は一機[いっき]を任[まか]せます。",
+     "id": "Kamu sudah bisa berpikir dan bergerak sendiri. Besok satu pesawat saya percayakan."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: tangani satu pesawat",
+   "sumber": "bab1.json §1; bab2.json (Pekerjaan Pengangkutan); bab3.json (Pekerjaan Badan Pesawat)",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "今日[きょう]はあなたに任[まか]せます。到着[とうちゃく]から出発[しゅっぱつ]まで、お願[ねが]いします。",
+     "id": "Hari ini saya serahkan ke kamu. Dari datang sampai berangkat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌉",
+       "搭乗橋[とうじょうきょう]",
+       "jembatan boarding",
+       "Dipasang setelah pesawat berhenti."
+      ],
+      [
+       "🚜",
+       "牽引車[けんいんしゃ]",
+       "kendaraan penarik",
+       "Mendorong pesawat saat berangkat."
+      ],
+      [
+       "🛞",
+       "前脚[まえあし]",
+       "roda depan",
+       "Traktor dipasang di sini."
+      ],
+      [
+       "🧰",
+       "地上支援機材[ちじょうしえんきざい]",
+       "peralatan pendukung darat",
+       "GSE."
+      ],
+      [
+       "🛫",
+       "出発便[しゅっぱつびん]",
+       "penerbangan berangkat",
+       "Muatannya dimuat setelah bongkar."
+      ],
+      [
+       "🕒",
+       "出発時刻[しゅっぱつじこく]",
+       "jam berangkat",
+       "Semua kerja mengejar jam ini."
+      ],
+      [
+       "⚖️",
+       "重心[じゅうしん]",
+       "titik berat",
+       "Dilaporkan ke kapten."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "エンジンが全部[ぜんぶ]止[と]まってから、機材[きざい]を近[ちか]づけます。",
+       "Peralatan mendekat setelah semua mesin mati."
+      ],
+      [
+       "危険物[きけんぶつ]、重[おも]さ、重心[じゅうしん]の情報[じょうほう]を機長[きちょう]に伝[つた]えます。",
+       "Sampaikan info barang berbahaya, berat, titik berat ke kapten."
+      ],
+      [
+       "決[き]められた時間[じかん]で作業[さぎょう]します。",
+       "Kerja sesuai waktu yang ditetapkan."
+      ]
+     ]
+    },
+    {
+     "t": "3d-pesawat",
+     "judul": "Satu pesawat, dari datang sampai berangkat",
+     "jp": "到着[とうちゃく]から出発[しゅっぱつ]まで、お願[ねが]いします。",
+     "langkah": [
+      [
+       "飛行機[ひこうき]を誘導[ゆうどう]する",
+       "pandu parkir",
+       "datang"
+      ],
+      [
+       "車輪止[しゃりんど]めをする",
+       "pasang ganjal roda",
+       "ganjal"
+      ],
+      [
+       "地上電源[ちじょうでんげん]をつなぐ",
+       "sambung listrik darat",
+       "listrik"
+      ],
+      [
+       "コンテナを降[お]ろす",
+       "turunkan kontainer",
+       "turunkan"
+      ],
+      [
+       "機内[きない]を掃除[そうじ]する",
+       "bersihkan kabin",
+       "bersih"
+      ],
+      [
+       "水[みず]を入[い]れる",
+       "isi air",
+       "air"
+      ],
+      [
+       "燃料[ねんりょう]を入[い]れる",
+       "isi bahan bakar",
+       "bbm"
+      ],
+      [
+       "コンテナを積[つ]む",
+       "muat kontainer",
+       "muat"
+      ],
+      [
+       "車輪止[しゃりんど]めを外[はず]す",
+       "lepas ganjal roda",
+       "lepas"
+      ],
+      [
+       "飛行機[ひこうき]を押[お]し出[だ]す",
+       "dorong keluar",
+       "dorong"
+      ],
+      [
+       "手[て]を振[ふ]る",
+       "lambaikan tangan",
+       "lambai"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "jp": "出発[しゅっぱつ]の準備[じゅんび]はできましたか。",
+     "tanya": "高橋[たかはし]さんは何[なん]と言[い]いましたか？",
+     "pilihan": [
+      "Apakah kamu sudah makan",
+      "Apakah pesawatnya dijual",
+      "Apakah persiapan berangkat sudah selesai"
+     ],
+     "benar": 2,
+     "jelas": "準備[じゅんび] = persiapan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan peralatan boleh mendekati pesawat?",
+     "pilihan": [
+      "Saat pesawat masih bergerak",
+      "Sebelum pesawat mendarat",
+      "Setelah semua mesin mati dan ada tanda OK"
+     ],
+     "benar": 2,
+     "jelas": "Penanggung jawab kedatangan memberi tanda."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kamu melihat penyok di badan pesawat. Apa yang dilakukan?",
+     "pilihan": [
+      "Lapor ke mekanik",
+      "Cat sendiri",
+      "Diam saja"
+     ],
+     "benar": 0,
+     "jelas": "Dent dilaporkan ke 整備士[せいびし]."
+    },
+    {
+     "t": "cerita",
+     "siapa": "高橋[たかはし]さん",
+     "jp": "あの飛行機[ひこうき]は、あなたが送[おく]り出[だ]しました。もう立派[りっぱ]な仲間[なかま]です。",
+     "id": "Pesawat itu kamu yang memberangkatkan. Kamu sudah jadi bagian tim."
+    }
+   ]
+  }
+ ]
+}

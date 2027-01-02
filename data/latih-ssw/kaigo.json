@@ -1,0 +1,3150 @@
+{
+ "slug": "kaigo",
+ "nama": "Perawatan Lansia (Kaigo)",
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Perkenalan panti dan martabat",
+   "sumber": "bab1.json §1 \"Martabat dan Kemandirian Manusia dalam Perawatan Lansia\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "はじめまして。介護福祉士[かいごふくしし]の中村[なかむら]です。利用者[りようしゃ]さんを一人[ひとり]の人[ひと]として大切[たいせつ]にしましょう。",
+     "id": "Salam kenal, saya Nakamura, perawat lansia bersertifikat. Mari hargai setiap pengguna sebagai pribadi."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👑",
+       "尊厳[そんげん]",
+       "martabat",
+       "Konsep dasar dukungan: setiap orang dihormati sebagai individu."
+      ],
+      [
+       "🌱",
+       "自立支援[じりつしえん]",
+       "dukungan kemandirian",
+       "Membantu pengguna hidup berdasarkan keputusannya sendiri."
+      ],
+      [
+       "🧓",
+       "利用者[りようしゃ]",
+       "pengguna (layanan)",
+       "Pelaku utama kehidupan adalah dia sendiri."
+      ],
+      [
+       "🧑‍⚕️",
+       "介護職[かいごしょく]",
+       "staf perawat lansia",
+       "Tenaga profesional pendukung aktivitas sehari-hari."
+      ],
+      [
+       "✅",
+       "自己決定[じこけってい]",
+       "keputusan sendiri",
+       "Pengguna yang memutuskan apa yang ia lakukan."
+      ],
+      [
+       "👕",
+       "自己選択[じこせんたく]",
+       "pilihan sendiri",
+       "Contoh: memilih sendiri baju hari ini."
+      ],
+      [
+       "🛡️",
+       "人権[じんけん]",
+       "hak asasi manusia",
+       "Tetap dilindungi walau butuh perawatan."
+      ],
+      [
+       "🏠",
+       "生活[せいかつ]",
+       "kehidupan sehari-hari",
+       "Berbeda menurut budaya, kebiasaan, dan nilai tiap orang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "利用者[りようしゃ]さんの尊厳[そんげん]を守[まも]ります。",
+       "Jaga martabat pengguna."
+      ],
+      [
+       "決[き]めるのは利用者[りようしゃ]さんです。",
+       "Yang memutuskan adalah pengguna."
+      ],
+      [
+       "できることは、ご自分[じぶん]でしてもらいます。",
+       "Yang bisa dikerjakan sendiri, biarkan ia kerjakan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menawarkan baju dengan hormat",
+     "langkah": [
+      [
+       "あいさつをします。",
+       "Memberi salam"
+      ],
+      [
+       "「どの服[ふく]がいいですか」と聞[き]きます。",
+       "Tanya baju mana yang diinginkan"
+      ],
+      [
+       "ご本人[ほんにん]が選[えら]ぶのを待[ま]ちます。",
+       "Tunggu ia memilih"
+      ],
+      [
+       "選[えら]んだ服[ふく]の着替[きが]えを手伝[てつだ]います。",
+       "Bantu ganti baju pilihannya"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta kamu melakukan apa?",
+     "pilihan": [
+      "Menanyakan baju yang diinginkan",
+      "Memilihkan baju sendiri",
+      "Mencuci baju"
+     ],
+     "benar": 0,
+     "jelas": "Pilihan ada pada pengguna.",
+     "jp": "利用者[りようしゃ]さんに、どの服[ふく]がいいか聞[き]いてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penghuni ingin mengancing baju sendiri walau lambat. Sikapmu?",
+     "pilihan": [
+      "Ambil alih supaya cepat",
+      "Larang mencoba",
+      "Biarkan dan dampingi"
+     ],
+     "benar": 2,
+     "jelas": "Dukungan kemandirian: tambah yang bisa ia lakukan sendiri."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa arti QOL dalam materi?",
+     "pilihan": [
+      "Jumlah obat per hari",
+      "Kualitas hidup, termasuk rasa puas dan alasan hidup",
+      "Jadwal mandi panti"
+     ],
+     "benar": 1,
+     "jelas": "QOL mencakup kekayaan batin."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "少[すこ]し緊張[きんちょう]していましたね。でも、やさしい声[こえ]でした。明日[あした]は職員[しょくいん]のルールです。",
+     "id": "Kamu agak tegang, tapi suaramu lembut. Besok aturan staf."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Peran dan etika staf",
+   "sumber": "bab1.json §2 \"Peran Staf Perawat Lansia: Etika Profesi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "昨日[きのう]の声[こえ]かけはよかったです。今日[きょう]は秘密[ひみつ]を守[まも]ることを学[まな]びます。",
+     "id": "Sapaanmu kemarin bagus. Hari ini belajar menjaga rahasia."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⚖️",
+       "職業倫理[しょくぎょうりんり]",
+       "etika profesi",
+       "Pegangan sikap sebagai tenaga profesional."
+      ],
+      [
+       "🤫",
+       "秘密保持[ひみつほじ]",
+       "menjaga kerahasiaan",
+       "Info pribadi tidak dibicarakan atau diunggah tanpa izin."
+      ],
+      [
+       "⛔",
+       "身体拘束[しんたいこうそく]",
+       "pembatasan fisik",
+       "Merampas kebebasan; dilarang."
+      ],
+      [
+       "🚫",
+       "虐待[ぎゃくたい]",
+       "kekerasan/penganiayaan",
+       "Melanggar hak asasi; ada lima jenis."
+      ],
+      [
+       "👩‍⚕️",
+       "看護師[かんごし]",
+       "perawat",
+       "Memulihkan kesehatan di bawah arahan dokter."
+      ],
+      [
+       "🩺",
+       "医師[いし]",
+       "dokter",
+       "Diagnosis dan pengobatan."
+      ],
+      [
+       "🤝",
+       "多職種連携[たしょくしゅれんけい]",
+       "kerja sama antarprofesi",
+       "Kerja tim antarprofesi."
+      ],
+      [
+       "🪪",
+       "個人情報[こじんじょうほう]",
+       "informasi pribadi",
+       "Nama, alamat, telepon, foto, dan lainnya."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "個人情報[こじんじょうほう]を人[ひと]に話[はな]さないでください。",
+       "Jangan bicarakan informasi pribadi ke orang lain."
+      ],
+      [
+       "インターネットに写真[しゃしん]を載[の]せないでください。",
+       "Jangan unggah foto ke internet."
+      ],
+      [
+       "利用者[りようしゃ]さんを縛[しば]ってはいけません。",
+       "Dilarang mengikat pengguna."
+      ],
+      [
+       "医療行為[いりょうこうい]は看護師[かんごし]に任[まか]せます。",
+       "Tindakan medis diserahkan ke perawat."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Alur rencana perawatan",
+     "langkah": [
+      [
+       "情報[じょうほう]を集[あつ]めて分析[ぶんせき]します。",
+       "Penilaian"
+      ],
+      [
+       "計画[けいかく]を作[つく]ります。",
+       "Susun rencana"
+      ],
+      [
+       "計画[けいかく]どおりに実施[じっし]します。",
+       "Pelaksanaan"
+      ],
+      [
+       "評価[ひょうか]します。",
+       "Evaluasi"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Memanggil perawat",
+      "Memberi obat sendiri",
+      "Memotret penghuni"
+     ],
+     "benar": 0,
+     "jelas": "看護師 = perawat. Staf perawat lansia tidak melakukan tindakan medis.",
+     "jp": "具合[ぐあい]が悪[わる]そうです。看護師[かんごし]さんを呼[よ]んでください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Temanmu di luar kerja bertanya penyakit seorang penghuni. Jawabanmu?",
+     "pilihan": [
+      "Ceritakan asal jangan difoto",
+      "Tulis di media sosial",
+      "Tidak boleh saya ceritakan"
+     ],
+     "benar": 2,
+     "jelas": "Kerahasiaan berlaku juga di luar kerja."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana yang termasuk pembatasan fisik?",
+     "pilihan": [
+      "Menemani berjalan ke taman",
+      "Memagari tempat tidur sampai ia tidak bisa turun",
+      "Menjelaskan menu makan siang"
+     ],
+     "benar": 1,
+     "jelas": "Membuat pengguna tidak bisa bergerak bebas = 身体拘束."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "秘密[ひみつ]の大切[たいせつ]さが分[わ]かりましたね。明日[あした]は安全[あんぜん]です。",
+     "id": "Kamu paham pentingnya rahasia. Besok soal keselamatan."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Keselamatan dan risiko",
+   "sumber": "bab1.json §3 \"Menjamin Keselamatan dan Manajemen Risiko\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は部屋[へや]の中[なか]の危険[きけん]を探[さが]します。よく観察[かんさつ]してください。",
+     "id": "Hari ini cari bahaya di dalam kamar. Amati baik-baik."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👀",
+       "観察[かんさつ]",
+       "observasi",
+       "Melihat cermat apakah kondisi berbeda dari biasanya."
+      ],
+      [
+       "🦴",
+       "腰痛[ようつう]",
+       "sakit pinggang",
+       "Risiko staf; cegah dengan mekanika tubuh."
+      ],
+      [
+       "🦠",
+       "感染症[かんせんしょう]",
+       "penyakit menular",
+       "Patogen masuk tubuh; lansia rentan."
+      ],
+      [
+       "🧼",
+       "手洗[てあら]い",
+       "cuci tangan",
+       "Tetap dilakukan walau sudah bersarung tangan."
+      ],
+      [
+       "🛡️",
+       "予防[よぼう]",
+       "pencegahan",
+       "Putus mata rantai infeksi."
+      ],
+      [
+       "⚠️",
+       "事故[じこ]",
+       "kecelakaan",
+       "Dicegah dengan periksa alat dan lingkungan."
+      ],
+      [
+       "🤸",
+       "転倒[てんとう]",
+       "terjatuh",
+       "Selop mudah lepas dan lantai basah memicunya."
+      ],
+      [
+       "🌋",
+       "災害[さいがい]",
+       "bencana",
+       "Siapkan barang dan lakukan simulasi."
+      ],
+      [
+       "🧤",
+       "手袋[てぶくろ]",
+       "sarung tangan",
+       "Jangan sentuh cairan tubuh dengan tangan polos."
+      ],
+      [
+       "📝",
+       "記録[きろく]",
+       "catatan",
+       "Penting untuk mencegah kecelakaan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "床[ゆか]がぬれていたら、すぐ拭[ふ]きます。",
+       "Lantai basah segera dilap."
+      ],
+      [
+       "血[ち]や排泄物[はいせつぶつ]は素手[すで]で触[さわ]らないでください。",
+       "Jangan sentuh darah atau kotoran dengan tangan polos."
+      ],
+      [
+       "足[あし]を広[ひろ]げて、腰[こし]を低[ひく]くします。",
+       "Lebarkan kaki, rendahkan pinggang."
+      ],
+      [
+       "押[お]さないで、引[ひ]いて近[ちか]づけます。",
+       "Tarik mendekat, jangan mendorong."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cuci tangan perawat",
+     "langkah": [
+      [
+       "指輪[ゆびわ]と腕時計[うでどけい]を外[はず]します。",
+       "Lepas cincin dan jam"
+      ],
+      [
+       "流水[りゅうすい]でぬらして、石[せっ]けんを泡立[あわだ]てます。",
+       "Basahi, buihkan sabun"
+      ],
+      [
+       "手[て]の甲[こう]、指[ゆび]の間[あいだ]、指先[ゆびさき]、手首[てくび]を洗[あら]います。",
+       "Punggung, sela, ujung jari, pergelangan"
+      ],
+      [
+       "流[なが]して、よく拭[ふ]きます。",
+       "Bilas dan keringkan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Bereskan dulu dengan tangan polos",
+      "Pakai sarung tangan dulu, baru bereskan",
+      "Buang sarung tangannya"
+     ],
+     "benar": 1,
+     "jelas": "Kewaspadaan standar.",
+     "jp": "手袋[てぶくろ]をしてから、片付[かたづ]けてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana bahaya di kamar penghuni?",
+     "pilihan": [
+      "Kabel melintang dan lantai basah",
+      "Lampu menyala terang",
+      "Kursi roda yang direm"
+     ],
+     "benar": 0,
+     "jelas": "Periksa lingkungan: lantai basah, kabel."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Dasar pengendalian infeksi?",
+     "pilihan": [
+      "Menutup semua jendela",
+      "Memakai satu sarung tangan seharian",
+      "Tidak membawa masuk, tidak membawa keluar, tidak menyebarkan"
+     ],
+     "benar": 2,
+     "jelas": "Sarung tangan diganti tiap tindakan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "危険[きけん]を三[みっ]つも見[み]つけましたね。明日[あした]は高齢者[こうれいしゃ]の体[からだ]です。",
+     "id": "Kamu menemukan tiga bahaya. Besok tentang tubuh lansia."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Tubuh dan pikiran lansia",
+   "sumber": "bab2.json §1 \"Pemahaman atas Mekanisme Mental dan Tubuh\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は体[からだ]と心[こころ]の勉強[べんきょう]です。まず、体[からだ]の部分[ぶぶん]の名前[なまえ]を覚[おぼ]えましょう。",
+     "id": "Hari ini belajar tubuh dan pikiran. Mulai dari nama bagian tubuh."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🗣️",
+       "頭[あたま]",
+       "kepala",
+       "Bagian tubuh kepala dan leher."
+      ],
+      [
+       "😀",
+       "額[ひたい]",
+       "dahi",
+       "Bagian wajah di atas mata."
+      ],
+      [
+       "👁️",
+       "目[め]",
+       "mata",
+       "Penglihatan menurun seiring usia."
+      ],
+      [
+       "👂",
+       "耳[みみ]",
+       "telinga",
+       "Nada tinggi sulit didengar lansia."
+      ],
+      [
+       "👃",
+       "鼻[はな]",
+       "hidung",
+       "Udara masuk: hidung → faring → laring → trakea."
+      ],
+      [
+       "👄",
+       "口[くち]",
+       "mulut",
+       "Kering bisa jadi tanda dehidrasi."
+      ],
+      [
+       "💋",
+       "唇[くちびる]",
+       "bibir",
+       "Membiru = sianosis."
+      ],
+      [
+       "🙂",
+       "顎[あご]",
+       "dagu",
+       "Saat makan, dagu diturunkan."
+      ],
+      [
+       "🧣",
+       "首[くび]",
+       "leher",
+       "Bagian penghubung kepala dan badan."
+      ],
+      [
+       "🫁",
+       "喉[のど]",
+       "tenggorokan",
+       "Fungsi menelan melemah seiring usia."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "体温[たいおん]、呼吸[こきゅう]、脈拍[みゃくはく]、血圧[けつあつ]を見[み]ます。",
+       "Amati suhu, napas, nadi, tekanan darah."
+      ],
+      [
+       "麻痺[まひ]がない側[がわ]で体温[たいおん]を測[はか]ります。",
+       "Pada pengguna lumpuh, ukur suhu di sisi sehat."
+      ],
+      [
+       "いつもと違[ちが]う時[とき]は報告[ほうこく]します。",
+       "Laporkan bila berbeda dari biasanya."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Hitung napas penghuni",
+     "ikon": "🫁",
+     "jp": "呼吸[こきゅう]を数[かぞ]えます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Menyisir rambutnya",
+      "Melihat warna bibir Sasaki-san",
+      "Mengukur tinggi badan"
+     ],
+     "benar": 1,
+     "jelas": "唇 = bibir. Membiru = sianosis.",
+     "jp": "佐々木[ささき]さんの唇[くちびる]の色[いろ]を見[み]てください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Jumlah napas normal orang dewasa per menit?",
+     "pilihan": [
+      "12–18 kali",
+      "40–50 kali",
+      "2–3 kali"
+     ],
+     "benar": 0,
+     "jelas": "Dewasa normal 12–18."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tingkat paling bawah hierarki Maslow?",
+     "pilihan": [
+      "Aktualisasi diri",
+      "Penghargaan",
+      "Kebutuhan fisiologis"
+     ],
+     "benar": 2,
+     "jelas": "Dari bawah: fisiologis, rasa aman, kasih sayang, penghargaan, aktualisasi."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "体[からだ]の名前[なまえ]をもう言[い]えますね。明日[あした]は病気[びょうき]と認知症[にんちしょう]です。",
+     "id": "Kamu sudah bisa menyebut bagian tubuh. Besok penyakit dan demensia."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Memahami yang dirawat",
+   "sumber": "bab2.json §2 \"Pemahaman atas Orang yang Membutuhkan Perawatan: Penuaan, Disabilitas, Demensia\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は、介護[かいご]が必要[ひつよう]な方[かた]を理解[りかい]します。病気[びょうき]によって手伝[てつだ]い方[かた]が違[ちが]います。",
+     "id": "Hari ini memahami orang yang butuh perawatan. Cara membantu berbeda menurut penyakit."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🤧",
+       "インフルエンザ",
+       "influenza",
+       "Menular lewat droplet."
+      ],
+      [
+       "🔴",
+       "疥癬[かいせん]",
+       "skabies",
+       "Gatal bisa menular; koordinasikan dengan tenaga medis."
+      ],
+      [
+       "🌡️",
+       "風邪[かぜ]",
+       "masuk angin",
+       "Amati suhu dan gejala lain."
+      ],
+      [
+       "🩸",
+       "高血圧症[こうけつあつしょう]",
+       "hipertensi",
+       "Kurangi garam; berlanjut bisa memicu penyakit otak dan jantung."
+      ],
+      [
+       "🍱",
+       "食中毒[しょくちゅうどく]",
+       "keracunan makanan",
+       "Muntah dan diare: laporkan ke tenaga medis."
+      ],
+      [
+       "🧠",
+       "認知症[にんちしょう]",
+       "demensia",
+       "Fungsi kognitif menurun sampai mengganggu kehidupan."
+      ],
+      [
+       "🤢",
+       "ノロウイルス",
+       "norovirus",
+       "Menular lewat kontak."
+      ],
+      [
+       "👓",
+       "白内障[はくないしょう]",
+       "katarak",
+       "Gangguan mata yang mengurangi penglihatan."
+      ],
+      [
+       "😣",
+       "痛[いた]い",
+       "sakit, nyeri",
+       "Keluhan yang harus diperhatikan."
+      ],
+      [
+       "🤮",
+       "嘔吐[おうと]",
+       "muntah",
+       "Tanda yang wajib dilaporkan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "認知症[にんちしょう]の方[かた]の話[はなし]を否定[ひてい]しないでください。",
+       "Jangan membantah perkataan penderita demensia."
+      ],
+      [
+       "熱[ねつ]や嘔吐[おうと]があれば、すぐ報告[ほうこく]します。",
+       "Demam atau muntah segera lapor."
+      ],
+      [
+       "水分[すいぶん]をこまめに取[と]ってもらいます。",
+       "Ajak minum sering untuk cegah dehidrasi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Merawat saat dehidrasi dicurigai",
+     "langkah": [
+      [
+       "口[くち]や皮膚[ひふ]の乾[かわ]きを見[み]ます。",
+       "Lihat mulut/kulit kering"
+      ],
+      [
+       "看護師[かんごし]に報告[ほうこく]します。",
+       "Lapor perawat"
+      ],
+      [
+       "水分[すいぶん]を飲[の]んでもらいます。",
+       "Beri minum"
+      ],
+      [
+       "部屋[へや]の温度[おんど]を調節[ちょうせつ]します。",
+       "Atur suhu ruangan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Menyuapi sambil berbaring",
+      "Menjaga postur duduk saat makan",
+      "Mempercepat suapan"
+     ],
+     "benar": 1,
+     "jelas": "Cegah pneumonia aspirasi.",
+     "jp": "食[た]べる時[とき]は、座[すわ]る姿勢[しせい]に気[き]をつけてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penghuni demensia berkata mau pulang ke rumah lama. Responsmu?",
+     "pilihan": [
+      "Dengarkan, terima perasaannya, beri rasa tenang",
+      "Bantah dengan tegas",
+      "Tinggalkan dan diamkan"
+     ],
+     "benar": 0,
+     "jelas": "Berpikir dari sudut pandang pengguna."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Beda demensia dengan lupa karena usia?",
+     "pilihan": [
+      "Hanya lupa nama sebentar",
+      "Selalu sembuh setelah tidur",
+      "Seluruh pengalaman terlupa dan tidak disadari"
+     ],
+     "benar": 2,
+     "jelas": "Demensia terus berlanjut dan mengganggu kehidupan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "否定[ひてい]しないで聞[き]けましたね。佐々木[ささき]さんも安心[あんしん]していました。明日[あした]は話[はな]し方[かた]です。",
+     "id": "Kamu mendengarkan tanpa membantah. Sasaki-san pun tenang. Besok cara berbicara."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "Dasar komunikasi",
+   "sumber": "bab3.json §1 \"Dasar Komunikasi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]はコミュニケーションの基本[きほん]です。目[め]の高[たか]さと声[こえ]の調子[ちょうし]に気[き]をつけましょう。",
+     "id": "Hari ini dasar komunikasi. Perhatikan tinggi mata dan nada suara."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👂",
+       "傾聴[けいちょう]",
+       "menyimak (mendengar aktif)",
+       "Mendengar penuh perhatian, akurat, antusias."
+      ],
+      [
+       "💞",
+       "共感[きょうかん]",
+       "empati",
+       "Menempatkan diri pada posisi lawan bicara."
+      ],
+      [
+       "🤲",
+       "受容[じゅよう]",
+       "menerima",
+       "Menerima perasaan tanpa menyangkal atau membenarkan."
+      ],
+      [
+       "🤝",
+       "信頼関係[しんらいかんけい]",
+       "hubungan kepercayaan",
+       "Tujuan komunikasi."
+      ],
+      [
+       "🙂",
+       "表情[ひょうじょう]",
+       "ekspresi wajah",
+       "Bagian dari komunikasi non-verbal."
+      ],
+      [
+       "🗨️",
+       "言語[げんご]コミュニケーション",
+       "komunikasi verbal",
+       "Ucapan, bahasa isyarat, tulisan."
+      ],
+      [
+       "🙌",
+       "非言語[ひげんご]コミュニケーション",
+       "komunikasi non-verbal",
+       "Gerakan tubuh dan ekspresi wajah."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "目[め]の高[たか]さを合[あ]わせて話[はな]します。",
+       "Bicara dengan mata sejajar."
+      ],
+      [
+       "ゆっくり、落[お]ち着[つ]いた声[こえ]で話[はな]します。",
+       "Bicara pelan dan tenang."
+      ],
+      [
+       "腕[うで]を組[く]まないでください。",
+       "Jangan menyilangkan tangan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Mendengarkan cerita penghuni",
+     "langkah": [
+      [
+       "体[からだ]を相手[あいて]に向[む]けます。",
+       "Hadapkan badan"
+      ],
+      [
+       "目[め]の高[たか]さを合[あ]わせます。",
+       "Sejajarkan mata"
+      ],
+      [
+       "うなずきながら聞[き]きます。",
+       "Dengarkan sambil mengangguk"
+      ],
+      [
+       "相手[あいて]の言葉[ことば]をくり返[かえ]します。",
+       "Ulangi kata-katanya"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Berdiri dan lihat dari atas",
+      "Bicara sambil membelakangi",
+      "Duduk dan sejajarkan mata"
+     ],
+     "benar": 2,
+     "jelas": "Melihat dari atas terasa mengintimidasi.",
+     "jp": "座[すわ]って、目[め]の高[たか]さを合[あ]わせてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana komunikasi non-verbal?",
+     "pilihan": [
+      "Tulisan",
+      "Ekspresi wajah",
+      "Ucapan"
+     ],
+     "benar": 1,
+     "jelas": "Tulisan dan ucapan termasuk verbal."
+    },
+    {
+     "t": "kuis",
+     "tanya": "\"Menerima (受容)\" artinya?",
+     "pilihan": [
+      "Menerima perasaan dan pendapat tanpa menyangkal atau membenarkan",
+      "Selalu memberi nasihat",
+      "Mengganti topik"
+     ],
+     "benar": 0,
+     "jelas": "Tiga sikap: menyimak, empati, menerima."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "いい表情[ひょうじょう]で聞[き]いていました。明日[あした]は二人[ふたり]の利用者[りようしゃ]さんと話[はな]します。",
+     "id": "Ekspresimu bagus saat mendengar. Besok bicara dengan dua penghuni."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Bicara dengan penghuni",
+   "sumber": "bab3.json §2 \"Komunikasi dengan Pengguna\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は佐々木[ささき]さんと山田[やまだ]さんです。山田[やまだ]さんは目[め]がよく見[み]えません。",
+     "id": "Hari ini Sasaki-san dan Yamada-san. Yamada-san penglihatannya buruk."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "📣",
+       "声[こえ]かけ",
+       "menyapa/memberi tahu sebelum bertindak",
+       "Sapa dan panggil nama dulu sebelum menyentuh."
+      ],
+      [
+       "💬",
+       "説明[せつめい]",
+       "penjelasan",
+       "Jelaskan pilihan, kelebihan, dan kekurangannya."
+      ],
+      [
+       "👌",
+       "同意[どうい]",
+       "persetujuan",
+       "Dapatkan persetujuan sebelum bertindak."
+      ],
+      [
+       "👁️",
+       "視覚障害[しかくしょうがい]",
+       "gangguan penglihatan",
+       "Jelaskan posisi dengan kata-kata, pakai arah jarum jam."
+      ],
+      [
+       "👂",
+       "聴覚障害[ちょうかくしょうがい]",
+       "gangguan pendengaran",
+       "Bicara dari depan, perlahan dan jelas."
+      ],
+      [
+       "🗯️",
+       "失語症[しつごしょう]",
+       "afasia",
+       "Kata singkat, gambar, pertanyaan tertutup."
+      ],
+      [
+       "🤟",
+       "手話[しゅわ]",
+       "bahasa isyarat",
+       "Bahasa isyarat."
+      ],
+      [
+       "✍️",
+       "筆談[ひつだん]",
+       "komunikasi tertulis",
+       "Berkomunikasi lewat tulisan."
+      ],
+      [
+       "🦻",
+       "補聴器[ほちょうき]",
+       "alat bantu dengar",
+       "Alat bantu untuk pendengaran."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "触[さわ]る前[まえ]に、名前[なまえ]を呼[よ]んで声[こえ]をかけます。",
+       "Panggil nama dan sapa sebelum menyentuh."
+      ],
+      [
+       "目[め]が見[み]えない方[かた]には「右側[みぎがわ]に」と具体的[ぐたいてき]に言[い]います。",
+       "Untuk tunanetra, sebut arah spesifik."
+      ],
+      [
+       "耳[みみ]が遠[とお]い方[かた]には、正面[しょうめん]からゆっくり話[はな]します。",
+       "Untuk gangguan dengar, bicara pelan dari depan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menyapa Yamada-san",
+     "langkah": [
+      [
+       "「山田[やまだ]さん」と名前[なまえ]を呼[よ]びます。",
+       "Panggil nama"
+      ],
+      [
+       "自分[じぶん]の名前[なまえ]を言[い]います。",
+       "Sebutkan nama sendiri"
+      ],
+      [
+       "これからすることを説明[せつめい]します。",
+       "Jelaskan yang akan dilakukan"
+      ],
+      [
+       "同意[どうい]をもらってから手伝[てつだ]います。",
+       "Dapat izin, baru bantu"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Memindahkan teh tanpa bicara",
+      "Menyuruh mencari sendiri",
+      "Memberi tahu teh ada di sebelah kanan"
+     ],
+     "benar": 2,
+     "jelas": "右側 = sisi kanan.",
+     "jp": "山田[やまだ]さんに、お茶[ちゃ]は右側[みぎがわ]にあると伝[つた]えてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pertanyaan mana yang terbuka?",
+     "pilihan": [
+      "「お茶[ちゃ]がいいですか、水[みず]がいいですか。」",
+      "「どう思[おも]いますか。」",
+      "「寒[さむ]いですか。」"
+     ],
+     "benar": 1,
+     "jelas": "Terbuka = dijawab bebas."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Untuk penderita afasia, cara yang tepat?",
+     "pilihan": [
+      "Bicara perlahan, kata singkat, pakai gambar",
+      "Bicara cepat dan panjang",
+      "Koreksi setiap kesalahan kecil"
+     ],
+     "benar": 0,
+     "jelas": "Jangan menunjukkan kesalahan kecil."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "二人[ふたり]とも笑[わら]っていましたね。明日[あした]は申[もう]し送[おく]りと記録[きろく]です。",
+     "id": "Keduanya tersenyum. Besok serah terima dan catatan."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Komunikasi tim dan laporan",
+   "sumber": "bab3.json §3 \"Komunikasi Tim\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]はチームの仕事[しごと]です。見[み]たことは事実[じじつ]のまま記録[きろく]してください。",
+     "id": "Hari ini kerja tim. Catat yang kamu lihat sebagai fakta."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔍",
+       "確認[かくにん]",
+       "memeriksa, memastikan",
+       "Pastikan sebelum mencatat dan menyampaikan."
+      ],
+      [
+       "🗺️",
+       "計画[けいかく]",
+       "rencana",
+       "Rencana perawatan termasuk catatan tim."
+      ],
+      [
+       "📌",
+       "掲示[けいじ]",
+       "pengumuman",
+       "Pengumuman yang dipasang."
+      ],
+      [
+       "📁",
+       "ケース",
+       "kasus",
+       "Catatan kasus tiap pengguna."
+      ],
+      [
+       "📝",
+       "記録[きろく]",
+       "catatan",
+       "Tanggal, waktu, fakta, 5W1H."
+      ],
+      [
+       "🔁",
+       "申[もう]し送[おく]り",
+       "serah terima tugas",
+       "Informasi diteruskan antarstaf."
+      ],
+      [
+       "🪪",
+       "個人情報[こじんじょうほう]",
+       "informasi pribadi",
+       "Dibagikan hanya dengan persetujuan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "記憶[きおく]がはっきりしているうちに書[か]きます。",
+       "Catat saat ingatan masih kuat."
+      ],
+      [
+       "日[ひ]にちと時間[じかん]を正確[せいかく]に書[か]きます。",
+       "Tulis tanggal dan jam akurat."
+      ],
+      [
+       "職場[しょくば]の外[そと]で利用者[りようしゃ]さんの話[はなし]をしないでください。",
+       "Jangan bicarakan pengguna di luar tempat kerja."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Menyusun laporan 5W1H",
+     "langkah": [
+      [
+       "八時[はちじ]ごろ、",
+       "Kapan"
+      ],
+      [
+       "佐々木[ささき]さんの部屋[へや]で、",
+       "Di mana"
+      ],
+      [
+       "腰[こし]が一[いち]センチ赤[あか]くなっていました。",
+       "Apa yang terlihat"
+      ],
+      [
+       "看護師[かんごし]に報告[ほうこく]しました。",
+       "Apa yang dilakukan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Mencatat minggu depan",
+      "Mengunggah ke media sosial",
+      "Segera mencatat yang baru dilihat"
+     ],
+     "benar": 2,
+     "jelas": "Catat saat ingatan masih kuat.",
+     "jp": "今[いま]見[み]たことを、すぐ記録[きろく]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana informasi subjektif?",
+     "pilihan": [
+      "Suhu 36,5 derajat",
+      "Penghuni berkata \"tidak sakit\"",
+      "Kulit merah 1 cm"
+     ],
+     "benar": 1,
+     "jelas": "Perkataan pengguna = subjektif."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Huruf \"Why\" dalam 5W1H berarti?",
+     "pilihan": [
+      "Mengapa",
+      "Di mana",
+      "Kapan"
+     ],
+     "benar": 0,
+     "jelas": "When, Where, Who, What, Why, How."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "分[わ]かりやすい記録[きろく]でした。そろそろ移動[いどう]の介助[かいじょ]を任[まか]せます。",
+     "id": "Catatanmu mudah dipahami. Sebentar lagi bantuan berpindah saya serahkan padamu."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Berpindah: prinsip",
+   "sumber": "bab4.json §1 \"Perawatan Lansia untuk Berpindah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]から移動[いどう]の介助[かいじょ]です。車[くるま]いすは使[つか]う前[まえ]に必[かなら]ず点検[てんけん]します。",
+     "id": "Mulai hari ini bantuan berpindah. Kursi roda wajib dicek sebelum dipakai."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔄",
+       "体位変換[たいいへんかん]",
+       "mengubah posisi",
+       "Ubah posisi berkala untuk cegah dekubitus."
+      ],
+      [
+       "🫲",
+       "片麻痺[かたまひ]",
+       "hemiplegia",
+       "Lumpuh sebelah: staf berada di sisi sakit."
+      ],
+      [
+       "↔️",
+       "移乗[いじょう]",
+       "beralih",
+       "Pindah dari tempat tidur ke kursi roda."
+      ],
+      [
+       "🚶",
+       "移動[いどう]",
+       "berpindah",
+       "Memperluas jangkauan kegiatan."
+      ],
+      [
+       "🌅",
+       "起[お]き上[あ]がる",
+       "bangkit",
+       "Bertumpu pada siku sisi sehat."
+      ],
+      [
+       "🅿️",
+       "（ブレーキを）かける",
+       "mengerem",
+       "Selalu saat berhenti, juga saat kosong."
+      ],
+      [
+       "🛏️",
+       "臥床[がしょう]",
+       "berbaring",
+       "Berbaring lama berisiko sindrom disuse."
+      ],
+      [
+       "🦽",
+       "車[くるま]いす",
+       "kursi roda",
+       "Cek tekanan roda dan rem."
+      ],
+      [
+       "🤲",
+       "支[ささ]える",
+       "mendukung",
+       "Topang lutut sisi sakit agar tidak tertekuk."
+      ],
+      [
+       "🦯",
+       "杖[つえ]",
+       "tongkat",
+       "Tongkat T ringan; multikaki lebih stabil."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "使[つか]う前[まえ]に、タイヤの空気[くうき]とブレーキを確認[かくにん]します。",
+       "Sebelum pakai cek angin roda dan rem."
+      ],
+      [
+       "止[と]まる時[とき]は、必[かなら]ずブレーキをかけます。",
+       "Saat berhenti selalu rem."
+      ],
+      [
+       "動[うご]く前[まえ]に声[こえ]をかけます。",
+       "Beri tahu sebelum bergerak."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Mendorong kursi roda dengan aman",
+     "langkah": [
+      [
+       "足[あし]を足台[あしだい]に乗[の]せます。",
+       "Kaki di sandaran kaki"
+      ],
+      [
+       "手[て]がタイヤに挟[はさ]まれないか確認[かくにん]します。",
+       "Cek tangan tidak terjepit"
+      ],
+      [
+       "ブレーキを外[はず]します。",
+       "Lepas rem"
+      ],
+      [
+       "「動[うご]きます」と声[こえ]をかけます。",
+       "Beri aba-aba"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Naikkan undakan",
+     "ikon": "🦽",
+     "jp": "てこの棒[ぼう]を踏[ふ]んで、前[まえ]の車輪[しゃりん]を上[あ]げます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Mengunci rem",
+      "Melepas rem",
+      "Mendorong kursi"
+     ],
+     "benar": 0,
+     "jelas": "かける = mengaktifkan rem.",
+     "jp": "ブレーキをかけてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Turun lereng curam dengan kursi roda?",
+     "pilihan": [
+      "Maju secepatnya",
+      "Miringkan ke samping",
+      "Mundur, agar pengguna tidak merosot"
+     ],
+     "benar": 2,
+     "jelas": "Menghadap belakang."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kondisi penghuni tampak tidak baik sebelum dipindah. Lalu?",
+     "pilihan": [
+      "Tetap pindahkan sesuai jadwal",
+      "Jangan dipaksakan, laporkan ke tenaga medis",
+      "Tinggalkan di kursi tanpa rem"
+     ],
+     "benar": 1,
+     "jelas": "Periksa kondisi dulu."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "ブレーキを一度[いちど]も忘[わす]れませんでしたね。明日[あした]はベッドから車[くるま]いすへ移[うつ]ります。",
+     "id": "Rem tidak sekali pun lupa. Besok pindah dari kasur ke kursi roda."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Berpindah: kasur ke kursi roda",
+   "sumber": "bab4.json §1 \"Perawatan Lansia untuk Berpindah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は佐々木[ささき]さんをベッドから車[くるま]いすへ。佐々木[ささき]さんは左[ひだり]に麻痺[まひ]があります。",
+     "id": "Hari ini memindahkan Sasaki-san dari kasur ke kursi roda. Beliau lumpuh di kiri."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "✊",
+       "つかまる",
+       "berpegangan",
+       "Pegang sandaran lengan yang jauh dengan tangan sehat."
+      ],
+      [
+       "🪜",
+       "手[て]すり",
+       "susuran",
+       "Pegangan yang membantu berdiri dan duduk."
+      ],
+      [
+       "🅿️",
+       "ブレーキ",
+       "rem",
+       "Kunci dulu sebelum berpindah."
+      ],
+      [
+       "🚶",
+       "歩行器[ほこうき]",
+       "alat bantu jalan",
+       "Lebih stabil daripada tongkat."
+      ],
+      [
+       "🧭",
+       "誘導[ゆうどう]",
+       "panduan",
+       "Memandu dengan penjelasan."
+      ],
+      [
+       "🌅",
+       "離床[りしょう]",
+       "beranjak dari tempat tidur",
+       "Beranjak dari tempat tidur mencegah dekubitus."
+      ],
+      [
+       "📋",
+       "日常生活動作[にちじょうせいかつどうさ]",
+       "aktivitas kehidupan sehari-hari (ADL)",
+       "Berpindah, makan, ganti baju, ekskresi, mandi."
+      ],
+      [
+       "🛌",
+       "廃用症候群[はいようしょうこうぐん]",
+       "sindrom disuse",
+       "Akibat kurang aktif: otot mengecil, sendi kaku."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "車[くるま]いすは元気[げんき]な側[がわ]に置[お]きます。",
+       "Kursi roda diletakkan di sisi sehat."
+      ],
+      [
+       "介護者[かいごしゃ]は麻痺[まひ]がある側[がわ]に立[た]ちます。",
+       "Staf berdiri di sisi yang lumpuh."
+      ],
+      [
+       "できることはご本人[ほんにん]にしてもらいます。",
+       "Yang bisa, biar pengguna yang lakukan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Pindah kasur ke kursi roda",
+     "langkah": [
+      [
+       "目的[もくてき]を説明[せつめい]して、同意[どうい]をもらいます。",
+       "Jelaskan dan minta setuju"
+      ],
+      [
+       "車[くるま]いすを元気[げんき]な側[がわ]に置[お]き、ブレーキをかけます。",
+       "Kursi di sisi sehat, rem"
+      ],
+      [
+       "遠[とお]い方[ほう]のひじ掛[か]けにつかまってもらいます。",
+       "Pegang sandaran lengan yang jauh"
+      ],
+      [
+       "おじぎをするように立[た]って、回[まわ]ります。",
+       "Berdiri sambil menunduk, berputar"
+      ],
+      [
+       "深[ふか]く座[すわ]って、足[あし]を足台[あしだい]に乗[の]せます。",
+       "Duduk dalam, kaki di sandaran"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Berpegangan pada susuran",
+      "Melepas pegangan",
+      "Berbaring"
+     ],
+     "benar": 0,
+     "jelas": "つかまる = berpegangan.",
+     "jp": "手[て]すりにつかまってください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Lumpuh di kiri. Kursi roda diletakkan di sisi mana?",
+     "pilihan": [
+      "Kiri (sisi sakit)",
+      "Di ujung kaki jauh dari kasur",
+      "Kanan (sisi sehat)"
+     ],
+     "benar": 2,
+     "jelas": "Kursi roda di sisi sehat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana yang termasuk IADL, bukan ADL?",
+     "pilihan": [
+      "Makan",
+      "Berbelanja",
+      "Mandi"
+     ],
+     "benar": 1,
+     "jelas": "IADL: uang, belanja, cuci, kendaraan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "掛[か]け声[ごえ]が上手[じょうず]でした。佐々木[ささき]さんが「楽[らく]だった」と言[い]っていました。明日[あした]は食事[しょくじ]です。",
+     "id": "Aba-abamu bagus. Sasaki-san bilang \"enak\". Besok soal makan."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Makan: posisi",
+   "sumber": "bab4.json §2 \"Perawatan Lansia untuk Makan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は食事[しょくじ]の姿勢[しせい]です。あごを引[ひ]くことが大切[たいせつ]です。",
+     "id": "Hari ini posisi makan. Menurunkan dagu itu penting."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🎽",
+       "エプロン",
+       "celemek",
+       "Dipakai saat makan."
+      ],
+      [
+       "👅",
+       "嚥下[えんげ]",
+       "deglutisi",
+       "Menelan; epiglotis menutup jalan ke trakea."
+      ],
+      [
+       "⚠️",
+       "誤嚥[ごえん]",
+       "aspirasi",
+       "Makanan atau cairan masuk trakea."
+      ],
+      [
+       "🍱",
+       "食品[しょくひん]",
+       "makanan",
+       "Bentuknya disesuaikan: cincang, halus, lunak, kental."
+      ],
+      [
+       "🥤",
+       "水分補給[すいぶんほきゅう]",
+       "asupan cairan",
+       "Cegah dehidrasi."
+      ],
+      [
+       "😮‍💨",
+       "咳込[せきこ]む",
+       "batuk",
+       "Tanda perlu berhenti dan diperhatikan."
+      ],
+      [
+       "🍯",
+       "とろみ",
+       "kekentalan",
+       "Kentalkan cairan agar tidak tersedak."
+      ],
+      [
+       "👄",
+       "飲[の]み込[こ]み",
+       "menelan",
+       "Pastikan sudah tertelan."
+      ],
+      [
+       "😖",
+       "むせる",
+       "tersedak",
+       "Tersedak."
+      ],
+      [
+       "⚖️",
+       "量[りょう]",
+       "jumlah",
+       "Suapan disesuaikan dengan pengguna."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "深[ふか]く座[すわ]って、足[あし]の裏[うら]を床[ゆか]につけます。",
+       "Duduk dalam, telapak kaki menapak."
+      ],
+      [
+       "あごを少[すこ]し引[ひ]いてもらいます。",
+       "Dagu sedikit diturunkan."
+      ],
+      [
+       "食[た]べた後[あと]、三十分[さんじゅっぷん]ぐらい座[すわ]ったままにします。",
+       "Tetap duduk sekitar 30 menit setelah makan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Siapkan posisi makan",
+     "langkah": [
+      [
+       "体調[たいちょう]を確認[かくにん]して、説明[せつめい]します。",
+       "Cek kondisi dan jelaskan"
+      ],
+      [
+       "手[て]をきれいにして、テーブルへ移[うつ]ります。",
+       "Bersihkan tangan, ke meja"
+      ],
+      [
+       "深[ふか]く座[すわ]り、少[すこ]し前[まえ]かがみにします。",
+       "Duduk dalam, condong sedikit"
+      ],
+      [
+       "料理[りょうり]を見[み]える所[ところ]に置[お]いて説明[せつめい]します。",
+       "Letakkan terlihat dan jelaskan menu"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Mengentalkan tehnya",
+      "Mendinginkan tehnya",
+      "Membuang tehnya"
+     ],
+     "benar": 0,
+     "jelas": "とろみ = kekentalan.",
+     "jp": "お茶[ちゃ]にとろみをつけてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa dagu tidak boleh terangkat?",
+     "pilihan": [
+      "Supaya makanan tetap hangat",
+      "Agar sendok tidak jatuh",
+      "Risiko aspirasi"
+     ],
+     "benar": 2,
+     "jelas": "Dagu terangkat → 誤嚥."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penghuni tidak bisa duduk di kursi. Di tempat tidur bagaimana?",
+     "pilihan": [
+      " bila sulit, miring sisi sehat di bawah",
+      "Telentang datar",
+      "Tengkurap",
+      "Naikkan sandaran"
+     ],
+     "benar": 3,
+     "jelas": "Sisi sehat di bawah."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "姿勢[しせい]の直[なお]し方[かた]がよかったです。明日[あした]は食事[しょくじ]の介助[かいじょ]です。",
+     "id": "Caramu membetulkan posisi bagus. Besok menyuapi."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Makan: menyuapi",
+   "sumber": "bab4.json §2 \"Perawatan Lansia untuk Makan\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は食事[しょくじ]の介助[かいじょ]です。急[いそ]がないで、飲[の]み込[こ]むのを待[ま]ってください。",
+     "id": "Hari ini menyuapi. Jangan terburu-buru, tunggu sampai tertelan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👥",
+       "リーダー",
+       "kepala tim",
+       "Kepala tim tempat melapor."
+      ],
+      [
+       "🍤",
+       "あげもの",
+       "gorengan",
+       "Bentuk disesuaikan bila sulit mengunyah."
+      ],
+      [
+       "🥘",
+       "いためもの",
+       "tumis",
+       "Salah satu jenis lauk."
+      ],
+      [
+       "🍵",
+       "お茶[ちゃ]",
+       "teh hijau",
+       "Diberikan dulu untuk membasahi mulut."
+      ],
+      [
+       "🍛",
+       "カレーライス",
+       "nasi kari",
+       "Sajikan yang hangat tetap hangat."
+      ],
+      [
+       "🍚",
+       "ご飯[はん]",
+       "nasi putih",
+       "Makanan pokok sehari-hari."
+      ],
+      [
+       "📋",
+       "献立[こんだて]",
+       "daftar makanan",
+       "Jelaskan menunya ke pengguna."
+      ],
+      [
+       "🗒️",
+       "献立表[こんだてひょう]",
+       "tabel daftar makanan",
+       "Daftar menu; cek larangan dan alergi."
+      ],
+      [
+       "🌾",
+       "主食[しゅしょく]",
+       "makanan pokok",
+       "Makanan pokok."
+      ],
+      [
+       "🥣",
+       "汁物[しるもの]",
+       "sup",
+       "Kuah untuk membasahi mulut di awal."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "まず、お茶[ちゃ]か汁物[しるもの]で口[くち]を湿[しめ]らせます。",
+       "Mulai dengan teh atau kuah."
+      ],
+      [
+       "麻痺[まひ]がある方[かた]は、元気[げんき]な側[がわ]の口[くち]に入[い]れます。",
+       "Pada lumpuh, suapkan dari sisi mulut yang sehat."
+      ],
+      [
+       "かんでいる時[とき]は話[はな]しかけないでください。",
+       "Jangan ajak bicara saat mengunyah."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Lima fase makan dan menelan",
+     "langkah": [
+      [
+       "色[いろ]やにおいで食[た]べ物[もの]が分[わ]かります。",
+       "Pendahuluan"
+      ],
+      [
+       "よくかみます。",
+       "Persiapan: mengunyah"
+      ],
+      [
+       "舌[した]で後[うし]ろへ送[おく]ります。",
+       "Rongga mulut"
+      ],
+      [
+       "飲[の]み込[こ]みます。",
+       "Faring: menelan"
+      ],
+      [
+       "食道[しょくどう]から胃[い]へ運[はこ]ばれます。",
+       "Esofagus"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Suapan kecil, tunggu menelan",
+     "ikon": "🥄",
+     "jp": "一口[ひとくち]ずつ、飲[の]み込[こ]むのを待[ま]ちます。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Mulai dari gorengan",
+      "Mulai dari sup",
+      "Selesaikan makan sekarang"
+     ],
+     "benar": 1,
+     "jelas": "汁物 = sup.",
+     "jp": "汁物[しるもの]から始[はじ]めてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Posisi staf saat menyuapi?",
+     "pilihan": [
+      "Duduk sejajar mata di sisi tangan dominan atau sisi sehat",
+      "Berdiri di belakang",
+      "Berdiri dan menyuapi dari atas"
+     ],
+     "benar": 0,
+     "jelas": "Duduk sejajar."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Setelah suapan, sebelum suapan berikut?",
+     "pilihan": [
+      "Langsung masukkan lagi",
+      "Suruh berbicara",
+      "Pastikan sudah ditelan dan tidak ada sisa"
+     ],
+     "benar": 2,
+     "jelas": "Cek mulut."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "急[いそ]がないで待[ま]てましたね。佐々木[ささき]さんは全部[ぜんぶ]食[た]べました。明日[あした]は排泄[はいせつ]の介助[かいじょ]です。",
+     "id": "Kamu sabar menunggu. Sasaki-san habis semua. Besok bantuan ekskresi."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Ekskresi",
+   "sumber": "bab4.json §3 \"Perawatan Lansia untuk Ekskresi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は排泄[はいせつ]の介助[かいじょ]です。恥[は]ずかしいという気持[きも]ちを一番[いちばん]に考[かんが]えてください。",
+     "id": "Hari ini bantuan ekskresi. Utamakan rasa malu pengguna."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "💧",
+       "下痢[げり]",
+       "diare",
+       "Cegah dehidrasi; yang akut dilaporkan."
+      ],
+      [
+       "🦶",
+       "足元[あしもと]",
+       "area kaki; pijakan",
+       "Perhatikan pijakan saat berpindah."
+      ],
+      [
+       "🧼",
+       "陰部[いんぶ]",
+       "area genital",
+       "Dibersihkan dengan air hangat; wanita dari depan ke belakang."
+      ],
+      [
+       "💊",
+       "浣腸[かんちょう]",
+       "enema",
+       "Enema."
+      ],
+      [
+       "👖",
+       "着替[きが]える",
+       "berganti pakaian",
+       "Ganti pakaian bila kotor."
+      ],
+      [
+       "⬇️",
+       "下[さ]げる",
+       "menurunkan",
+       "Menurunkan celana sebelum ke kloset."
+      ],
+      [
+       "🚱",
+       "失禁[しっきん]",
+       "inkontinensia",
+       "Urine atau feses keluar tanpa terkendali."
+      ],
+      [
+       "🙈",
+       "羞恥心[しゅうちしん]",
+       "rasa malu",
+       "Jaga dengan tirai, handuk, menutup pintu."
+      ],
+      [
+       "🧤",
+       "使[つか]い捨[す]て手袋[てぶくろ]",
+       "sarung tangan sekali pakai",
+       "Dipakai bersama celemek sekali pakai."
+      ],
+      [
+       "🟡",
+       "尿[にょう]",
+       "urine",
+       "Normal 4–6 kali sehari, kuning pucat sampai bening."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "カーテンやドアを閉[し]めて、プライバシーを守[まも]ります。",
+       "Tutup tirai/pintu demi privasi."
+      ],
+      [
+       "座[すわ]ったら外[そと]に出[で]て、合図[あいず]を待[ま]ちます。",
+       "Setelah duduk stabil, keluar dan tunggu isyarat."
+      ],
+      [
+       "尿[にょう]や便[べん]がいつもと違[ちが]う時[とき]は報告[ほうこく]します。",
+       "Laporkan bila urine/feses tidak biasa."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Bantu ke toilet",
+     "langkah": [
+      [
+       "手[て]すりにつかまって、便器[べんき]の前[まえ]に立[た]ちます。",
+       "Pegang susuran"
+      ],
+      [
+       "ズボンを下[さ]げます。",
+       "Turunkan celana"
+      ],
+      [
+       "座[すわ]ったら、ドアを閉[し]めて外[そと]で待[ま]ちます。",
+       "Duduk, tutup pintu, tunggu"
+      ],
+      [
+       "合図[あいず]があったら中[なか]に入[はい]ります。",
+       "Masuk saat dipanggil"
+      ],
+      [
+       "きれいにして、ズボンを上[あ]げます。",
+       "Bersihkan, naikkan celana"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Memakai sarung tangan kain bekas",
+      "Memakai sarung tangan sekali pakai",
+      "Tidak memakai apa pun"
+     ],
+     "benar": 1,
+     "jelas": "使い捨て = sekali pakai.",
+     "jp": "使[つか]い捨[す]て手袋[てぶくろ]をしてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Urine normal sehari berapa kali?",
+     "pilihan": [
+      "4–6 kali",
+      "20 kali",
+      "1 kali seminggu"
+     ],
+     "benar": 0,
+     "jelas": "10 kali atau lebih tidak normal."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penghuni tampak malu. Sikapmu?",
+     "pilihan": [
+      "Tertawa agar santai",
+      "Ceritakan ke penghuni lain",
+      "Jaga martabat: tutupi dan bicara tenang"
+     ],
+     "benar": 2,
+     "jelas": "Ekskresi disertai rasa malu."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "出[で]て待[ま]つことを忘[わす]れませんでしたね。明日[あした]は着替[きが]えです。",
+     "id": "Kamu tidak lupa menunggu di luar. Besok ganti baju."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Merapikan diri",
+   "sumber": "bab4.json §4 \"Perawatan Lansia untuk Merapikan Diri\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は身[み]だしなみです。着替[きが]えは「脱健着患[だっけんちゃっかん]」を覚[おぼ]えてください。",
+     "id": "Hari ini merapikan diri. Ingat prinsip: lepas dari sisi sehat, pakai dari sisi sakit."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🪥",
+       "口腔[こうくう]ケア",
+       "perawatan rongga mulut",
+       "Mencegah pneumonia aspirasi."
+      ],
+      [
+       "👚",
+       "衣類[いるい]",
+       "pakaian",
+       "Pengguna memilih sendiri pakaiannya."
+      ],
+      [
+       "😁",
+       "入[い]れ歯[ば]",
+       "gigi tiruan",
+       "Dilepas dan dibersihkan tiap selesai makan."
+      ],
+      [
+       "💦",
+       "うがい",
+       "berkumur",
+       "Dilakukan sebelum menggosok gigi."
+      ],
+      [
+       "🧥",
+       "上着[うわぎ]",
+       "baju atasan",
+       "Masukkan lengan sisi sakit dulu."
+      ],
+      [
+       "👕",
+       "着替[きが]え",
+       "berganti pakaian",
+       "Jangan biarkan kulit tersingkap."
+      ],
+      [
+       "🦷",
+       "義歯[ぎし]",
+       "gigi palsu, gigi buatan",
+       "Disimpan dalam air agar tidak retak."
+      ],
+      [
+       "⏰",
+       "起床[きしょう]",
+       "bangun tidur",
+       "Awal ritme hidup sehari."
+      ],
+      [
+       "🪮",
+       "くし",
+       "sisir",
+       "Menyisir melancarkan aliran darah."
+      ],
+      [
+       "🔁",
+       "更衣[こうい]",
+       "berganti pakaian",
+       "Periksa tidak kusut dan kondisi tubuh."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "元気[げんき]な側[がわ]から脱[ぬ]ぎます。",
+       "Lepas dari sisi sehat."
+      ],
+      [
+       "麻痺[まひ]がある側[がわ]から着[き]ます。",
+       "Pakai dari sisi sakit."
+      ],
+      [
+       "入[い]れ歯[ば]は水[みず]の入[はい]った容器[ようき]に入[い]れます。",
+       "Simpan gigi palsu dalam wadah berisi air."
+      ],
+      [
+       "歯[は]ぐきから血[ち]が出[で]たら報告[ほうこく]します。",
+       "Gusi berdarah dilaporkan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Ganti baju atasan (duduk)",
+     "langkah": [
+      [
+       "座[すわ]る姿勢[しせい]が安定[あんてい]しているか確認[かくにん]します。",
+       "Pastikan duduk stabil"
+      ],
+      [
+       "元気[げんき]な側[がわ]の袖[そで]を脱[ぬ]ぎます。",
+       "Lepas lengan sehat"
+      ],
+      [
+       "麻痺[まひ]がある側[がわ]の袖[そで]を脱[ぬ]ぎます。",
+       "Lepas lengan sakit"
+      ],
+      [
+       "麻痺[まひ]がある側[がわ]の腕[うで]を先[さき]に通[とお]します。",
+       "Masukkan lengan sakit"
+      ],
+      [
+       "元気[げんき]な側[がわ]の腕[うで]を通[とお]します。",
+       "Masukkan lengan sehat"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Memotong kuku",
+      "Melepas dan mencuci gigi palsu",
+      "Menyisir rambut"
+     ],
+     "benar": 1,
+     "jelas": "入れ歯 = gigi tiruan.",
+     "jp": "入[い]れ歯[ば]を外[はず]して洗[あら]いましょう。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Lumpuh di kanan. Lengan mana dimasukkan dulu saat memakai baju?",
+     "pilihan": [
+      "Kanan",
+      "Kiri",
+      "Bebas saja"
+     ],
+     "benar": 0,
+     "jelas": "Pakai dari sisi sakit."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kapan waktu baik memotong kuku?",
+     "pilihan": [
+      "Saat kuku kering dan keras",
+      "Saat sedang makan",
+      "Setelah mandi saat kuku lunak"
+     ],
+     "benar": 2,
+     "jelas": "Jangan terlalu dalam."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "脱健着患[だっけんちゃっかん]、完璧[かんぺき]です。明日[あした]は入浴[にゅうよく]の介助[かいじょ]です。",
+     "id": "Prinsip ganti baju sempurna. Besok bantuan mandi."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Mandi",
+   "sumber": "bab4.json §5 \"Perawatan Lansia untuk Mandi dan Menjaga Kebersihan Tubuh\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は入浴[にゅうよく]です。お湯[ゆ]の温度[おんど]は、まず自分[じぶん]の手[て]で確認[かくにん]します。",
+     "id": "Hari ini mandi. Suhu air cek dulu dengan tanganmu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌡️",
+       "温度[おんど]",
+       "suhu",
+       "Kecilkan beda suhu ruang ganti dan kamar mandi."
+      ],
+      [
+       "💦",
+       "（汗[あせ]を）かく",
+       "berkeringat",
+       "Keringat; minum sebelum dan sesudah mandi."
+      ],
+      [
+       "🧴",
+       "シャンプー",
+       "sampo",
+       "Keramas dengan perut jari, bukan kuku."
+      ],
+      [
+       "🧪",
+       "消毒[しょうどく]",
+       "disinfeksi",
+       "Disinfeksi."
+      ],
+      [
+       "🧴",
+       "消毒液[しょうどくえき]",
+       "larutan antiseptik",
+       "Larutan antiseptik."
+      ],
+      [
+       "✨",
+       "清潔保持[せいけつほじ]",
+       "menjaga kebersihan tubuh",
+       "Tujuan mandi."
+      ],
+      [
+       "🧽",
+       "清拭[せいしき]",
+       "mandi seka",
+       "Dilakukan bila tidak bisa mandi."
+      ],
+      [
+       "🚿",
+       "洗髪[せんぱつ]",
+       "keramas",
+       "Mencuci rambut."
+      ],
+      [
+       "😊",
+       "洗面[せんめん]",
+       "cuci muka",
+       "Cuci muka."
+      ],
+      [
+       "🪣",
+       "洗面器[せんめんき]",
+       "baskom",
+       "Baskom untuk rendam tangan/kaki."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "入浴[にゅうよく]の前[まえ]に体調[たいちょう]を確認[かくにん]します。",
+       "Cek kondisi sebelum mandi."
+      ],
+      [
+       "食事[しょくじ]の前後[ぜんご]一時間[いちじかん]は、お風呂[ふろ]を避[さ]けます。",
+       "Hindari mandi 1 jam sebelum/sesudah makan."
+      ],
+      [
+       "お湯[ゆ]の温度[おんど]は、介護者[かいごしゃ]が先[さき]に確[たし]かめます。",
+       "Staf cek suhu air dulu."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Persiapan mandi",
+     "langkah": [
+      [
+       "体調[たいちょう]を確認[かくにん]し、同意[どうい]をもらいます。",
+       "Cek kondisi dan minta setuju"
+      ],
+      [
+       "部屋[へや]の温度[おんど]を調節[ちょうせつ]します。",
+       "Atur suhu ruangan"
+      ],
+      [
+       "着替[きが]えを準備[じゅんび]します。",
+       "Siapkan pakaian pilihan"
+      ],
+      [
+       "トイレを済[す]ませて、水分[すいぶん]を取[と]ります。",
+       "Ekskresi dulu, lalu minum"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Membuang air",
+      "Menambah sampo",
+      "Mengecek suhu air"
+     ],
+     "benar": 2,
+     "jelas": "温度 = suhu.",
+     "jp": "お湯[ゆ]の温度[おんど]を確認[かくにん]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Apa itu kejutan panas (ヒートショック) yang dicegah?",
+     "pilihan": [
+      "Akibat sampo terlalu banyak",
+      "Akibat beda suhu besar antara ruang ganti dan kamar mandi",
+      "Akibat handuk basah"
+     ],
+     "benar": 1,
+     "jelas": "Kecilkan beda suhu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Setelah mandi, cara mengeringkan?",
+     "pilihan": [
+      "Tekan dengan handuk, jangan digosok",
+      "Gosok keras",
+      "Biarkan basah"
+     ],
+     "benar": 0,
+     "jelas": "Termasuk lipatan kulit."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "温度[おんど]を必[かなら]ず確[たし]かめましたね。安全[あんぜん]な入浴[にゅうよく]でした。明日[あした]は体[からだ]の清潔[せいけつ]です。",
+     "id": "Suhu selalu kamu cek. Mandi yang aman. Besok kebersihan tubuh."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Kebersihan diri",
+   "sumber": "bab4.json §5 \"Perawatan Lansia untuk Mandi dan Menjaga Kebersihan Tubuh\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "佐々木[ささき]さんは今日[きょう]、熱[ねつ]が少[すこ]しあるのでお風呂[ふろ]に入[はい]れません。体[からだ]を拭[ふ]きましょう。",
+     "id": "Sasaki-san hari ini agak demam, tidak bisa mandi. Kita seka badannya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚪",
+       "脱衣室[だついしつ]",
+       "ruang ganti pakaian",
+       "Suhunya disamakan dengan kamar mandi."
+      ],
+      [
+       "🛁",
+       "入浴[にゅうよく]",
+       "mandi",
+       "Memperlancar sirkulasi, mengurangi stres."
+      ],
+      [
+       "🧻",
+       "拭[ふ]く",
+       "menyeka",
+       "Seka dari ujung ke arah jantung."
+      ],
+      [
+       "🚿",
+       "浴室[よくしつ]",
+       "kamar mandi",
+       "Lantainya licin, cegah jatuh."
+      ],
+      [
+       "🛀",
+       "浴槽[よくそう]",
+       "bak mandi",
+       "Masuk dari sisi sehat."
+      ],
+      [
+       "🧴",
+       "リンス",
+       "kondisioner",
+       "Kondisioner rambut."
+      ],
+      [
+       "🖐️",
+       "手浴[しゅよく]",
+       "mandi tangan",
+       "Rendam tangan; kuku jadi lunak."
+      ],
+      [
+       "🦶",
+       "足浴[そくよく]",
+       "mandi kaki",
+       "Rendam kaki dengan air hangat."
+      ],
+      [
+       "🧍",
+       "皮膚[ひふ]",
+       "kulit",
+       "Melindungi organ, menjaga lembap, mengatur suhu."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "清拭[せいしき]は、顔[かお]から始[はじ]めます。",
+       "Mandi seka mulai dari wajah."
+      ],
+      [
+       "手足[てあし]は、先[さき]の方[ほう]から心臓[しんぞう]に向[む]かって拭[ふ]きます。",
+       "Anggota badan diseka dari ujung ke jantung."
+      ],
+      [
+       "皮膚[ひふ]に赤[あか]い所[ところ]があれば報告[ほうこく]します。",
+       "Kulit merah dilaporkan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan mandi seka",
+     "langkah": [
+      [
+       "顔[かお]を拭[ふ]きます。",
+       "Wajah"
+      ],
+      [
+       "腕[うで]を拭[ふ]きます。",
+       "Lengan"
+      ],
+      [
+       "胸[むね]とおなかを拭[ふ]きます。",
+       "Dada dan perut"
+      ],
+      [
+       "背中[せなか]を拭[ふ]きます。",
+       "Punggung"
+      ],
+      [
+       "足[あし]を拭[ふ]きます。",
+       "Kaki"
+      ],
+      [
+       "陰部[いんぶ]をきれいにします。",
+       "Area genital"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Seka lengan ke arah jantung",
+     "ikon": "🧻",
+     "jp": "指先[ゆびさき]から肩[かた]へ拭[ふ]きます。",
+     "kali": 4
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Keramas",
+      "Berendam penuh",
+      "Merendam kaki"
+     ],
+     "benar": 2,
+     "jelas": "足浴 = mandi kaki.",
+     "jp": "今日[きょう]は足浴[そくよく]をしましょう。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Air untuk mandi seka dibanding air mandi?",
+     "pilihan": [
+      "Lebih dingin dari air keran",
+      "Lebih panas",
+      "Sama dingin dengan es"
+     ],
+     "benar": 1,
+     "jelas": "Lebih panas, lalu segera keringkan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Bagian tubuh yang mudah kotor menurut materi?",
+     "pilihan": [
+      "Lipatan kulit",
+      "Dahi saja",
+      "Rambut palsu"
+     ],
+     "benar": 0,
+     "jelas": "Lipatan = mudah kotor."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "ていねいに拭[ふ]けました。佐々木[ささき]さんが「さっぱりした」と言[い]っていました。明日[あした]は家事[かじ]です。",
+     "id": "Sekaanmu teliti. Sasaki-san bilang segar. Besok pekerjaan rumah."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Pekerjaan rumah tangga",
+   "sumber": "bab4.json §6 \"Perawatan Lansia untuk Pekerjaan Rumah Tangga\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は部屋[へや]の家事[かじ]です。ご本人[ほんにん]の物[もの]を勝手[かって]に捨[す]てないでください。",
+     "id": "Hari ini beres-beres kamar. Jangan buang barang milik penghuni seenaknya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧻",
+       "おしぼり",
+       "lap tangan basah",
+       "Lap tangan basah."
+      ],
+      [
+       "🪟",
+       "カーテン",
+       "tirai",
+       "Dibuka/ditutup demi privasi dan udara."
+      ],
+      [
+       "🏠",
+       "家事[かじ]",
+       "pekerjaan rumah",
+       "Memasak, membersihkan, mencuci, menata, belanja."
+      ],
+      [
+       "📦",
+       "片付[かたづ]ける",
+       "membereskan",
+       "Tanyakan dulu sebelum menyingkirkan barang."
+      ],
+      [
+       "🌬️",
+       "乾[かわ]かす",
+       "mengeringkan",
+       "Mengeringkan cucian."
+      ],
+      [
+       "☀️",
+       "乾[かわ]く",
+       "mengering",
+       "Cucian mengering."
+      ],
+      [
+       "🪟",
+       "換気[かんき]",
+       "pergantian udara",
+       "Ganti udara ruangan."
+      ],
+      [
+       "🗑️",
+       "ごみ箱[ばこ]",
+       "kotak sampah",
+       "Tempat sampah."
+      ],
+      [
+       "🧹",
+       "清掃[せいそう]",
+       "membersihkan",
+       "Menciptakan tempat tinggal bersih dan aman."
+      ],
+      [
+       "👕",
+       "洗濯[せんたく]",
+       "mencuci (pakaian)",
+       "Sesuai bahan cucian."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "捨[す]てる前[まえ]に、ご本人[ほんにん]に確認[かくにん]します。",
+       "Sebelum membuang, pastikan ke pemiliknya."
+      ],
+      [
+       "血[ち]や吐[は]いた物[もの]がついた服[ふく]は、分[わ]けて洗[あら]います。",
+       "Pakaian kena darah/muntahan (penyakit menular) dicuci terpisah."
+      ],
+      [
+       "料理[りょうり]は病気[びょうき]とアレルギーに気[き]をつけます。",
+       "Masakan memperhatikan penyakit dan alergi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan memasak untuk penghuni",
+     "langkah": [
+      [
+       "献立[こんだて]を決[き]めます。",
+       "Tentukan menu"
+      ],
+      [
+       "材料[ざいりょう]を準備[じゅんび]します。",
+       "Siapkan bahan"
+      ],
+      [
+       "料理[りょうり]します。",
+       "Masak"
+      ],
+      [
+       "盛[も]り付[つ]けて、出[だ]します。",
+       "Tata dan sajikan"
+      ],
+      [
+       "片付[かたづ]けます。",
+       "Bereskan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Menutup semua jendela",
+      "Mencuci tirai",
+      "Membuka jendela untuk ganti udara"
+     ],
+     "benar": 2,
+     "jelas": "換気 = pergantian udara.",
+     "jp": "窓[まど]を開[あ]けて換気[かんき]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ada tumpukan kertas lama di meja Sasaki-san. Lalu?",
+     "pilihan": [
+      "Buang langsung",
+      "Tanya dan minta persetujuan dulu",
+      "Bawa ke rumahmu"
+     ],
+     "benar": 1,
+     "jelas": "Bisa jadi penting baginya."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Makanan khas Tahun Baru Jepang yang disebut materi?",
+     "pilihan": [
+      "おせち料理[りょうり]",
+      "カレーライス",
+      "焼[や]き魚[ざかな]"
+     ],
+     "benar": 0,
+     "jelas": "Makanan mengikuti acara dan musim."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "確認[かくにん]してから片付[かたづ]けましたね。信頼[しんらい]されていますよ。明日[あした]は緊急[きんきゅう]の時[とき]です。",
+     "id": "Kamu konfirmasi dulu baru membereskan. Kamu dipercaya. Besok keadaan darurat."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Kondisi darurat",
+   "sumber": "bab1.json §3 \"Menjamin Keselamatan dan Manajemen Risiko\"; bab3.json §3 \"Komunikasi Tim\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は緊急[きんきゅう]の練習[れんしゅう]です。あわてないで、短[みじか]く正確[せいかく]に報告[ほうこく]してください。",
+     "id": "Hari ini latihan darurat. Jangan panik, lapor singkat dan tepat."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🏢",
+       "施設[しせつ]",
+       "fasilitas",
+       "Tempat kerja kita."
+      ],
+      [
+       "📊",
+       "状況[じょうきょう]",
+       "kondisi",
+       "Sampaikan keadaan apa adanya."
+      ],
+      [
+       "🔦",
+       "巡視[じゅんし]",
+       "patroli",
+       "Keliling untuk mengamati penghuni."
+      ],
+      [
+       "🦽",
+       "使用[しよう]",
+       "menggunakan",
+       "Periksa alat bantu sebelum dipakai."
+      ],
+      [
+       "🌙",
+       "就寝[しゅうしん]",
+       "pergi tidur",
+       "Waktu penghuni tidur."
+      ],
+      [
+       "🛎️",
+       "ショートステイ",
+       "tinggal jangka pendek, short stay",
+       "Penghuni yang menginap sementara."
+      ],
+      [
+       "🚶",
+       "出勤[しゅっきん]",
+       "pergi bekerja",
+       "Terima serah terima saat mulai kerja."
+      ],
+      [
+       "🤸",
+       "転倒[てんとう]",
+       "terjatuh",
+       "Periksa alas kaki, lantai, kabel."
+      ],
+      [
+       "👀",
+       "観察[かんさつ]",
+       "observasi",
+       "Catat dan sampaikan ke semua staf."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "いつもと違[ちが]うと思[おも]ったら、すぐ看護師[かんごし]に知[し]らせます。",
+       "Bila terasa beda dari biasanya, segera beri tahu perawat."
+      ],
+      [
+       "ヒヤリとしたことも記録[きろく]します。",
+       "Kejadian nyaris celaka juga dicatat."
+      ],
+      [
+       "災害[さいがい]に備[そな]えて、訓練[くんれん]します。",
+       "Latihan menghadapi bencana."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Lapor nyaris jatuh",
+     "langkah": [
+      [
+       "利用者[りようしゃ]さんの安全[あんぜん]を確[たし]かめます。",
+       "Pastikan pengguna aman"
+      ],
+      [
+       "看護師[かんごし]に状況[じょうきょう]を報告[ほうこく]します。",
+       "Lapor keadaan ke perawat"
+      ],
+      [
+       "原因[げんいん]と時間[じかん]を記録[きろく]します。",
+       "Catat sebab dan waktu"
+      ],
+      [
+       "全職員[ぜんしょくいん]に共有[きょうゆう]します。",
+       "Bagikan ke semua staf"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Panggil perawat dan sampaikan keadaan",
+      "Tunggu sampai besok",
+      "Foto lalu unggah"
+     ],
+     "benar": 0,
+     "jelas": "状況 = kondisi.",
+     "jp": "すぐ看護師[かんごし]を呼[よ]んで、状況[じょうきょう]を伝[つた]えてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penghuni hampir jatuh karena rem lupa dikunci. Pencegahan?",
+     "pilihan": [
+      "Rahasiakan kejadiannya",
+      "Jangan pakai kursi roda lagi selamanya",
+      "Selalu pastikan rem aktif dan beri tahu semua staf"
+     ],
+     "benar": 2,
+     "jelas": "Dicatat dan dibagikan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penghuni demam dan muntah. Artinya?",
+     "pilihan": [
+      "Biarkan saja",
+      "Bisa tanda penyakit menular, laporkan ke tenaga medis",
+      "Suruh mandi air panas"
+     ],
+     "benar": 1,
+     "jelas": "Demam, muntah, diare = lapor."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "落[お]ち着[つ]いた報告[ほうこく]でした。明日[あした]は朝[あさ]の仕事[しごと]を一人[ひとり]でやってみましょう。",
+     "id": "Laporanmu tenang. Besok coba tugas pagi sendiri."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Ulangan satu pagi",
+   "sumber": "bab4.json §1 \"Perawatan Lansia untuk Berpindah\"; bab4.json §2 \"Perawatan Lansia untuk Makan\"; bab4.json §4 \"Perawatan Lansia untuk Merapikan Diri\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "今日[きょう]は朝[あさ]の仕事[しごと]を一[ひと]通[とお]りします。私[わたし]はそばで見[み]ています。",
+     "id": "Hari ini seluruh tugas pagi. Saya menemani di samping."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🥒",
+       "漬物[つけもの]",
+       "acar",
+       "Cek bentuknya aman dikunyah."
+      ],
+      [
+       "🧈",
+       "豆腐[とうふ]",
+       "tahu",
+       "Lauk lunak."
+      ],
+      [
+       "🍜",
+       "丼[どんぶり]",
+       "nasi mangkuk",
+       "Nasi dalam mangkuk."
+      ],
+      [
+       "🍲",
+       "煮付[につ]け",
+       "rebus berbumbu, semur",
+       "Lauk rebus berbumbu."
+      ],
+      [
+       "🥘",
+       "煮物[にもの]",
+       "rebusan",
+       "Rebusan."
+      ],
+      [
+       "🐟",
+       "焼[や]き魚[ざかな]",
+       "ikan bakar",
+       "Lauk ikan."
+      ],
+      [
+       "🍵",
+       "麦茶[むぎちゃ]",
+       "teh gandum",
+       "Untuk membasahi mulut."
+      ],
+      [
+       "📋",
+       "メニュー",
+       "menu",
+       "Jelaskan sebelum makan."
+      ],
+      [
+       "🥛",
+       "ヨーグルト",
+       "yoghurt",
+       "Hidangan lembut."
+      ],
+      [
+       "🍽️",
+       "副食[ふくしょく]",
+       "lauk",
+       "Lauk pendamping nasi."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "起[お]きる時[とき]は、足[あし]の裏[うら]が床[ゆか]につく高[たか]さにします。",
+       "Atur tinggi kasur agar telapak kaki menapak."
+      ],
+      [
+       "着替[きが]えは麻痺[まひ]がある側[がわ]から着[き]ます。",
+       "Pakai baju dari sisi sakit."
+      ],
+      [
+       "食事[しょくじ]の前[まえ]にあごの位置[いち]を確認[かくにん]します。",
+       "Cek posisi dagu sebelum makan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Satu pagi Sasaki-san",
+     "langkah": [
+      [
+       "あいさつをして、体調[たいちょう]を確認[かくにん]します。",
+       "Salam dan cek kondisi"
+      ],
+      [
+       "ベッドから起[お]きて、着替[きが]えます。",
+       "Bangun dan ganti baju"
+      ],
+      [
+       "車[くるま]いすに移[うつ]って、食堂[しょくどう]へ行[い]きます。",
+       "Pindah ke kursi roda"
+      ],
+      [
+       "朝[あさ]ごはんを手伝[てつだ]います。",
+       "Bantu sarapan"
+      ],
+      [
+       "口腔[こうくう]ケアをします。",
+       "Rawat rongga mulut"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Menjelaskan menu",
+      "Membuang menu",
+      "Memasak menu baru"
+     ],
+     "benar": 0,
+     "jelas": "説明 = menjelaskan.",
+     "jp": "佐々木[ささき]さんにメニューを説明[せつめい]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Duduk tegak di tepi tempat tidur disebut?",
+     "pilihan": [
+      "仰臥位[ぎょうがい]",
+      "腹臥位[ふくがい]",
+      "端座位[たんざい]"
+     ],
+     "benar": 2,
+     "jelas": "端座位 = duduk di tepi kasur."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Setelah sarapan, gosok gigi. Sikat dipegang seperti?",
+     "pilihan": [
+      "Palu",
+      "Pensil",
+      "Sendok sayur"
+     ],
+     "benar": 1,
+     "jelas": "Pegang seperti pensil."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "朝[あさ]の仕事[しごと]が最後[さいご]までできました。明日[あした]は一日[いちにち]の勤務[きんむ]です。",
+     "id": "Tugas pagi tuntas. Besok satu shift penuh."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: satu shift penuh",
+   "sumber": "bab1.json (seluruh bab: Dasar Perawatan Lansia); bab3.json (seluruh bab: Keterampilan Komunikasi); bab4.json (seluruh bab: Keterampilan Dukungan Kehidupan)",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "👩‍⚕️",
+     "jp": "いよいよ一日[いちにち]の勤務[きんむ]です。今日[きょう]は佐々木[ささき]さんをあなたに任[まか]せます。",
+     "id": "Hari satu shift penuh. Sasaki-san saya percayakan padamu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🗓️",
+       "スケジュール",
+       "jadwal",
+       "Ikuti ritme hidup penghuni."
+      ],
+      [
+       "🚐",
+       "送迎車[そうげいしゃ]",
+       "mobil antar-jemput",
+       "Antar-jemput layanan siang hari."
+      ],
+      [
+       "👤",
+       "担当者[たんとうしゃ]",
+       "staf penanggung jawab",
+       "Staf yang bertanggung jawab."
+      ],
+      [
+       "🍳",
+       "調理員[ちょうりいん]",
+       "juru masak",
+       "Anggota tim yang memasak."
+      ],
+      [
+       "📣",
+       "報告[ほうこく]",
+       "laporan",
+       "Sampaikan hasil pengamatan."
+      ],
+      [
+       "📞",
+       "連絡[れんらく]",
+       "pemberitahuan/kontak",
+       "Informasi sampai ke seluruh tim."
+      ],
+      [
+       "💬",
+       "相談[そうだん]",
+       "konsultasi",
+       "Jangan memendam masalah sendiri."
+      ],
+      [
+       "🌇",
+       "退勤[たいきん]",
+       "pulang bekerja",
+       "Pulang setelah serah terima."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "生活[せいかつ]の主人公[しゅじんこう]は利用者[りようしゃ]さんです。",
+       "Pelaku utama kehidupan adalah pengguna."
+      ],
+      [
+       "何[なに]かする前[まえ]に、説明[せつめい]して同意[どうい]をもらいます。",
+       "Sebelum bertindak, jelaskan dan minta setuju."
+      ],
+      [
+       "記録[きろく]は事実[じじつ]を5W1Hで書[か]きます。",
+       "Catatan berisi fakta dengan 5W1H."
+      ],
+      [
+       "帰[かえ]る前[まえ]に、申[もう]し送[おく]りをします。",
+       "Sebelum pulang, serah terima."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Satu shift penuh",
+     "langkah": [
+      [
+       "申[もう]し送[おく]りを聞[き]きます。",
+       "Dengar serah terima"
+      ],
+      [
+       "起床[きしょう]と着替[きが]えを手伝[てつだ]います。",
+       "Bantu bangun dan ganti baju"
+      ],
+      [
+       "食事[しょくじ]と排泄[はいせつ]を手伝[てつだ]います。",
+       "Bantu makan dan ekskresi"
+      ],
+      [
+       "入浴[にゅうよく]の前[まえ]に体調[たいちょう]を確認[かくにん]します。",
+       "Cek kondisi sebelum mandi"
+      ],
+      [
+       "記録[きろく]を書[か]いて、申[もう]し送[おく]りをします。",
+       "Catat dan serah terima"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Pindahkan Sasaki-san dengan aba-aba",
+     "ikon": "🦽",
+     "jp": "いち、に、さんで立[た]ちましょう。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Nakamura-san minta apa?",
+     "pilihan": [
+      "Melakukan serah terima sebelum pulang",
+      "Pulang tanpa bicara",
+      "Mematikan semua lampu"
+     ],
+     "benar": 0,
+     "jelas": "申し送り = serah terima.",
+     "jp": "帰[かえ]る前[まえ]に、申[もう]し送[おく]りをお願[ねが]いします。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sasaki-san ingin makan di ruang makan, bukan di kasur. Dukunganmu?",
+     "pilihan": [
+      "Tolak karena lebih repot",
+      "Gendong tanpa memberi tahu",
+      "Bantu ia berpindah sesuai kemampuannya"
+     ],
+     "benar": 2,
+     "jelas": "Hormati pilihan dan dukung kemandirian."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Catatan mana yang paling baik?",
+     "pilihan": [
+      "Sepertinya ada yang aneh",
+      "Pukul 08.00, pinggang merah 1 cm, ia berkata tidak sakit, dilaporkan ke perawat",
+      "Hari ini biasa saja"
+     ],
+     "benar": 1,
+     "jelas": "Waktu, fakta, angka, tindakan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "中村[なかむら]さん",
+     "ikon": "🙂",
+     "jp": "合格[ごうかく]です。最初[さいしょ]の日[ひ]は緊張[きんちょう]していましたが、今[いま]は安心[あんしん]して佐々木[ささき]さんを任[まか]せられます。",
+     "id": "Lulus. Hari pertama kamu tegang, sekarang saya tenang menitipkan Sasaki-san."
+    }
+   ]
+  }
+ ]
+}

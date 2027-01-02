@@ -14,7 +14,7 @@ await pg.evaluate(async ([css, links, B]) => {
   links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
   window.__rt = []; window.route = (r) => window.__rt.push(r);
   const m = await import(B + "js/dunia.js"); window.__m = m;
-  document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
+  document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal();
 }, [css, links, B]);
 const ok = (c, msg) => { if (!c) { console.error("GAGAL:", msg); process.exitCode = 1; } else console.log("ok:", msg); };
 const judul = () => pg.locator(".dn-bar b").innerText();
@@ -52,7 +52,7 @@ for (const t of S.kerajaan.titik.filter((_, i) => i % dari === bag)) {
   }
   if (t.aksi === "route") {
     ok(muncul && (await pg.evaluate(() => window.__rt)).includes(t.route), t.label + " membuka " + t.route);
-    await pg.evaluate(async () => { document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); DN.tutupAwal(); });   // rute menghentikan peta
+    await pg.evaluate(async () => { document.body.innerHTML = await window.__m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal(); });   // rute menghentikan peta
     continue;
   }
   if (!t.ke) { ok(muncul && await pg.locator("#dn-dlg").count() > 0, t.label + " membuka kartu"); continue; }   // bukan pintu: info / menu di tempat

@@ -1,4 +1,4 @@
-// HP, bab cerita, tetangga yang ingat, kerja, keluarga, buku harian, suara, simpan ke akun. Server: python3 -m http.server 8765. node tools/test-dunia-hati.mjs [folder gambar]
+// HP, misi bercerita, tetangga yang ingat, kerja, keluarga, buku harian, suara, simpan ke akun. Server: python3 -m http.server 8765. node tools/test-dunia-hati.mjs [folder gambar]
 import { createRequire } from "module"; import fs from "fs";
 const { chromium } = createRequire(import.meta.url)("playwright"), B = process.env.B || "http://localhost:8765/", G = process.argv[2];
 let gagal = 0; const ok = (y, n) => { console.log((y ? "ok - " : "GAGAL: ") + n); if (!y) gagal++; };
@@ -12,7 +12,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
     window.SpeechRecognition = class { abort() {} start() { setTimeout(() => this.onresult({ results: [[{ transcript: window.dengar }]] }), 30); } };
     const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
     window.m = await import(B + "js/dunia.js"); window.h = await import(v("dunia-hati"));
-    document.body.innerHTML = await m.renderDunia(); await DN.mulai(); DN.tutupAwal();
+    document.body.innerHTML = await m.renderDunia(); await localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal();
   }, [B, css]);
   const muat = () => pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 });
   await muat();
@@ -20,18 +20,20 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
 
   if (nama === "hp") {
     const d = await pg.evaluate(async () => {
-      const s = h.baca(); let tamat = null; for (const e of ["sapa", "sapa", "sapa", "belanja", "masak"]) tamat ||= h.catatKe(s, e);
-      const belum = s.bab; const akhir = h.catatKe(s, "tidur");
+      const s = h.baca(); h.catatKe(s, "tidur"); const sebelum = h.progres(s).map(p => p.ada).join();   // sebelum cerita ditonton tidak dihitung
+      h.mulaiMisi(s); const belum = h.catatKe(s, "sapa"), akhir = h.catatKe(s, "tidur"), tunggu = s.misi, tamat = h.tamatMisi(s);
       let server = null, rusak = false; const fb = { uid: () => "a", muat: async () => { if (rusak) throw new Error("putus"); return server; }, simpan: async (x) => { server = x; } };
       localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); localStorage.setItem("shirose-dunia-tujuan", "kerja"); const r1 = await h.sinkron(fb);
       localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const r2 = await h.sinkron(fb), balik = localStorage.getItem("shirose-dunia-tujuan");
       rusak = true; localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup"); const r3 = await h.sinkron(fb).catch(() => "gagal"), aman = server.isi["shirose-dunia-tujuan"];
       rusak = false; await h.sinkron(fb); const lain = { uid: () => "b", muat: async () => null, simpan: async (x) => { window.bocor = x; } }; const r4 = await h.sinkron(lain);
       const sisa = localStorage.getItem("shirose-dunia-tujuan"); localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "hidup");
-      return { belum, akhir: akhir?.[0], r1, r2, balik, r3, aman, r4, sisa, bocor: window.bocor || null,
+      return { sebelum, belum, akhir: akhir?.id, tunggu, tamat: tamat?.id, misi: s.misi, jumlah: h.MISI.length, rapi: h.MISI.every(m => m.buka.length && m.tutup.length && m.tugas.length && m.hadiah > 0), r1, r2, balik, r3, aman, r4, sisa, bocor: window.bocor || null,
         c: [h.cocok([["はい、三円です。", "はい、さんえんです。"], ["あちらです。", "あちらです。"]], ["はい さんえんです"]), h.cocok([["あちらです。", "あちらです。"]], ["おはよう"])] };
     });
-    ok(d.belum === 0 && d.akhir === "Minggu pertama di Sendagi", "bab tamat hanya sesudah semua tugasnya");
+    ok(d.sebelum === "0,0" && d.belum === null && d.akhir === "haneda", "tugas misi dihitung sesudah cerita pembuka, lengkap hanya bila semua selesai");
+    ok(d.tunggu === 0 && d.tamat === "haneda" && d.misi === 1, "misi tamat sesudah cerita penutup ditonton");
+    ok(d.jumlah >= 14 && d.rapi, "misi bercerita: " + d.jumlah);
     ok(d.r1 === "kirim" && d.r2 === "ambil" && d.balik === "kerja", "progres naik ke akun dan turun lagi di perangkat baru");
     ok(d.r3 === "gagal" && d.aman === "kerja", "server gagal dibaca: data akun tidak ditimpa");
     ok(d.sisa === null && d.bocor === null, "ganti akun: progres akun lama tidak ikut");
@@ -40,7 +42,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
 
   ok(await pg.isVisible(".dn-hp"), nama + ": tombol HP ada");
   ok(await pg.evaluate(() => /^(dingin|semi|panas|gugur)$/.test(document.getElementById("dn-root").dataset.musim)), nama + ": warna ikut musim");
-  await pg.click(".dn-hp"); ok((await teks()).includes("Bab 1"), "HP menampilkan bab"); if (G) await pg.screenshot({ path: `${G}/hp-${nama}.png` });
+  await pg.click(".dn-hp"); ok((await teks()).includes("Misi 1/") && await pg.isVisible("#dn-dlg .dn-cerita"), "HP menampilkan misi"); if (G) await pg.screenshot({ path: `${G}/hp-${nama}.png` });
   const sapa = await pg.evaluate(() => { DN.tutupDlg(); DN.bicara("kasir"); const a = document.querySelector(".dn-akrab")?.textContent; DN.tutupDlg(); DN.bicara("kasir"); return [a, h.baca().hit.sapa, h.baca().akrab.kasir.n]; });
   ok(sapa[0]?.includes("Baru kenal") && sapa[1] === 1 && sapa[2] === 1, "sapa dihitung sekali sehari, keakraban tampil");
 
@@ -76,6 +78,28 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   }
   await pg.waitForSelector("text=Lulus"); ok(await pg.evaluate(() => h.baca().hit.ujian === 1), "tes kecil lulus 5/5");
   ok(await pg.evaluate(() => { DN.kejadian(0); document.querySelector("#dn-dlg .dn-jwb .btn").click(); return JSON.parse(localStorage["shirose-dunia-dompet"]).yen === 7500; }), "kejadian hujan: beli payung ¥500");
+  // misi bercerita utuh: cutscene pembuka → tugas → cutscene penutup + hadiah
+  const tonton = async () => {
+    await pg.click("#dn-dlg .dn-cerita"); await pg.waitForSelector("#kj .kj-lanjut", { timeout: 60000 });
+    const melebar = await pg.evaluate(() => document.querySelector("#kj .kj-panel").scrollWidth > innerWidth);
+    for (let n = 0; n < 12 && await pg.$("#kj .kj-lanjut"); n++) { await pg.evaluate(() => document.querySelector("#kj .kj-lanjut")?.click()); await pg.waitForTimeout(150); }
+    await pg.waitForSelector("#kj", { state: "detached" }); return !melebar;
+  };
+  await pg.evaluate(() => { localStorage.removeItem("shirose-dunia-hati"); DN.tutupDlg(); DN.hp(); });
+  const a = await tonton(); ok(a && await pg.evaluate(() => h.baca().mulai === 1), nama + ": cerita pembuka diputar sampai habis");
+  ok((await teks()).includes("Tidur di kamarmu"), nama + ": daftar tugas tampil"); if (G) await pg.screenshot({ path: `${G}/misi-${nama}.png` });
+  const uang = await pg.evaluate(() => DN.dompet());
+  await pg.evaluate(() => { DN.tutupDlg(); DN.catat("sapa"); DN.catat("tidur"); DN.hp(); });
+  await tonton(); ok(await pg.evaluate((u) => h.baca().misi === 1 && DN.dompet() === u + 3000, uang), nama + ": cerita penutup memberi hadiah");
+  ok((await teks()).includes("Misi 2/"), nama + ": lanjut ke misi berikutnya");
+  // misi urusan: tombol "Pergi" membuka urusan kantor kelurahan; selesai → tugas tercentang
+  await tonton(); await pg.click("#dn-dlg .dn-pergi"); await pg.waitForFunction(() => /Kantor kelurahan/.test(document.querySelector("#dn-dlg")?.textContent || ""));
+  for (let n = 0; n < 90 && !await pg.evaluate(() => h.tuntas(h.baca())); n++) {
+    await pg.evaluate(() => { const d = document.querySelector("#dn-dlg"); if (!d) return; const pgl = d.querySelector("#dn-kota-pgl");
+      if (pgl) { const ku = d.querySelector(".dn-dapat ~ p b")?.textContent; if (ku && pgl.textContent.includes(ku)) d.querySelector("#dn-kota-pgl ~ .btn").click(); } else d.querySelector('.dn-jwb .btn[data-i="0"]:not([disabled])')?.click(); });
+    await pg.waitForTimeout(600);
+  }
+  ok(await pg.evaluate(() => h.tuntas(h.baca())), nama + ": urusan di dunia menuntaskan tugas misi");
   await pg.close();
 }
 await br.close(); console.log(gagal ? `GAGAL ${gagal}` : "SEMUA LOLOS"); process.exit(gagal ? 1 : 0);
