@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard · Shirose</title>
+<style>
+  :root { --bg:#0f0b14; --kartu:#1a1421; --garis:#2e2639; --teks:#f3eefa; --redup:#9a8fa8; --aksen:#e86fa0; --hijau:#6fd39a; --merah:#ff7a7a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--teks); }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 24px; border-bottom:1px solid var(--garis); flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; }
+  header .info { color:var(--redup); font-size:13px; }
+  button { font:inherit; background:var(--aksen); color:#1a0f18; border:0; border-radius:8px; padding:8px 14px; cursor:pointer; font-weight:600; }
+  button.kedua { background:transparent; color:var(--teks); border:1px solid var(--garis); }
+  main { padding:24px; display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width:1200px; margin:0 auto; }
+  .kartu { background:var(--kartu); border:1px solid var(--garis); border-radius:14px; padding:18px; }
+  .kartu h2 { font-size:14px; margin:0 0 12px; color:var(--redup); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  .angka { font-size:32px; font-weight:700; }
+  .lebar { grid-column: 1 / -1; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--garis); }
+  th { color:var(--redup); font-weight:500; }
+  .galat { color:var(--merah); font-size:13px; }
+  .oke { color:var(--hijau); font-size:13px; }
+  .kosong { color:var(--redup); font-size:13px; }
+  .login { max-width:360px; margin:15vh auto; text-align:center; padding:24px; }
+  .login p { color:var(--redup); }
+  .sel { display:none; }
+  code { font-size:12px; color:var(--redup); }
+</style>
+</head>
+<body>
+
+<header class="sel" id="bagianHeader">
+  <div>
+    <h1>Dashboard Shirose</h1>
+    <div class="info" id="diperbarui">—</div>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <button class="kedua" id="btnMuat">Muat ulang</button>
+    <button class="kedua" id="btnKeluar">Keluar</button>
+  </div>
+</header>
+
+<section class="login" id="bagianLogin">
+  <h1 style="font-size:20px; margin:0 0 8px;">Dashboard Shirose</h1>
+  <p>Khusus owner. Masuk dengan akun Google yang terdaftar.</p>
+  <button id="btnMasuk">Masuk dengan Google</button>
+  <p class="galat" id="galatLogin"></p>
+</section>
+
+<main class="sel" id="bagianData">
+  <div class="kartu">
+    <h2>Siswa terdaftar</h2>
+    <div class="angka" id="siswaTotal">—</div>
+    <div id="galatFirestore" class="galat"></div>
+  </div>
+
+  <div class="kartu">
+    <h2>Saldo DOKU</h2>
+    <div class="angka" id="dokuSaldo">—</div>
+    <div id="dokuPesan" class="kosong"></div>
+  </div>
+
+  <div class="kartu">
+    <h2>Deploy Pages terakhir</h2>
+    <div id="pagesStatus" class="kosong">—</div>
+    <div id="galatGitHub" class="galat"></div>
+  </div>
+
+  <div class="kartu lebar">
+    <h2>Traffic web (14 hari)</h2>
+    <div id="galatTraffic" class="galat"></div>
+    <table>
+      <thead><tr><th>Tanggal</th><th>Permintaan</th><th>Halaman</th><th>Pengunjung</th></tr></thead>
+      <tbody id="tabelTraffic"></tbody>
+    </table>
+  </div>
+
+  <div class="kartu">
+    <h2>Siswa terbaru</h2>
+    <table>
+      <thead><tr><th>Nama</th><th>Dibuat</th></tr></thead>
+      <tbody id="tabelSiswa"></tbody>
+    </table>
+    <div id="galatSiswa" class="galat"></div>
+  </div>
+
+  <div class="kartu">
+    <h2>Commit terbaru</h2>
+    <table>
+      <thead><tr><th>SHA</th><th>Pesan</th><th>Waktu</th></tr></thead>
+      <tbody id="tabelCommit"></tbody>
+    </table>
+  </div>
+
+  <div class="kartu lebar">
+    <h2>R2 bucket</h2>
+    <table>
+      <thead><tr><th>Nama</th><th>Dibuat</th></tr></thead>
+      <tbody id="tabelR2"></tbody>
+    </table>
+    <div id="galatR2" class="galat"></div>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+/* Alamat Worker dashboard. Ganti kalau nama Worker berbeda saat deploy. */
+const WORKER_URL = "https://shirose-dashboard.shirose-nihongo.workers.dev";
+
+const app = initializeApp({
+  apiKey: "AIzaSyCPdZmpHeAOIRcFNSfoiLj-HmNTHettrQo",
+  authDomain: "shirose-nihongo.firebaseapp.com",
+  projectId: "shirose-nihongo",
+  appId: "1:601020682073:web:adb7adb44e79b17d3d4648",
+}, "dashboard");
+const auth = getAuth(app);
+
+const $ = (id) => document.getElementById(id);
+const tampil = (id, ya) => { $(id).style.display = ya ? "" : "none"; };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tgl = (s) => (s ? new Date(s).toLocaleString("id-ID") : "-");
+const angka = (n) => Number(n || 0).toLocaleString("id-ID");
+
+function tampilLogin(ya) {
+  tampil("bagianLogin", ya);
+  tampil("bagianHeader", !ya);
+  tampil("bagianData", !ya);
+}
+
+async function muat() {
+  const user = auth.currentUser;
+  if (!user) return tampilLogin(true);
+  const token = await user.getIdToken();
+  $("diperbarui").textContent = "Memuat…";
+  let data;
+  try {
+    const r = await fetch(WORKER_URL, { headers: { Authorization: "Bearer " + token } });
+    if (r.status === 403) { await signOut(auth); $("galatLogin").textContent = "Akun ini bukan owner."; return tampilLogin(true); }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json();
+  } catch (e) {
+    $("diperbarui").textContent = "Gagal memuat: " + e.message;
+    return;
+  }
+  render(data);
+}
+
+function render(d) {
+  // Firestore
+  const f = d.firestore;
+  if (f?.ok) {
+    $("siswaTotal").textContent = angka(f.data.siswaTotal);
+    $("galatFirestore").textContent = "";
+    $("tabelSiswa").innerHTML = f.data.siswaTerbaru.map((s) => `<tr><td>${esc(s.nama)}<br><code>${esc(s.email)}</code></td><td>${esc(tgl(s.dibuat))}</td></tr>`).join("") || `<tr><td colspan="2" class="kosong">Belum ada</td></tr>`;
+    $("galatSiswa").textContent = "";
+    $("diperbarui").textContent = "Diperbarui " + tgl(f.data.diperbarui);
+  } else {
+    $("galatFirestore").textContent = f?.error || "Tidak tersedia";
+  }
+
+  // DOKU
+  const doku = d.doku;
+  if (doku?.ok && doku.data.status !== "belum_dikonfigurasi") {
+    $("dokuSaldo").textContent = doku.data.saldo ?? "-";
+    $("dokuPesan").textContent = "";
+  } else {
+    $("dokuSaldo").textContent = "—";
+    $("dokuPesan").textContent = doku?.data?.pesan || doku?.error || "";
+  }
+
+  // GitHub
+  const g = d.github;
+  if (g?.ok) {
+    const p = g.data.deployPages;
+    $("pagesStatus").innerHTML = p ? `<span class="${p.status === "built" ? "oke" : "galat"}">${esc(p.status)}</span> · ${esc(tgl(p.waktu))}` : "Belum ada data";
+    $("galatGitHub").textContent = "";
+    $("tabelCommit").innerHTML = g.data.commitTerbaru.map((c) => `<tr><td><code>${esc(c.sha)}</code></td><td>${esc(c.pesan)}</td><td>${esc(tgl(c.waktu))}</td></tr>`).join("");
+  } else {
+    $("galatGitHub").textContent = g?.error || "Tidak tersedia";
+  }
+
+  // Traffic
+  const t = d.traffic;
+  if (t?.ok) {
+    $("galatTraffic").textContent = "";
+    $("tabelTraffic").innerHTML = t.data.map((x) => `<tr><td>${esc(x.tanggal)}</td><td>${angka(x.permintaan)}</td><td>${angka(x.halaman)}</td><td>${angka(x.pengunjung)}</td></tr>`).join("") || `<tr><td colspan="4" class="kosong">Belum ada data</td></tr>`;
+  } else {
+    $("galatTraffic").textContent = t?.error || "Tidak tersedia";
+  }
+
+  // R2
+  const r2 = d.r2;
+  if (r2?.ok) {
+    $("galatR2").textContent = "";
+    $("tabelR2").innerHTML = r2.data.map((b) => `<tr><td>${esc(b.nama)}</td><td>${esc(tgl(b.dibuat))}</td></tr>`).join("") || `<tr><td colspan="2" class="kosong">Belum ada bucket</td></tr>`;
+  } else {
+    $("galatR2").textContent = r2?.error || "Tidak tersedia";
+  }
+}
+
+$("btnMasuk").onclick = async () => {
+  $("galatLogin").textContent = "";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $("galatLogin").textContent = "Gagal masuk: " + e.code; }
+};
+$("btnKeluar").onclick = () => signOut(auth);
+$("btnMuat").onclick = muat;
+
+onAuthStateChanged(auth, (user) => {
+  if (user) { tampilLogin(false); muat(); }
+  else tampilLogin(true);
+});
+</script>
+</body>
+</html>
