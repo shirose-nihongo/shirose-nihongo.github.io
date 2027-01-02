@@ -75,4 +75,12 @@ assert.equal(g.aksesSampai.n5, beli.aksesSampai.n5);
 const g2 = aturPaketGuru({ aksesLevel: { n5: true }, aksesJft: true }, { aksesLevel: lv({ n3: true }), aksesJft: true, aksesSswBidang: {} }, 365, now);
 assert.deepEqual(g2.aksesSampai, { n3: now + 365 * DAY, jft: now + 365 * DAY });
 assert.deepEqual(g2.aksesLevel, lv({ n3: true })); assert.equal(g2.aksesJft, true);
+// Tombol cepat (+1 bulan / 1 Tahun) di akun lama bertanggal satu: semua paket yang terbuka dapat tanggal sendiri.
+const lamaSatu = { memberSampai: now + 760 * DAY, aksesLevel: { n1: true }, aksesJft: true, aksesSswBidang: { "auto-transport": true } };
+const cepat = hitungAkses(lamaSatu, { aksesLevel: lamaSatu.aksesLevel, aksesJft: lamaSatu.aksesJft, aksesSswBidang: lamaSatu.aksesSswBidang }, 30, now);
+assert.deepEqual(cepat.aksesSampai, { n1: now + 790 * DAY, jft: now + 790 * DAY, "ssw_auto-transport": now + 790 * DAY });
+// Dashboard menampilkan tanggal tiap paket.
+window.state.siswaList.push({ uid: "c", nama: "Cici", email: "c@x.id", role: "student", memberPaket: "12", memberSampai: now + 60 * DAY, aksesSampai: { n1: now + 60 * DAY, jft: now + 20 * DAY } });
+html = await renderMemberTab(FB, ctx, bidang);
+assert.match(html, /JFT s\/d .*· N1 s\/d /);
 console.log("OK test-atur-paket");

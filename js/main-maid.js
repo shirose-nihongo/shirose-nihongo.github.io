@@ -1,6 +1,6 @@
 /* MAIN · MAID — pelayanan maid café dari pintu sampai pamit: disambut, diantar ke meja, memesan, saus tomat, mantra, makan, foto bareng, membayar, berpamitan.
  * Pelayannya Hani (NPC hana) berseragam maid. Menu & harga: RAK.maid di dunia-belanja.js. Panggung: main-mesin.js. Suara: tools/karaoke/maid.py. */
-import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, kanvas, kotak, kumpul, pipa, polos, kana, tabung, ucapkan } from "./main-mesin.js?v=20270102g";
+import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, kanvas, kotak, kumpul, pipa, polos, kana, tabung, ucapkan } from "./main-mesin.js?v=20270102h";
 import { RAK } from "./dunia-belanja.js?v=20270102c";
 import { NPC, lawanNpc } from "./dunia-npc.js?v=20270102a";
 import * as Suara from "./dunia-suara.js?v=20270102a";

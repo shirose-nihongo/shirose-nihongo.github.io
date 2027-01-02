@@ -3,15 +3,15 @@
  * Permainannya sendiri: main-dekat.js (close-up) dan main-wahana.js (kendaraan & wahana). Satuan: 1 = 100 satuan karakter (tinggi karakter ±4,45). */
 import { urai } from "./main-padat.js?v=20261231c";
 import * as THREE from "./vendor/three.module.min.js";
-import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270102g";
+import { buangDaun, LANGIT, dedaunan, musimKini, palet } from "./main-musim.js?v=20270102h";
 import { PARKIR } from "./data-parkir.js?v=20270109f";
 import * as C from "./character.js?v=20270102a";
 import { karakter3D, mutu } from "./karakter-3d.js?v=20270109f";
 import { rangka } from "./karakter-rangka.js?v=20270102c";
 import { furi } from "./dunia-label.js?v=20270102c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
-import { turunkanKeHemat } from "./dunia-grafik.js?v=20270102g";
-import { KUALITAS, blob, dengarKualitas, kualitas } from "./main-hemat.js?v=20270102g";
+import { turunkanKeHemat } from "./dunia-grafik.js?v=20270102h";
+import { KUALITAS, blob, dengarKualitas, kualitas } from "./main-hemat.js?v=20270102h";
 export { THREE };
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
