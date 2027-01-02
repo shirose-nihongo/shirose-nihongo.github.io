@@ -13,11 +13,11 @@
  * Variable (biasa):
  *   GH_REPO = shirose-nihongo/shirose-nihongo.github.io
  *
- * Akses: hanya email OWNER yang sudah diverifikasi. Cek dilakukan di server.
+ * Akses: hanya akun dengan custom claim owner=true (di-set lewat tools/set-owner-claim.mjs).
+ * Tidak ada email owner di kode. Cek dilakukan di server.
  * Setiap bagian dikerjakan terpisah: kalau satu gagal, bagian lain tetap tampil.
  * ===================================================================== */
 const API_KEY = "AIzaSyCPdZmpHeAOIRcFNSfoiLj-HmNTHettrQo"; // API key web Firebase, memang publik
-const OWNER = "randitsmuhamad50@gmail.com";
 const ORIGINS = ["https://shirosenihongo.com", "https://www.shirosenihongo.com", "https://shirose-nihongo.github.io"];
 
 const b64u = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -36,14 +36,17 @@ async function accessToken(sa) {
   return (await r.json()).access_token;
 }
 
-/* Verifikasi ID token Firebase lewat Identity Toolkit. Hanya email OWNER yang sudah verifikasi yang lolos. */
+/* Verifikasi ID token Firebase lewat Identity Toolkit. Hanya akun dengan claim owner=true yang lolos. */
 async function verifikasiOwner(idToken) {
   const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + API_KEY, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken }),
   });
   if (!r.ok) return false;
   const u = (await r.json())?.users?.[0];
-  return !!u && !u.disabled && u.emailVerified === true && String(u.email || "").toLowerCase() === OWNER;
+  if (!u || u.disabled) return false;
+  let claims = {};
+  try { claims = JSON.parse(u.customAttributes || "{}"); } catch (e) { claims = {}; }
+  return claims.owner === true;
 }
 
 /* ---------- bagian data ---------- */
