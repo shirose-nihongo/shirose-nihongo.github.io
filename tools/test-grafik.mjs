@@ -17,7 +17,7 @@ ok(t.tetap.join() === "false,tinggi", "pilihan pemain tidak diubah walau fps ren
 ok(t.lancar.join() === "false,true", "60 fps: mutu tetap");
 ok(t.turun.join() === "true,sedang,true,hemat,false,hemat", "10 fps: turun setingkat demi setingkat sampai hemat");
 const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8");
-await pg.evaluate(async ([B, css]) => { const s = document.createElement("style"); s.textContent = css; document.head.append(s); localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; const m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal(); }, [B, css]);
+await pg.evaluate(async ([B, css]) => { const s = document.createElement("style"); s.textContent = css; document.head.append(s); localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; const m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal(); }, [B, css]);
 const layar = await pg.evaluate(() => new Promise(ok => { const s = performance.now(), i = setInterval(() => { const m = document.querySelector(".dn-muat"); if (!m || m.classList.contains("selesai")) { clearInterval(i); ok({ ms: Math.round(performance.now() - s), warga: document.querySelectorAll(".dn-warga.s3d").length, saya: !!document.querySelector("#dn-me.s3d") }); } }, 30); }));
 ok(layar.warga === 12 && layar.saya, "layar Memuat (.dn-persen) baru terbuka setelah semua karakter siap: " + layar.ms + " ms");
 await pg.waitForFunction(() => document.querySelectorAll(".dn-warga.s3d").length === 12, null, { timeout: 60000 }).catch(() => {});

@@ -12,7 +12,7 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
     window.SpeechRecognition = class { abort() {} start() { setTimeout(() => this.onresult({ results: [[{ transcript: window.dengar }]] }), 30); } };
     const kode = await (await fetch(B + "js/dunia.js")).text(), v = (f) => B + "js/" + kode.match(new RegExp(f + "\\.js\\?v=\\w+"))[0];
     window.m = await import(B + "js/dunia.js"); window.h = await import(v("dunia-hati"));
-    document.body.innerHTML = await m.renderDunia(); await DN.mulai(); DN.tutupAwal();
+    document.body.innerHTML = await m.renderDunia(); await localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal();
   }, [B, css]);
   const muat = () => pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 });
   await muat();

@@ -54,7 +54,7 @@ async function pachinko(S) {
 
 /* ================= karaoke & pelayanan maid café: modul sendiri, dimuat saat dibuka ================= */
 const karaoke = async (S, s) => (await import("./main-karaoke.js?v=20270102c")).karaoke(S, s);
-const layanan = async (S, s) => (await import("./main-maid.js?v=20270115a")).layanan(S, s);
+const layanan = async (S, s) => (await import("./main-maid.js?v=20270115b")).layanan(S, s);
 
 /* ================= sinematik Penyeberangan Shibuya ================= */
 async function crossing(S, s) {

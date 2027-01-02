@@ -12,7 +12,7 @@ const buka = async (scene, er) => {
   await pg.goto(B + "bio.html");
   await pg.evaluate(async ([B, css, id]) => {
     localStorage.clear(); localStorage.setItem("shirose-dunia-tujuan", "jalan"); localStorage.setItem("shirose-dunia-grafik", "hemat"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {}; window.__SHIROSE_STATE = { siswa: { karakter: { equipped: { rambut: "spiky", pakaian: "seragam_default", sepatu: "shoes_default" }, skinTone: "light", hairColor: "#3b2a1a" } } };
-    const m = await import(B + "js/dunia.js"); window.__duniaScene = id; document.body.innerHTML = await m.renderDunia(); DN.mulai();
+    const m = await import(B + "js/dunia.js"); window.__duniaScene = id; document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai();
   }, [B, css, scene]);
   await pg.waitForSelector("#dn-me"); await pg.waitForSelector(".dn-muat", { state: "detached" }); await pg.evaluate(() => document.querySelector("#dn-awal")?.remove());
   return pg;

@@ -17,9 +17,9 @@ const awal = await pg.evaluate(async ([B, css]) => {
 }, [B, css]);
 ok(!awal.salah.length, "pintu, kartu, dan rak lengkap " + awal.salah.join()); ok(!awal.gbr.length, "gambar siang & malam ada " + awal.gbr.join());
 const masuk = (id, label) => pg.evaluate(async ([id, label]) => {
-  document.body.innerHTML = await m.renderDunia(); window.__duniaScene = id; DN.mulai(); if (!label) return;
+  document.body.innerHTML = await m.renderDunia(); window.__duniaScene = id; localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); if (!label) return;
   const t = m.SCENES[id].titik.find(t => t.label === label), p = r0.bebas(id, t.x, t.y);   // mulai lagi dalam keadaan berdiri di depan pintunya
-  document.body.innerHTML = await m.renderDunia(); window.__duniaScene = id; Object.defineProperty(window, "__duniaPos", { configurable: true, get: () => ({ s: id, ...p }), set() {} }); DN.mulai(); delete window.__duniaPos;
+  document.body.innerHTML = await m.renderDunia(); window.__duniaScene = id; Object.defineProperty(window, "__duniaPos", { configurable: true, get: () => ({ s: id, ...p }), set() {} }); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); delete window.__duniaPos;
 }, [id, label]);
 const ada = (id) => pg.waitForFunction((id) => document.getElementById("dn-stage")?.getAttribute("style")?.match(new RegExp("/" + m.SCENES[id].bg.split("/").pop() + "[-.]")), id, { timeout: 8000 }).then(() => true, () => false);
 const tekan = async (label) => {

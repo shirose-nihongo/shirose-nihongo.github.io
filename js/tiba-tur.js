@@ -1,10 +1,10 @@
 /* KEDATANGAN adegan 9-13, dimainkan di peta Dunia: turun dari mobil → jalan sendiri ke Shirose House → keliling kamar → kenali tombol → keliling tempat → coba pindah tempat → pilih tujuan.
  * Kartu pemandu (.tb-coach) menempel di #dn-root; masukScene() mengganti isi #dn-root, jadi kartunya dipasang ulang. "Lewati" = langsung adegan berikutnya. */
-import { ADEGAN, polos } from "./tiba-data.js?v=20270115a";
-import { simpan, bukaBuku, bicarakan, pasangCss, sfx } from "./tiba-cerita.js?v=20270115a";
-import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=20270115a";
+import { ADEGAN, polos, romaHtml } from "./tiba-data.js?v=20270115b";
+import { simpan, bukaBuku, bicarakan, pasangCss, sfx, tombolRoma, tombolSemua } from "./tiba-cerita.js?v=20270115b";
+import { panggung as buat3D, datarkan } from "./tiba-3d.js?v=20270115b";
 import { furi } from "./dunia-label.js?v=20270102c";
-import { immerse } from "./dunia-hidup.js?v=20270115a";
+import { immerse } from "./dunia-hidup.js?v=20270115b";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CSS = `
@@ -74,14 +74,14 @@ export function pasangTur(DN, { root, W, SCENES, gambar, taruh, kamar, tujuan, k
     if (W().tiga) await DN.mode3D();
     document.querySelector(".dn-tawar")?.remove();
   };
-  const dialog = (jp, arti) => `<p class="tb-jp" lang="ja">「${furi(jp)}」 <button class="tb-spk" type="button" data-jp="${esc(jp)}" aria-label="Dengarkan lagi">🔊</button></p><p class="tb-arti">${esc(arti)}</p>`;
+  const dialog = (jp, arti) => `<p class="tb-jp" lang="ja">「${furi(jp)}」 <button class="tb-spk" type="button" data-jp="${esc(jp)}" aria-label="Dengarkan lagi">🔊</button></p>${romaHtml(jp)}<p class="tb-arti">${esc(arti)}</p>`;
   /* kartu pemandu: isi + tombol. Mengembalikan janji yang selesai saat tombol data-ok ditekan (nilainya = data-ok) */
   function pandu(n, isi, { tombol = [], letak = "atas", kata = true } = {}) {
     const a = ADEGAN[n - 1]; kartu?.remove();
     kartu = document.createElement("div"); kartu.className = "tb-coach " + letak; kartu.setAttribute("role", "dialog"); kartu.setAttribute("aria-label", a.judul);
-    kartu.innerHTML = `<header><span>${n}/${ADEGAN.length} · ${esc(a.judul)}</span><button type="button" data-buku aria-label="Kosakata">📚</button><button type="button" data-lewat>Lewati ⏭</button></header>
-      ${kata ? `<div class="tb-kata">${a.kata.map(([j, arti]) => `<button type="button" data-jp="${esc(j)}"><b lang="ja">${furi(j)}</b><small>${esc(arti)}</small></button>`).join("")}</div>` : ""}
-      <div>${isi}</div>${tombol.map(([k, t, ghost]) => `<button type="button" class="tb-btn${ghost ? " ghost" : ""}" data-ok="${esc(k)}">${esc(t)}</button>`).join("")}`;
+    kartu.innerHTML = `<header><span>${n}/${ADEGAN.length} · ${esc(a.judul)}</span>${tombolRoma()}<button type="button" data-buku aria-label="Kosakata">📚</button><button type="button" data-lewat>Lewati ⏭</button></header>
+      ${kata ? `<div class="tb-kata">${a.kata.map(([j, arti]) => `<button type="button" data-jp="${esc(j)}"><b lang="ja">${furi(j)}</b>${romaHtml(j)}<small>${esc(arti)}</small></button>`).join("")}</div>` : ""}
+      <div>${isi}</div>${tombol.map(([k, t, ghost]) => `<button type="button" class="tb-btn${ghost ? " ghost" : ""}" data-ok="${esc(k)}">${esc(t)}</button>`).join("")}${tombolSemua()}`;
     root().appendChild(kartu);
     const g = gen, k = kartu;
     return new Promise(r => { k.onclick = (e) => {
@@ -149,8 +149,8 @@ export function pasangTur(DN, { root, W, SCENES, gambar, taruh, kamar, tujuan, k
   function peta(n) {
     document.querySelector(".tb-peta")?.remove(); kartu?.remove(); kartu = null;
     const a = ADEGAN[n - 1], el = document.createElement("div"); el.className = "tb tb-peta";
-    el.innerHTML = `<div class="tb-isi"><div class="tb-atas"><div><small>Adegan ${n}/${ADEGAN.length} · <span lang="ja">${furi(a.jp)}</span></small><b>${esc(a.judul)}</b></div><button type="button" data-buku aria-label="Kosakata">📚</button><button type="button" data-lewat>Lewati ⏭</button></div>
-      <div class="tb-kata">${a.kata.map(([j, arti]) => `<button type="button" data-jp="${esc(j)}"><b lang="ja">${furi(j)}</b><small>${esc(arti)}</small></button>`).join("")}</div>
+    el.innerHTML = `<div class="tb-isi"><div class="tb-atas"><div><small>Adegan ${n}/${ADEGAN.length} · <span lang="ja">${furi(a.jp)}</span></small><b>${esc(a.judul)}</b></div>${tombolRoma()}<button type="button" data-buku aria-label="Kosakata">📚</button><button type="button" data-lewat>Lewati ⏭</button></div>${tombolSemua()}
+      <div class="tb-kata">${a.kata.map(([j, arti]) => `<button type="button" data-jp="${esc(j)}"><b lang="ja">${furi(j)}</b>${romaHtml(j)}<small>${esc(arti)}</small></button>`).join("")}</div>
       <div class="tb-panggung"><div class="tb-kam"><img alt="Peta Sendagi" src="${gambar("kerajaan")}"></div></div><div class="tb-panel" aria-live="polite"></div></div>`;
     root().appendChild(el);
     el.addEventListener("click", (e) => {
@@ -185,7 +185,7 @@ export function pasangTur(DN, { root, W, SCENES, gambar, taruh, kamar, tujuan, k
     for (const [i, [label, jp, arti, kal, kalArti]] of TEMPAT.entries()) {
       const t = SCENES.kerajaan.titik.find(t => t.label === label); if (!t) continue;
       P.sorotKe({ x: t.x, y: Math.max(3, t.y - 5), jp }); bicarakan(kal);
-      const p = P.panel(`<p class="tb-tugas"><span lang="ja">${furi(jp)}</span> — ${esc(arti)} <small>(${i + 1}/${TEMPAT.length})</small></p>${dialog(kal, kalArti)}<button class="tb-btn">${i < TEMPAT.length - 1 ? "Tempat berikutnya →" : "Lihat seluruh kota →"}</button>`);
+      const p = P.panel(`<p class="tb-tugas"><span lang="ja">${furi(jp)}</span> (${romaHtml(jp).replace("tb-roma", "tb-roma tb-sebaris")}) — ${esc(arti)} <small>(${i + 1}/${TEMPAT.length})</small></p>${dialog(kal, kalArti)}<button class="tb-btn">${i < TEMPAT.length - 1 ? "Tempat berikutnya →" : "Lihat seluruh kota →"}</button>`);
       await tekan(p, ".tb-btn"); sfx("pilih");
     }
     P.sorotKe(null);

@@ -18,7 +18,7 @@ const info = await pg.evaluate(async ([css, links, B]) => {
   const eq = { rambut: pick(ch.CATALOG.rambut), pakaian: pick(ch.CATALOG.pakaian, "seragam_default"), aksesori: pick(ch.CATALOG.aksesori), item_tangan: "none" };
   window.__SHIROSE_STATE = { siswa: { karakter: { equipped: eq, skinTone: "light", hairColor: "#3b2a1a" } } };
   const m = await import(B + "js/dunia.js");
-  document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-tiba-tawar", "1"); DN.mulai(); DN.tutupAwal();
+  document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal();
   return eq;
 }, [css, links, B]);
 console.log("dipakai:", JSON.stringify(info));
