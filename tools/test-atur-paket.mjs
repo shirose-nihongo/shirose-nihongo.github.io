@@ -81,4 +81,15 @@ assert.ok(!("ssw_kaigo" in tambah.aksesSampai)); assert.equal(tambah.aksesSsw, f
 // Tombol cepat (+1 bulan / 1 Tahun) di akun bertanggal satu: tiap paket yang terbuka dapat tanggal sendiri.
 const cepat = hitungAkses(tumpuk, { aksesLevel: tumpuk.aksesLevel, aksesJft: tumpuk.aksesJft, aksesSswBidang: tumpuk.aksesSswBidang }, 30, now);
 assert.deepEqual(cepat.aksesSampai, { n1: now + 790 * DAY, jft: now + 790 * DAY, "ssw_auto-transport": now + 790 * DAY });
+// Kartu "Langganan saya" (js/membership.js): akun bertanggal satu tetap tampil per paket.
+{
+  const vm = await import("node:vm"), fs = await import("node:fs");
+  const kosong = () => ({ appendChild() {}, setAttribute() {}, classList: { add() {} }, style: {} });
+  const sb = { window: {}, location: { search: "" }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, setInterval, clearInterval, URLSearchParams,
+    document: { readyState: "complete", getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, createElement: kosong, createTextNode: kosong, head: kosong(), body: kosong(), documentElement: kosong() } };
+  sb.window = sb; sb.addEventListener = () => {}; sb.navigator = { userAgent: "" };
+  vm.runInNewContext(fs.readFileSync(new URL("../js/membership.js", import.meta.url), "utf8"), sb);
+  const r = sb.ringkasLangganan({ role: "student", memberPaket: "12", ...tumpuk }, { "auto-transport": "Truk & Bus" });
+  assert.equal(r.paket.map((p) => p.nama).sort().join("|"), "JFT-Basic|JLPT N1|SSW Truk & Bus");
+}
 console.log("OK test-atur-paket");
