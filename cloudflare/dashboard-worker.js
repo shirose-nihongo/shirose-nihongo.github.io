@@ -13,10 +13,11 @@
  *   GH_TOKEN                 = fine-grained PAT GitHub read-only untuk repo.
  *   OWNER_EMAIL              = email Google owner dashboard.
  *   YT_API_KEY               = API key Google dengan YouTube Data API v3 aktif.
- *   IG_TOKEN                 = token panjang Instagram (akun Business/Creator).
+ *   IG_TOKEN                 = token Instagram atau token system user Meta (akun Business/Creator).
  * Variable (biasa):
  *   GH_REPO    = shirose-nihongo/shirose-nihongo.github.io
  *   YT_CHANNEL = handle (@nama) atau ID channel (UC...).
+ *   IG_USER_ID = (opsional) ID akun Instagram kalau tidak terdeteksi otomatis.
  *
  * Akses: hanya email yang sama dengan secret OWNER_EMAIL dan sudah diverifikasi.
  * Tidak ada email owner di kode. Cek dilakukan di server.
@@ -225,16 +226,29 @@ async function bagianYouTube(env) {
   };
 }
 
-/* Instagram: "Instagram API with Instagram Login" (akun Business/Creator). Token panjang berlaku 60 hari. */
+/* Instagram (akun Business/Creator). Dua jenis token:
+ *  - diawali "IG": "Instagram API with Instagram Login" (graph.instagram.com, berlaku 60 hari);
+ *  - selain itu: token system user Meta Business (graph.facebook.com); akun IG harus terhubung
+ *    ke Halaman Facebook yang diberikan ke system user itu. */
 async function bagianInstagram(env) {
   butuh(env, "IG_TOKEN");
+  const token = env.IG_TOKEN.trim();
+  const lewatIG = token.startsWith("IG");
   const api = async (path) => {
-    const r = await fetch("https://graph.instagram.com/" + path + "&access_token=" + encodeURIComponent(env.IG_TOKEN));
-    if (!r.ok) throw new Error("Instagram " + r.status + " (token mungkin kedaluwarsa)");
+    const r = await fetch((lewatIG ? "https://graph.instagram.com/" : "https://graph.facebook.com/") + path + "&access_token=" + encodeURIComponent(token));
+    if (!r.ok) {
+      const pesan = (await r.json().catch(() => null))?.error?.message;
+      throw new Error("Instagram " + r.status + (pesan ? ": " + pesan : " (token mungkin kedaluwarsa)"));
+    }
     return r.json();
   };
-  const me = await api("me?fields=username,followers_count,media_count");
-  const media = (await api("me/media?fields=caption,like_count,comments_count,permalink,timestamp&limit=50")).data || [];
+  let akun = "me";
+  if (!lewatIG) {
+    akun = env.IG_USER_ID || (await api("me/accounts?fields=instagram_business_account")).data?.find((h) => h.instagram_business_account)?.instagram_business_account.id;
+    if (!akun) throw new Error("Akun Instagram belum terhubung ke Halaman Facebook yang diberikan ke token");
+  }
+  const me = await api(akun + "?fields=username,followers_count,media_count");
+  const media = (await api(akun + "/media?fields=caption,like_count,comments_count,permalink,timestamp&limit=50")).data || [];
   return {
     nama: me.username, pengikut: me.followers_count || 0, jumlahPost: me.media_count || 0,
     post: media.map((m) => ({ judul: (m.caption || "(tanpa caption)").slice(0, 70), url: m.permalink, suka: m.like_count || 0, komentar: m.comments_count || 0, waktu: m.timestamp })),
