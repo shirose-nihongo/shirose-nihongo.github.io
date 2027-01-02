@@ -1,9 +1,15 @@
 // Isi pelatihan SSW: format tiap data/latih-ssw/*.json. node tools/test-latih-ssw.mjs
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { LANGKAH } from "../js/dunia-langkah.js";
 import { TEMPAT } from "../js/latih-ssw.js";
 const dir = new URL("../data/latih-ssw/", import.meta.url);
 let gagal = 0; const salah = (p) => { console.log("GAGAL: " + p); gagal++; };
+/* stasiun tiap gedung bidang (js/latih-peta/<slug>.js, boleh tidak ada) */
+const STASIUN = {};
+for (const f of existsSync(new URL("../js/latih-peta/", import.meta.url)) ? readdirSync(new URL("../js/latih-peta/", import.meta.url)) : []) {
+  const M = await import("../js/latih-peta/" + f), slug = f.replace(/\.js$/, ""); STASIUN[slug] = M.STASIUN || {};
+  if (typeof M.bangun !== "function" || !Object.values(STASIUN[slug]).length || !Object.values(STASIUN[slug]).every(p => p.length === 2 && p.every(Number.isFinite))) salah(`latih-peta/${f}: butuh bangun() dan STASIUN = { nama: [x, z] }`);
+}
 const teks = (...x) => x.every(s => typeof s === "string" && s.trim());
 const baris = (l, n) => Array.isArray(l) && l.length && l.every(b => b.length === n && teks(...b));
 /* adegan 3d-*: judul + langkah (kartu urut tanpa WebGL 2), kecuali aksi bawaan yang punya datanya sendiri */
@@ -34,7 +40,7 @@ for (const f of readdirSync(dir).filter(f => f.endsWith(".json"))) {
   const n = D.hari.map(h => h.n);
   if (n.some((x, i) => x !== i + 1)) salah(f + ": nomor hari harus 1,2,3… berurutan");
   if (!D.draf && n.length !== 20) salah(f + ": harus 20 hari (atau tandai \"draf\": true)");
-  for (const h of D.hari) { if (!teks(h.judul) || !h.adegan?.length) salah(f + " hari " + h.n); if (!D.draf) { const j = (t) => h.adegan.filter(x => x.t === t).length; if (!teks(h.sumber) || h.adegan.length < 7 || !j("alat") || !j("aturan") || j("kuis") < 3) salah(f + " hari " + h.n + ": butuh sumber, ≥7 adegan, alat, aturan, 3 kuis"); } h.adegan?.forEach((a, i) => { if (CEK[a.t] && !CEK[a.t](a)) salah(`${f} hari ${h.n} adegan ${i + 1} (${a.t})`); if (!CEK[a.t] && !a.t.startsWith("3d-")) salah(`${f} hari ${h.n}: jenis ${a.t} tidak dikenal`); if (a.t.startsWith("3d-") && !cek3d(a)) salah(`${f} hari ${h.n} adegan ${i + 1} (${a.t}): butuh judul + langkah`); if (a.di && !(a.di.length === 2 && a.di.every(Number.isFinite))) salah(`${f} hari ${h.n} adegan ${i + 1}: di harus [x, z]`); }); }
+  for (const h of D.hari) { if (!teks(h.judul) || !h.adegan?.length) salah(f + " hari " + h.n); if (!D.draf) { const j = (t) => h.adegan.filter(x => x.t === t).length; if (!teks(h.sumber) || h.adegan.length < 7 || !j("alat") || !j("aturan") || j("kuis") < 3) salah(f + " hari " + h.n + ": butuh sumber, ≥7 adegan, alat, aturan, 3 kuis"); } h.adegan?.forEach((a, i) => { if (CEK[a.t] && !CEK[a.t](a)) salah(`${f} hari ${h.n} adegan ${i + 1} (${a.t})`); if (!CEK[a.t] && !a.t.startsWith("3d-")) salah(`${f} hari ${h.n}: jenis ${a.t} tidak dikenal`); if (a.t.startsWith("3d-") && !cek3d(a)) salah(`${f} hari ${h.n} adegan ${i + 1} (${a.t}): butuh judul + langkah`); if (a.di && (typeof a.di === "string" ? !STASIUN[D.slug]?.[a.di] : !(a.di.length === 2 && a.di.every(Number.isFinite)))) salah(`${f} hari ${h.n} adegan ${i + 1}: di harus [x, z] atau nama stasiun di js/latih-peta`); }); }
   console.log(`${f}: ${n.length}/20 hari${D.draf ? " (draf)" : ""}`);
 }
 process.exit(gagal ? 1 : 0);

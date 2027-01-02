@@ -2,7 +2,7 @@
  * Panggung: main-mesin.js (karakter pemain asli), tempat: main-wahana.js. Isi hari: data/latih-ssw/<slug>.json. Semua perintah diucapkan dalam bahasa Jepang. */
 import { THREE, V, buka3D, bunyi, campur, cat, dariPersen, donat, esc, furi, jepit, kanvas, kePersen, kotak, kumpul, polos, tabung, ucapkan } from "./main-mesin.js?v=20270116b";
 import { dunia } from "./main-wahana.js?v=20270116b";
-import { LANGKAH } from "./dunia-langkah.js?v=20270117a";   // petak peta yang menghalangi jalan (gedung, pagar, air)
+import { LANGKAH } from "./dunia-langkah.js?v=20270202a";   // petak peta yang menghalangi jalan (gedung, pagar, air)
 
 const orang = (skinTone, hairColor, cewek, rambut = cewek ? "fh_bob_pendek" : "short") => ({ skinTone, hairColor, ...(cewek ? { body: "female" } : {}), equipped: { rambut } });
 const PELATIH = {
@@ -122,7 +122,9 @@ function buatMesin(induk, jenis) {
 async function main(S, hari, D, slug, opsi, beres) {
   /* modul aksi bidang (docs/latih-aksi.md); boleh tidak ada */
   const mod = await import(`./latih-aksi/${slug}.js${new URL(import.meta.url).search}`).catch((e) => { console.warn("latih-aksi/" + slug + ":", e.message); return {}; });
-  const T = { x: 50, y: 70, baju: "hoodie_biru", ...opsi.tempat, ...mod.TEMPAT }, ruangan = !!T.ruang;
+  /* gedung bidang (docs/latih-aksi.md): dipakai bila hari itu punya adegan "di": "nama_stasiun"; boleh tidak ada */
+  const peta = hari.adegan.some(a => typeof a.di === "string") ? await import(`./latih-peta/${slug}.js${new URL(import.meta.url).search}`).catch((e) => { console.warn("latih-peta/" + slug + ":", e.message); return null; }) : null;
+  const T = { x: 50, y: 70, baju: "hoodie_biru", ...opsi.tempat, ...mod.TEMPAT }, ruangan = !!T.ruang && !peta;
   const W = await dunia(S, ruangan ? T.ruang : T.peta, ruangan ? { ruang: true } : {}), P = W.P; if (!S.hidup()) return;
   if (P.tutup) P.tutup.visible = false;
   const G = new THREE.Group();
@@ -145,7 +147,15 @@ async function main(S, hari, D, slug, opsi, beres) {
     for (let r = 2; r <= 26 && terbaik[0] > 3; r += 2) for (let k = 0; k < 16; k++) { const x = T.x + Math.cos(k * Math.PI / 8) * r, y = T.y + Math.sin(k * Math.PI / 8) * r, n = nilai(x, y) + r * .1; if (n < terbaik[0]) terbaik = [n, x, y]; }
     const [cx, cz] = dariPersen(terbaik[1], terbaik[2]); G.position.set(cx, P.tinggi(cx, cz) + .03, cz);
   }
-  const boleh = (x, z) => injak(G.position.x + x, G.position.z + z);
+  /* gedung punya lantai dan penghalang sendiri, dalam koordinat gedung (B); G = tempat kerja, dipindah antar stasiun */
+  const B = new THREE.Group(), halang = [], BADAN = .4;
+  let gedung = null;
+  const diKotak = (x, z, [x0, z0, x1, z1], r = 0) => x > x0 - r && x < x1 + r && z > z0 - r && z < z1 + r;
+  const boleh = (x, z) => {
+    if (!gedung) return injak(G.position.x + x, G.position.z + z);
+    const u = G.position.x - B.position.x + x, w = G.position.z - B.position.z + z;
+    return diKotak(u, w, gedung.batas) && !halang.some(h => diKotak(u, w, h, BADAN));
+  };
   const bebas = (x, z) => { if (boleh(x, z)) return [x, z]; for (let r = .5; r < 14; r += .5) for (let k = 0; k < 20; k++) { const u = x + Math.cos(k / 20 * Math.PI * 2) * r, v = z + Math.sin(k / 20 * Math.PI * 2) * r; if (boleh(u, v)) return [u, v]; } return [0, 0]; };
   S.scene.add(G); S.titikKonfeti = G.position.clone().add(V(0, 4, 0)).toArray();
   S.tiap(() => W.ikut(G.position));
@@ -166,8 +176,41 @@ async function main(S, hari, D, slug, opsi, beres) {
   for (const o of [aku, bos]) { o.grup.scale.setScalar(SK); diam(o); G.add(o.grup); pelindung(o); if (T.helm) pangkas(o); }
   const BOS = [-1.75, 0], AKU = [1.45, .7];
   bos.grup.position.set(BOS[0], 0, BOS[1]); bos.grup.rotation.y = .45; aku.grup.position.set(AKU[0], 0, AKU[1]); aku.grup.rotation.y = -.35;
+  /* ---------- gedung ---------- */
+  if (peta) {
+    try {
+      const halangi = (x0, z0, x1, z1) => halang.push([Math.min(x0, x1), Math.min(z0, z1), Math.max(x0, x1), Math.max(z0, z1)]);
+      const alatBangun = {
+        S, THREE, G: B, aku, bos, kotak, tabung, cat, kanvas, furi, tulisJa,
+        halang: halangi,
+        lantai: (x0, z0, x1, z1, warna = "#d8b98a", y = 0) => { const m = kotak(x1 - x0, .2, z1 - z0, cat(warna, .85), (x0 + x1) / 2, y - .1, (z0 + z1) / 2, 0, 0, 0, .02); m.receiveShadow = true; B.add(m); return m; },
+        /* tembok lurus dari (x0, z0) ke (x1, z1), sejajar sumbu; pintu = sisakan celah ≥ 2 */
+        tembok(x0, z0, x1, z1, { tinggi = 1.1, warna = "#f3ead8", tebal = .3 } = {}) {
+          const w = Math.abs(x1 - x0) || tebal, d = Math.abs(z1 - z0) || tebal, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, m = kotak(w, tinggi, d, cat(warna, .8), cx, tinggi / 2, cz, 0, 0, 0, .04);
+          B.add(m); halangi(cx - w / 2, cz - d / 2, cx + w / 2, cz + d / 2); return m;
+        },
+        /* perabot di (x, z); lebar × dalam = tapak yang tidak bisa ditembus (0 = hiasan) */
+        benda(o, x, z, lebar = 0, dalam = 0, y = 0) { o.position.set(x, y, z); B.add(o); if (lebar && dalam) halangi(x - lebar / 2, z - dalam / 2, x + lebar / 2, z + dalam / 2); return o; },
+        /* papan nama Jepang berfurigana */
+        papan(jp, x, z, y = 2.4, lebar = 2.6) {
+          const k = kanvas(512, 160, (c) => { c.fillStyle = "#fff"; c.strokeStyle = "#1e5aa8"; c.lineWidth = 10; c.beginPath(); c.roundRect(6, 6, 500, 148, 30); c.fill(); c.stroke(); tulisJa(c, jp, 256, 112, Math.min(68, 460 / Math.max(1, polos(jp).length)), "#10264a"); });
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(lebar, lebar * 160 / 512), new THREE.MeshBasicMaterial({ map: k.tex, transparent: true, toneMapped: false })); m.position.set(x, y, z); B.add(m); return m;
+        },
+      };
+      const h = await peta.bangun(alatBangun) || {}; if (!S.hidup()) return;
+      for (const q of h.penghalang || []) halang.push(q);
+      gedung = { batas: [-20, -14, 20, 14], tutup: [], ...h };
+      /* gedung berdiri di laut di selatan pulau, pulaunya jadi latar */
+      B.position.set(0, Math.max(0, P.air ?? 0) + .25, dariPersen(50, 0)[1] - gedung.batas[1] + 4); S.scene.add(B);
+      const awal = peta.STASIUN[hari.adegan.find(a => typeof a.di === "string").di] || Object.values(peta.STASIUN)[0];
+      G.position.set(B.position.x + awal[0], B.position.y + .01, B.position.z + awal[1]); S.titikKonfeti = G.position.clone().add(V(0, 4, 0)).toArray();
+      const m = gedung.mulai || [awal[0] + AKU[0], awal[1] + AKU[1]]; aku.grup.position.set(m[0] - awal[0], 0, m[1] - awal[1]);
+      /* atap & tembok depan disembunyikan selama pemain di dalam */
+      S.tiap(() => { const u = G.position.x - B.position.x + aku.grup.position.x, w = G.position.z - B.position.z + aku.grup.position.z; for (const t of gedung.tutup) { const ada = !diKotak(u, w, t.kotak); for (const o of t.objek) o.visible = ada; } });
+    } catch (e) { console.warn("latih-peta/" + slug + ":", e); B.removeFromParent(); gedung = null; halang.length = 0; }
+  }
   /* lantai kerja */
-  G.add(tabung(5.8, 5.8, .04, cat("#3a63c8", .9, { transparent: true, opacity: .13 }), 0, 0, -.5), donat(5.8, .06, cat("#ffffff", .7), 0, .03, -.5));
+  if (!gedung) G.add(tabung(5.8, 5.8, .04, cat("#3a63c8", .9, { transparent: true, opacity: .13 }), 0, 0, -.5), donat(5.8, .06, cat("#ffffff", .7), 0, .03, -.5));
 
   /* ---------- kamera ---------- */
   S.kam.fov = 44; S.kam.updateProjectionMatrix();
@@ -181,7 +224,7 @@ async function main(S, hari, D, slug, opsi, beres) {
 
   /* ---------- gerak ---------- */
   let fase = 0;
-  const jalan = (o, x, z, v = 5.5, bawa = false) => new Promise(ok => {
+  const jalanLurus = (o, x, z, v, bawa) => new Promise(ok => {
     const no = o.no = (o.no || 0) + 1, h = S.tiap((dt) => {
       if (o.no !== no) { h(); ok(); return; }
       const p = o.grup.position, dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz);
@@ -192,6 +235,12 @@ async function main(S, hari, D, slug, opsi, beres) {
       if (!bawa) { o.kanan.ke(-50, 132 + s * 6, s * 40); o.kiri.ke(50, 132 - s * 6, -s * 40); }
     });
   });
+  /* di dalam gedung, jalan otomatis memutari tembok & perabot */
+  const jalan = async (o, x, z, v = 5.5, bawa = false) => {
+    const no = o.urutJalan = (o.urutJalan || 0) + 1, p = o.grup.position, n = gedung ? Math.ceil(Math.hypot(x - p.x, z - p.z) / .3) : 0;
+    const buntu = n > 1 && boleh(x, z) && Array.from({ length: n - 1 }, (_, i) => (i + 1) / n).some(t => !boleh(campur(p.x, x, t), campur(p.z, z, t)));
+    for (const [u, w] of buntu ? cariJalan(p, [x, z]) : [[x, z]]) { if (o.urutJalan !== no) return; await jalanLurus(o, u, w, v, bawa); }
+  };
   const hadap = (o, ry) => S.gerak(220, (t) => { o.grup.rotation.y = campur(o.grup.rotation.y, ry, t); });
   const bungkuk = (o, sudut = .5, ms = 700) => S.gerak(ms, (t) => { o.bungkuk(Math.sin(t * Math.PI) * sudut); }).then(() => o.bungkuk(0));
   let bicaraSampai = 0;
@@ -237,11 +286,13 @@ async function main(S, hari, D, slug, opsi, beres) {
   function taruhTetap() { const g = new THREE.Group(); G.add(g); return g; }
   /* jalan memutari gedung: pencarian lebar di kisi 0,5 satuan */
   const cariJalan = (dari, ke) => {
-    const U = .5, N = 57, O = 28, sel = (x, z) => [jepit(Math.round(x / U) + O, 0, N - 1), jepit(Math.round(z / U) + O, 0, N - 1)];
-    const [ax, az] = sel(dari.x, dari.z), [bx, bz] = sel(ke[0], ke[1]), asal = new Int32Array(N * N).fill(-1), q = [az * N + ax]; asal[q[0]] = q[0];
-    for (let h = 0; h < q.length && asal[bz * N + bx] < 0; h++) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const x = q[h] % N + i, z = (q[h] / N | 0) + j, n = z * N + x; if (x >= 0 && z >= 0 && x < N && z < N && asal[n] < 0 && boleh((x - O) * U, (z - O) * U)) { asal[n] = q[h]; q.push(n); } }
-    const hasil = [ke]; let c = bz * N + bx; if (asal[c] < 0) return hasil;
-    for (c = asal[c]; c !== q[0]; c = asal[c]) hasil.unshift([(c % N - O) * U, ((c / N | 0) - O) * U]);
+    const U = .5, [x0, z0, x1, z1] = gedung ? gedung.batas.map((v, i) => v - (i % 2 ? G.position.z - B.position.z : G.position.x - B.position.x)) : [-14, -14, 14, 14];
+    const OX = -Math.floor(x0 / U), OZ = -Math.floor(z0 / U), NX = OX + Math.ceil(x1 / U) + 1, NZ = OZ + Math.ceil(z1 / U) + 1, sel = (x, z) => [jepit(Math.round(x / U) + OX, 0, NX - 1), jepit(Math.round(z / U) + OZ, 0, NZ - 1)];
+    const bisa = (x, z) => boleh((x - OX) * U, (z - OZ) * U);
+    const [ax, az] = sel(dari.x, dari.z), [bx, bz] = sel(ke[0], ke[1]), asal = new Int32Array(NX * NZ).fill(-1), q = [az * NX + ax]; asal[q[0]] = q[0];
+    for (let h = 0; h < q.length && asal[bz * NX + bx] < 0; h++) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const px = q[h] % NX, pz = q[h] / NX | 0, x = px + i, z = pz + j, n = z * NX + x; if (x >= 0 && z >= 0 && x < NX && z < NZ && asal[n] < 0 && bisa(x, z) && (!gedung || !(i && j) || (bisa(x, pz) && bisa(px, z)))) { asal[n] = q[h]; q.push(n); } }
+    const hasil = [ke]; let c = bz * NX + bx; if (asal[c] < 0) return hasil;
+    for (c = asal[c]; c !== q[0]; c = asal[c]) hasil.unshift([(c % NX - OX) * U, ((c / NX | 0) - OZ) * U]);
     return hasil;
   };
   const ARAH = [["l", "◀", "左[ひだり]", "ArrowLeft", "a"], ["u", "▲", "前[まえ]", "ArrowUp", "w"], ["d", "▼", "後[うし]ろ", "ArrowDown", "s"], ["r", "▶", "右[みぎ]", "ArrowRight", "d"]];
@@ -400,7 +451,7 @@ async function main(S, hari, D, slug, opsi, beres) {
   const ADEGAN = {
     async cerita(a, i) {
       const awal = i === 0, akhir = i === hari.adegan.length - 1;
-      if (awal) { const [sx, sz] = bebas(6.5, 3.5); aku.grup.position.set(sx, 0, sz); await pergi(...AKU, "指導員[しどういん]のところへ行[い]ってください。"); await jalan(aku, ...AKU); shot("lebar"); await hadap(aku, -.9); await hadap(bos, 1); bungkuk(aku, .55, 900); await bungkuk(bos, .35, 900); bos.grup.rotation.y = .45; aku.grup.rotation.y = -.35; }
+      if (awal) { if (!gedung) { const [sx, sz] = bebas(6.5, 3.5); aku.grup.position.set(sx, 0, sz); } await pergi(...AKU, "指導員[しどういん]のところへ行[い]ってください。"); await jalan(aku, ...AKU); shot("lebar"); await hadap(aku, -.9); await hadap(bos, 1); bungkuk(aku, .55, 900); await bungkuk(bos, .35, 900); bos.grup.rotation.y = .45; aku.grup.rotation.y = -.35; }
       shot("pelatih"); dialog(a.jp, a.id, a.siapa); ucapBos(a.jp); await lanjut(a.jp);
       if (akhir) { shot("dua"); S.konfeti(S.titikKonfeti); sorak(aku); dialog("お疲[つか]れ様[さま]でした。", "Terima kasih atas kerja kerasmu.", a.siapa); ucapBos("お疲[つか]れ様[さま]でした。"); await lanjut("お疲[つか]れ様[さま]でした。"); await bungkuk(aku, .6, 900); }
     },
@@ -700,6 +751,17 @@ async function main(S, hari, D, slug, opsi, beres) {
     },
   };
 
+  /* ---------- pindah tempat kerja antar stasiun gedung: pemain berjalan sendiri ---------- */
+  const pindah = async (nama, jalanKaki = true) => {
+    const s = peta.STASIUN[nama]; if (!s) { console.warn("latih-peta: stasiun tidak ada: " + nama); return; }
+    const dx = B.position.x + s[0] - G.position.x, dz = B.position.z + s[1] - G.position.z;
+    if (Math.hypot(dx, dz) < .01 && dekatKe(aku.grup.position, ...AKU, 1.5)) return;
+    G.position.x += dx; G.position.z += dz; aku.grup.position.x -= dx; aku.grup.position.z -= dz; S.titikKonfeti = G.position.clone().add(V(0, 4, 0)).toArray();
+    bos.grup.position.set(BOS[0], 0, BOS[1]); bos.grup.rotation.set(0, .45, 0);
+    if (!jalanKaki) return;
+    await pergi(...AKU, `${peta.NAMA?.[nama] || "次[つぎ]の場所[ばしょ]"}へ行[い]ってください。`); aku.grup.rotation.y = -.35; shot("dua");
+  };
+
   /* ---------- urutan hari ---------- */
   const ctx = {
     S, THREE, G, aku, bos, benda: taruhTetap(), pergi, jalan, shot, dialog, ucapBos, tekan, pilih, lanjut, kartu, peti, benar, keliru, hadap, bungkuk, sorak, geleng,
@@ -736,11 +798,12 @@ async function main(S, hari, D, slug, opsi, beres) {
   let aksiKe = 0;
   for (let i = 0; i < hari.adegan.length && S.hidup(); i++) {
     const a = hari.adegan[i]; if (judulKecil) judulKecil.textContent = `Hari ${hari.n} · ${i + 1}/${hari.adegan.length}`;
+    if (typeof a.di === "string" && gedung) await pindah(a.di, i > 0);
     const khusus = mod.AKSI?.[a.t], aksi = khusus || VARIAN[a.t] || a.t.startsWith("3d-");
     if (!aksi) { await ADEGAN[a.t]?.(a, i); continue; }
     const k = aksiKe++;
-    if (a.di) await pergi(...a.di);
-    else if (!khusus) {   // ambil perlengkapan dulu
+    if (Array.isArray(a.di)) await pergi(...a.di);
+    else if (!khusus && !a.di) {   // ambil perlengkapan dulu
       const [x, z] = bebas(...STASIUN[(hari.n * 3 + k) % STASIUN.length]), o = taruh(peti("")); o.position.set(x, 0, z - .9);
       await pergi(x, z, "道具[どうぐ]を取[と]りに行[い]ってください。"); await hadap(aku, Math.PI); await bungkuk(aku, .5, 450); o.removeFromParent(); S.bunyi.don(.2);
     }

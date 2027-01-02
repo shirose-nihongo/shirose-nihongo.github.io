@@ -146,7 +146,7 @@ export async function bukaLatih(slug, opsi = {}) {
     let M = null; try { M = await import("./main-mesin.js?v=20270116b"); } catch (e) {}
     if (TEMPAT[slug] && M?.bisa3D()) {
       try {
-        const L = await import("./main-latih.js?v=20270117a"); el.style.display = "none";
+        const L = await import("./main-latih.js?v=20270202a"); el.style.display = "none";
         if (await L.mainkanHari(h, D, slug, { ...opsi, tempat: TEMPAT[slug] })) lulus(h);
         el.style.display = ""; if (el.isConnected) daftar(); return;
       } catch (e) { console.warn("latih 3D:", e.message); el.style.display = ""; }

@@ -12,7 +12,8 @@
      "siapa": "中村[なかむら]さん",
      "ikon": "👩‍⚕️",
      "jp": "はじめまして。介護福祉士[かいごふくしし]の中村[なかむら]です。利用者[りようしゃ]さんを一人[ひとり]の人[ひと]として大切[たいせつ]にしましょう。",
-     "id": "Salam kenal, saya Nakamura, perawat lansia bersertifikat. Mari hargai setiap pengguna sebagai pribadi."
+     "id": "Salam kenal, saya Nakamura, perawat lansia bersertifikat. Mari hargai setiap pengguna sebagai pribadi.",
+     "di": "lobi"
     },
     {
      "t": "alat",
@@ -65,7 +66,8 @@
        "kehidupan sehari-hari",
        "Berbeda menurut budaya, kebiasaan, dan nilai tiap orang."
       ]
-     ]
+     ],
+     "di": "lobi"
     },
     {
      "t": "aturan",
@@ -82,7 +84,8 @@
        "できることは、ご自分[じぶん]でしてもらいます。",
        "Yang bisa dikerjakan sendiri, biarkan ia kerjakan."
       ]
-     ]
+     ],
+     "di": "ruang_makan"
     },
     {
      "t": "3d-kenalan",
@@ -108,7 +111,8 @@
        "服[ふく]を選[えら]ぶのを待[ま]ちます。",
        "Menunggu ia memilih baju"
       ]
-     ]
+     ],
+     "di": "ruang_makan"
     },
     {
      "t": "kuis",
@@ -149,7 +153,8 @@
      "siapa": "中村[なかむら]さん",
      "ikon": "🙂",
      "jp": "少[すこ]し緊張[きんちょう]していましたね。でも、やさしい声[こえ]でした。明日[あした]は職員[しょくいん]のルールです。",
-     "id": "Kamu agak tegang, tapi suaramu lembut. Besok aturan staf."
+     "id": "Kamu agak tegang, tapi suaramu lembut. Besok aturan staf.",
+     "di": "lobi"
     }
    ]
   },

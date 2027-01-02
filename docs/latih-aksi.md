@@ -5,6 +5,7 @@ Satu hari pelatihan dimainkan **di pulaunya** (3D): pemain berjalan sendiri ke t
 ## Berkas
 - Mesin: `js/main-latih.js`, `js/latih-ssw.js`.
 - Aksi khusus bidang: `js/latih-aksi/<slug>.js`, dimuat otomatis oleh mesin (tidak ada = aksi bawaan saja).
+- Gedung bidang: `js/latih-peta/<slug>.js`, boleh tidak ada (lihat "Gedung bidang").
 - Isi hari: `data/latih-ssw/<slug>.json`.
 
 ## Modul bidang
@@ -22,6 +23,34 @@ export const AKSI = {
 - `judul` dan `langkah` (urutan benar, minimal 2) **wajib**: tanpa WebGL 2 adegan jadi kartu urutan.
 - `di` opsional: titik [x, z] relatif tempat kerja; mesin menyuruh pemain berjalan ke sana sebelum aksi.
 - Kolom lain bebas.
+
+- `di` juga boleh nama stasiun: `"di": "ruang_makan"` (boleh di adegan apa saja, juga `cerita`/`kuis`). Lihat di bawah.
+
+## Gedung bidang (`js/latih-peta/<slug>.js`)
+Dimuat hanya pada hari yang punya minimal satu `"di": "nama_stasiun"`. **Jangan `import` apa pun** di berkas ini (tes Node mengimpornya); semua alat datang dari argumen `bangun`.
+```js
+export const STASIUN = { lobi: [-6.5, 0], ruang_makan: [6.5, 0] };   // titik kerja, koordinat gedung
+export const NAMA = { lobi: "ロビー", ruang_makan: "食堂[しょくどう]" };   // opsional, dipakai di perintah "…へ行ってください"
+export async function bangun({ THREE, G, S, aku, lantai, tembok, benda, halang, papan, kotak, tabung, cat, kanvas, furi, tulisJa }) {
+  // ...
+  return { batas: [x0, z0, x1, z1], tutup: [{ kotak: [x0, z0, x1, z1], objek: [atap, tembokDepan] }], mulai: [x, z], penghalang: [] };
+}
+```
+| alat | guna |
+|---|---|
+| `G` | grup gedung (y = 0 = lantai) |
+| `lantai(x0, z0, x1, z1, warna, y)` | pelat lantai/halaman |
+| `tembok(x0, z0, x1, z1, { tinggi = 1.1, warna, tebal })` | tembok lurus sejajar sumbu, otomatis penghalang. Pintu = celah ≥ 2 |
+| `benda(objek, x, z, lebar, dalam, y)` | taruh perabot; `lebar × dalam` = tapak penghalang (0 = hiasan) |
+| `halang(x0, z0, x1, z1)` | penghalang tanpa gambar |
+| `papan(jp, x, z, y, lebar)` | papan nama Jepang berfurigana |
+
+Kembalian: `batas` = daerah yang boleh dijalani; `tutup` = benda (atap, tembok depan) yang disembunyikan selama pemain di dalam `kotak`; `mulai` = titik pemain muncul di awal hari (biasanya di luar pintu).
+
+Mesin memindahkan **tempat kerja** ke stasiun: pemain berjalan sendiri ke sana, lalu semua koordinat aksi (`ctx.G`, `pergi`, `shot`, `BOS`/`AKU`) relatif terhadap stasiun itu. Aturan tata letak:
+- Sekitar stasiun sisakan lantai kosong ± 4 satuan (pelatih di x −1,75, pemain di x +1,45). Perabot di tepi ruangan.
+- Tembok dalam tetap rendah (≤ 1,2) supaya kamera (dari selatan, +z) tidak tertutup. Hanya tembok utara terluar yang tinggi; atap dan tembok depan tinggi masukkan ke `tutup`.
+- Tinggi karakter ± 3,2 satuan.
 
 ## ctx
 | nama | guna |
