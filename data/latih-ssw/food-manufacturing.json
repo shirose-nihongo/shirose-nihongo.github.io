@@ -657,7 +657,7 @@
     {
      "t": "cerita",
      "siapa": "田中[たなか]さん",
-     "jp": "温度[おんど]の数字[すうじ]を覚[おぼ]えましたね。明日[あした]は5[ご]Sです。",
+     "jp": "温度[おんど]の数字[すうじ]を覚[おぼ]えましたね。明日[あした]は5Sです。",
      "id": "Angka suhu sudah hafal. Besok 5S."
     }
    ]
@@ -2977,7 +2977,7 @@
       ],
       [
        "📋",
-       "HACCPプラン[はさっぷぷらん]",
+       "HACCPプラン",
        "rencana HACCP",
        "Higiene umum ditambah pengelolaan CCP."
       ],

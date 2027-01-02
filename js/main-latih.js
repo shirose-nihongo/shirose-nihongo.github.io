@@ -217,6 +217,7 @@ async function main(S, hari, D, slug, opsi, beres) {
   };
 
   /* ================= adegan ================= */
+  const sedikit = (s, jawab) => { if (s.length <= 4) return s; const lain = acak(s.filter((x) => x !== jawab)).slice(0, 3); return s.filter((x) => x === jawab || lain.includes(x)); };   // paling banyak 4 tombol supaya adegan tidak tertutup
   const ADEGAN = {
     async cerita(a, i) {
       const awal = i === 0, akhir = i === hari.adegan.length - 1;
@@ -271,10 +272,11 @@ async function main(S, hari, D, slug, opsi, beres) {
       const B = acakan.map((asli, i) => { const b = i < atas ? 0 : 1, kol = b ? i - atas : i, jml = b ? n - atas : atas, o = taruh(peti(HURUF[i])); o.position.set((kol - (jml - 1) / 2) * 1.5 - .6, 0, -3.4 + b * 1.5); o.userData.asli = asli; return o; });
       const zona = taruh(kotak(2.6, .06, 1.8, cat("#3a9d5d", .8), 3.2, .04, -.2)); bos.grup.position.set(-3.6, 0, .4); bos.grup.rotation.y = .9;
       shot("jauh"); const suruh = `順番[じゅんばん]どおりに持[も]ってきてください。`; S.kata(`<b>${ja(a.judul)}</b><br>「${ja(suruh)}」<br><small>Bawa sesuai urutan yang benar.</small>`); ucapBos(suruh);
-      let ke = 0; const ambil = new Set();
+      let ke = 0, tampil = [], untuk = -1; const ambil = new Set();
       while (ke < n && S.hidup()) {
         const sisa = B.map((o, i) => [o, i]).filter(([o]) => !ambil.has(o));
-        const i = await pilih(sisa, sisa.map(([o, i]) => [i, `${HURUF[i]} ${ja(a.langkah[o.userData.asli][0])}`, esc(a.langkah[o.userData.asli][1])])); S.tombol();
+        if (untuk !== ke) { tampil = sedikit(sisa, sisa.find(([o]) => o.userData.asli === ke)); untuk = ke; }
+        const i = await pilih(sisa, tampil.map(([o, i]) => [i, `${HURUF[i]} ${ja(a.langkah[o.userData.asli][0])}`, esc(a.langkah[o.userData.asli][1])])); S.tombol();
         const o = B[i], [jp, id] = a.langkah[o.userData.asli];
         if (o.userData.asli !== ke) { keliru(); S.kata(`Belum. Apa yang dikerjakan lebih dulu? (${ke + 1}/${n})`); S.gerak(400, (t) => { o.rotation.z = Math.sin(t * Math.PI * 4) * .2 * (1 - t); }); continue; }
         ambil.add(o); ucapkan(jp); S.kata(`${ke + 1}/${n} <b>${ja(jp)}</b><br><small>${esc(id)}</small>`);
@@ -288,10 +290,11 @@ async function main(S, hari, D, slug, opsi, beres) {
       const rakit = taruh(new THREE.Group()); rakit.position.set(1.3, 0, -2.3); rakit.scale.setScalar(.62);
       bos.grup.position.set(-2.2, 0, 1.2); bos.grup.rotation.y = .9; aku.grup.position.set(3.4, 0, 1.2); shot("jauh");
       S.kata(`<b>${ja(a.judul)}</b><br>「${ja(a.jp || "順番[じゅんばん]に組[く]み立[た]ててください。")}」`); ucapBos(a.jp || "順番[じゅんばん]に組[く]み立[た]ててください。");
-      let ke = 0; const ambil = new Set();
+      let ke = 0, tampil = [], untuk = -1; const ambil = new Set();
       while (ke < n && S.hidup()) {
         const sisa = T2.map((o, i) => [o, i]).filter(([o]) => !ambil.has(o));
-        const i = await pilih(sisa, sisa.map(([o, i]) => [i, `${HURUF[i]} ${ja(a.bagian[o.userData.asli][0])}`, esc(a.bagian[o.userData.asli][1])])); S.tombol();
+        if (untuk !== ke) { tampil = sedikit(sisa, sisa.find(([o]) => o.userData.asli === ke)); untuk = ke; }
+        const i = await pilih(sisa, tampil.map(([o, i]) => [i, `${HURUF[i]} ${ja(a.bagian[o.userData.asli][0])}`, esc(a.bagian[o.userData.asli][1])])); S.tombol();
         const o = T2[i], [jp, id] = a.bagian[o.userData.asli];
         if (o.userData.asli !== ke) { keliru(); S.kata(`Belum waktunya. (${ke + 1}/${n})`); continue; }
         ambil.add(o); ucapkan(jp); S.kata(`${ke + 1}/${n} <b>${ja(jp)}</b><br><small>${esc(id)}</small>`); o.userData.huruf.visible = false;
@@ -438,9 +441,10 @@ async function main(S, hari, D, slug, opsi, beres) {
         lambai: async () => { await jalan(aku, 2.6, 3); await hadap(aku, -2.4); await anim(1.8, q => aku.kiri.ke(44 + Math.sin(q * 25) * 26, 318, 30)); diam(aku); },
       };
       S.kata(`<b>${ja(a.judul)}</b><br>「${ja(a.jp || "順番[じゅんばん]に作業[さぎょう]してください。")}」`); ucapBos(a.jp || "順番[じゅんばん]に作業[さぎょう]してください。");
-      const sisa = new Set(acak([...a.langkah.keys()])); let n = 0;
+      const sisa = new Set(acak([...a.langkah.keys()])); let n = 0, tampil = [], untuk = -1;
       while (sisa.size && S.hidup()) {
-        const j = await pilih([], [...sisa].map(k => [k, ja(a.langkah[k][0]), esc(a.langkah[k][1])])); S.tombol();
+        if (untuk !== n) { tampil = sedikit([...sisa], n); untuk = n; }
+        const j = await pilih([], tampil.map(k => [k, ja(a.langkah[k][0]), esc(a.langkah[k][1])])); S.tombol();
         if (j !== n) { keliru(); continue; }
         const [jp, id, aksi] = a.langkah[j]; sisa.delete(j); ucapkan(jp); S.sfx("benar"); S.kata(`${n + 1}/${a.langkah.length} <b>${ja(jp)}</b><br><small>${esc(id)}</small>`); await AKSI[aksi]?.(); benar(); n++;
       }

@@ -14,6 +14,7 @@ const CEK = {
 };
 for (const f of readdirSync(dir).filter(f => f.endsWith(".json"))) {
   const D = JSON.parse(readFileSync(new URL(f, dir)));
+  for (const m of JSON.stringify(D).matchAll(/(.?)\[[\u3040-\u309f]+\]/gu)) if (!/[\u4e00-\u9fff々]/u.test(m[1])) salah(f + ": furigana hanya boleh sesudah kanji: " + m[0]);
   if (D.slug + ".json" !== f || !teks(D.nama)) salah(f + ": slug/nama");
   const n = D.hari.map(h => h.n);
   if (n.some((x, i) => x !== i + 1)) salah(f + ": nomor hari harus 1,2,3… berurutan");
