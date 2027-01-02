@@ -228,7 +228,7 @@ export function isGuru(user) {
   if (!user) return false;
   if (user.email === GURU_EMAIL) return true;
   const r = siswaRole(currentSiswaDoc);
-  return r === "guru" || r === "admin" || r === "developer";
+  return r === "guru" || r === "developer";
 }
 export function isDeveloper(user) {
   if (!user) return false;
@@ -239,7 +239,7 @@ export function isAdmin(user) {
   if (!user) return false;
   if (user.email === DEVELOPER_EMAIL) return true; // developer >= admin
   const r = siswaRole(currentSiswaDoc);
-  return r === "admin" || r === "developer";
+  return r === "developer";
 }
 export function userIsGuru()      { return isGuru(currentUser); }
 export function userIsDeveloper() { return isDeveloper(currentUser); }
@@ -253,11 +253,11 @@ export async function listSemuaAkun(){
 }
 export async function setRole(uid, role) {
   if (!userIsAdmin()) throw new Error("Hanya admin / developer");
-  const allowed = ["student","guru","admin","developer"];
+  const allowed = ["student","guru","developer"];
   if (!allowed.includes(role)) throw new Error("Role invalid");
-  // Only developer can grant developer/admin role.
-  if ((role === "developer" || role === "admin") && !userIsDeveloper())
-    throw new Error("Hanya developer yang bisa set admin / developer");
+  // Only developer can grant developer role.
+  if (role === "developer" && !userIsDeveloper())
+    throw new Error("Hanya developer yang bisa set developer");
   await updateDoc(doc(db, "siswa", uid), { role });
 }
 export async function setUnlimitedCoins(uid, enable) {
@@ -270,7 +270,7 @@ export async function setUnlimitedCoins(uid, enable) {
 // Note: permission must come from a trusted write (admin/dev) — client shouldn't
 // grant it to itself. See firestore.rules.example.
 /* Akun dengan akses penuh equipment + koin tak terbatas (diatur pemilik). Hanya berlaku di sisi klien (shop/inventory/wardrobe). */
-const FULL_ACCESS_EMAILS = ["arumiganteng@gmail.com"];
+const FULL_ACCESS_EMAILS = [];
 export function hasFullAccess(user = currentUser) {
   const em = (user && user.email || "").trim().toLowerCase();
   if (!!em && FULL_ACCESS_EMAILS.includes(em)) return true;
