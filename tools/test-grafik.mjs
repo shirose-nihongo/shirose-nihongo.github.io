@@ -17,7 +17,7 @@ ok(t.tetap.join() === "false,tinggi", "pilihan pemain tidak diubah walau fps ren
 ok(t.lancar.join() === "false,true", "60 fps: mutu tetap");
 ok(t.turun.join() === "true,sedang,true,hemat,false,hemat", "10 fps: turun setingkat demi setingkat sampai hemat");
 const css = fs.readFileSync(new URL("../css/dunia.css", import.meta.url), "utf8");
-await pg.evaluate(async ([B, css]) => { const s = document.createElement("style"); s.textContent = css; document.head.append(s); localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; const m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal(); }, [B, css]);
+await pg.evaluate(async ([B, css]) => { const s = document.createElement("style"); s.textContent = css; document.head.append(s); localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; const m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal(); }, [B, css]);
 const layar = await pg.evaluate(() => new Promise(ok => { const s = performance.now(), i = setInterval(() => { const m = document.querySelector(".dn-muat"); if (!m || m.classList.contains("selesai")) { clearInterval(i); ok({ ms: Math.round(performance.now() - s), warga: document.querySelectorAll(".dn-warga.s3d").length, saya: !!document.querySelector("#dn-me.s3d") }); } }, 30); }));
 ok(layar.warga === 12 && layar.saya, "layar Memuat (.dn-persen) baru terbuka setelah semua karakter siap: " + layar.ms + " ms");
 await pg.waitForFunction(() => document.querySelectorAll(".dn-warga.s3d").length === 12, null, { timeout: 60000 }).catch(() => {});
@@ -27,6 +27,13 @@ ok(await pg.evaluate(() => document.querySelectorAll(".dn-warga svg *").length) 
 await pg.evaluate(() => { DN.menu(); DN.grafik("hemat"); });
 ok(await pg.locator(".dn-warga").count() === 6 && await pg.evaluate(() => /-kecil\.webp/.test(getComputedStyle(document.getElementById("dn-stage")).backgroundImage)), "menu Hemat: 6 warga & gambar ringan langsung terpasang");
 ok(await pg.evaluate(async () => (await fetch(getComputedStyle(document.getElementById("dn-stage")).backgroundImage.slice(5, -2))).ok), "gambar ringannya ada");
+await pg.evaluate(() => { DN.menu(); DN.grafik("tinggi"); });
+ok(await pg.locator(".dn-warga").count() > 6, "mutu dinaikkan: warga tambahan langsung muncul");
+await pg.waitForSelector(".dn-stage[data-lukis] > canvas.dn-lukis", { state: "attached", timeout: 20000 }).then(() => ok(true, "peta dilukis sekali ke kanvas"), () => ok(false, "peta dilukis sekali ke kanvas"));
+const tiga = await pg.evaluate(async () => {
+  await DN.buka3D(); const S = document.getElementById("dn-3d").__S, h = {}; for (const q of ["hemat", "sedang", "tinggi", "ultra"]) { DN.grafik(q); DN.tutupDlg(); S.r.render(S.scene, S.kam); h[q] = [S.r.getPixelRatio(), S.r.shadowMap.enabled, S.r.info.render.triangles]; } h.kabut = !!S.scene.fog; DN.grafik("hemat"); return h;
+});
+ok(tiga.hemat[0] === .75 && tiga.ultra[0] >= 1 && !tiga.hemat[1] && tiga.ultra[1] && tiga.ultra[2] > tiga.hemat[2], "mode 3D yang terbuka ikut tombol Grafik: " + JSON.stringify(tiga)); ok(!tiga.kabut, "tidak ada kabut");
 const hilang = await pg.evaluate(async B => { const { NPC } = await import(B + "js/dunia-npc.js"), h = []; for (const i in NPC) if (NPC[i].rupa && !(await fetch(B + "assets/dunia/npc-lembar/" + i + ".webp", { method: "HEAD" })).ok) h.push(i); return h; }, B);
 ok(!hilang.length, "semua NPC punya lembar " + hilang);
 ok(await pg.evaluate(async () => (await (await caches.open("shirose-potret")).keys()).length) >= 1, "potret karakter siswa tersimpan di perangkat");

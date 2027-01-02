@@ -15,7 +15,7 @@ const h = await pg.evaluate(async ([B, css]) => {
   for (const [id, , s] of K.UCAPAN) for (const x of s) perlu.add("u-" + id + (s === "cw" ? "-" + x : ""));
   const ctx = new OfflineAudioContext(1, 1, 32000), hilang = [], aneh = [];
   await Promise.all([...perlu].map(async id => { const r = await fetch(B + "assets/dunia/suara/" + id + ".mp3"); if (!r.ok) return hilang.push(id); const d = (await ctx.decodeAudioData(await r.arrayBuffer())).duration; if (d < .25 || d > 7) aneh.push(id + " " + d); }));
-  document.body.innerHTML = await m.renderDunia(); DN.mulai(); DN.tutupAwal();
+  document.body.innerHTML = await m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal();
   const lihat = (f) => { klip.length = 0; f(); return klip.join(); }, o = { kalimat, perlu: perlu.size, hilang, aneh, label: Object.keys(K.KATA_TAMBAH).filter(l => !label.has(l)) };
   o.diam = klip.length; const cewek = Object.keys(N.NPC).find(i => S.suaraNpc(i) === "w"), cowok = Object.keys(N.NPC).find(i => S.suaraNpc(i) === "c");
   o.konbini = lihat(() => DN.pergi("konbini")); o.keluar = lihat(() => DN.pergi("kerajaan")); o.bus = lihat(() => DN.pergi("ueno")); DN.pergi("kafe"); DN.pergi("kerajaan"); o.bus2 = lihat(() => DN.pergi("ueno")); lihat(() => DN.pergi("halaman"));

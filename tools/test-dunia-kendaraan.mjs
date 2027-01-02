@@ -23,7 +23,7 @@ const h = await pg.evaluate(async ([B, css]) => {
 ok(!h.hilang.length, "semua gambar kendaraan ada " + h.hilang.join()); delete h.hilang; ok(h.kosong, "tidak ada mobil atau bus di peta lain"); delete h.kosong;
 for (const [id, r] of Object.entries(h)) { ok(r.n && r.gerak > 500 && !r.salah, `${id}: ${r.n} kendaraan bergerak searah lajurnya`); }
 for (const id of G ? Object.keys(h) : ["haneda"]) {
-  await pg.evaluate(async (id) => { document.body.innerHTML = await m.renderDunia(); window.__duniaScene = id; DN.mulai(); }, id); await pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 }); await pg.waitForTimeout(id === "haneda" ? 2500 : 600);
+  await pg.evaluate(async (id) => { document.body.innerHTML = await m.renderDunia(); window.__duniaScene = id; localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); }, id); await pg.waitForSelector(".dn-muat", { state: "detached", timeout: 60000 }); await pg.waitForTimeout(id === "haneda" ? 2500 : 600);
   ok(await pg.evaluate(() => [...document.querySelectorAll(".dn-knd")].some(e => e.naturalWidth && e.style.transform)), id + ": tampil di peta"); if (G) await pg.screenshot({ path: `${G}/lalin-${id}.png` });
 }
 await br.close(); process.exit(gagal ? 1 : 0);

@@ -5,10 +5,14 @@ import { furi } from "./dunia-label.js?v=20270102c";
 import { kana } from "./dunia-kata.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { NPC } from "./dunia-npc.js?v=20270102a";
+import { SHIFT } from "./kerja-shift.js?v=20270116b";
+import { LOWONGAN, lowongan } from "./kerja-daftar.js?v=20270116b";
+import { ingatMisi, MISI } from "./kerja-misi.js?v=20270116b";
+export { MISI, SHIFT };
 
 const K = "shirose-dunia-hati", KS = "shirose-dunia-sinkron";
 /* yang ikut pindah HP; pengaturan perangkat (suara, grafik, immerse) sengaja tidak */
-export const SIMPAN = [K, "shirose-dunia-dompet", "shirose-dunia-kota", "shirose-dunia-tiba", "shirose-dunia-tiba-tawar", "shirose-dunia-tujuan", "shirose-kulkas"];
+export const SIMPAN = [K, "shirose-dunia-dompet", "shirose-dunia-kota", "shirose-dunia-tiba", "shirose-dunia-tiba-tawar", "shirose-dunia-cerita", "shirose-dunia-tujuan", "shirose-kulkas", "shirose-kerja"];
 const hari = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 const polos = (s) => s.replace(/\[[^\]]*\]/g, "");
 const acak = (a) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
@@ -42,28 +46,25 @@ export async function kirim(fb) {
 /* ---------- keadaan ---------- */
 export const baca = () => {
   let s = null; try { s = JSON.parse(localStorage.getItem(K)); } catch (e) {}
-  return { akrab: {}, hit: {}, awal: {}, bab: 0, kata: {}, log: {}, upah: 0, giliran: 0, ...s };
+  return { akrab: {}, hit: {}, awal: {}, misi: 0, mulai: 0, kata: {}, log: {}, upah: 0, giliran: 0, ...s };
 };
 const tulis = (s) => { try { localStorage.setItem(K, JSON.stringify(s)); } catch (e) {} return s; };
 
-/* ---------- bab cerita ---------- */
-export const BAB = [
-  ["Minggu pertama di Sendagi", "Semua masih asing. Kenalan dulu dengan orang sekitar.", [["sapa", 3, "Sapa 3 tetangga"], ["belanja", 1, "Belanja sendiri"], ["masak", 1, "Masak di kamar"], ["tidur", 1, "Tidur di kamarmu"]], 2000],
-  ["Hari pertama kerja", "Seragam baru, jantung deg-degan.", [["kerja", 1, "Selesaikan 1 shift di Shirose Mart"], ["telepon", 1, "Kabari keluarga lewat HP"]], 2000],
-  ["Gajian pertama", "Tiga shift lagi sampai slip gaji pertamamu.", [["gaji", 1, "Terima gaji pertama (3 shift)"], ["sapa", 3, "Sapa 3 tetangga"]], 3000],
-  ["Kiriman untuk rumah", "Ibu bilang tidak usah. Kamu tahu ibu butuh.", [["kirim", 1, "Kirim uang ke ibu"], ["telepon", 1, "Telepon keluarga"]], 3000],
-  ["Ujian", "Kata-kata yang kamu kumpulkan diuji di sini.", [["ujian", 1, "Lulus tes kecil di buku harian (4 dari 5)"], ["kerja", 2, "2 shift lagi"]], 5000],
-  ["Rumah kedua", "Dulu asing. Sekarang ada yang menunggumu lewat.", [["akrab", 1, "Jadi teman dekat seseorang"], ["telepon", 1, "Ceritakan semuanya ke ibu"]], 8000],
-];
-export const progres = (s) => (BAB[s.bab]?.[2] || []).map(([e, n, teks]) => ({ teks, n, ada: Math.min(n, e === "akrab" ? Object.values(s.akrab).filter(a => a.n >= 7).length : (s.hit[e] || 0) - (s.awal[e] || 0)) }));
-/** catat kejadian; kembalikan bab yang baru tamat (kalau ada) */
+/* ---------- misi bercerita (isinya: kerja-misi.js) ---------- */
+/** tugas misi yang sedang berjalan: dihitung sejak cerita pembukanya ditonton */
+export const progres = (s) => (MISI[s.misi]?.tugas || []).map(([e, n, teks, aksi]) => ({ teks, n, aksi, ada: !s.mulai ? 0 : Math.max(0, Math.min(n, e === "akrab" ? Object.values(s.akrab).filter(a => a.n >= 7).length : (s.hit[e] || 0) - (s.awal[e] || 0))) }));
+export const tuntas = (s) => !!MISI[s.misi] && !!s.mulai && progres(s).every(p => p.ada >= p.n);
+/** catat kejadian; kembalikan misi yang tugasnya baru saja lengkap (kalau ada) */
 export function catatKe(s, e, hariIni = hari()) {
+  const sudah = tuntas(s);
   s.hit[e] = (s.hit[e] || 0) + 1;
   if (s.log.hari !== hariIni) s.log = { hari: hariIni, ada: [], kata: [] };
   if (!s.log.ada.includes(e)) s.log.ada.push(e);
-  if (!BAB[s.bab] || progres(s).some(p => p.ada < p.n)) return null;
-  const tamat = BAB[s.bab]; s.bab++; s.awal = { ...s.hit }; return tamat;
+  return !sudah && tuntas(s) ? MISI[s.misi] : null;
 }
+export const mulaiMisi = (s) => { s.mulai = 1; s.awal = { ...s.hit }; return s; };
+/** cerita penutup sudah ditonton: misi berikutnya; kembalikan misi yang tamat */
+export const tamatMisi = (s) => { if (!tuntas(s)) return null; const m = MISI[s.misi]; s.misi++; s.mulai = 0; return m; };
 
 /* ---------- tetangga yang ingat ---------- */
 export const tingkat = (n) => n >= 7 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0;
@@ -77,17 +78,7 @@ const SAPA = [
 /* menyinggung apa yang dikerjakan pemain hari ini */
 const INGAT = { kerja: ["アルバイト、おつかれさま。", "Capek ya habis kerja."], masak: ["料理[りょうり]をしたんですか。いいですね。", "Tadi masak? Enak, ya."], belanja: ["買[か]い物[もの]しましたか。", "Habis belanja?"], telepon: ["ご家族[かぞく]は元気[げんき]ですか。", "Keluargamu sehat?"], gaji: ["給料日[きゅうりょうび]ですね。おめでとう！", "Hari gajian, ya. Selamat!"] };
 
-/* ---------- kerja shift di konbini ---------- */
-export const SHIFT = [
-  ["いらっしゃいませ、と言[い]ってください。お客[きゃく]さんが来[き]ました。", "Pembeli masuk.", "いらっしゃいませ。", ["さようなら。", "おやすみなさい。"]],
-  ["これ、温[あたた]めてください。", "Pembeli minta bentonya dihangatkan.", "はい、少々[しょうしょう]お待[ま]ちください。", ["いいえ、結構[けっこう]です。", "いただきます。"]],
-  ["袋[ふくろ]をください。", "Pembeli minta kantong.", "はい、三円[さんえん]です。", ["はい、三時[さんじ]です。", "袋[ふくろ]は食[た]べません。"]],
-  ["トイレはどこですか。", "Pembeli mencari toilet.", "あちらです。", ["これです。", "明日[あした]です。"]],
-  ["お会計[かいけい]は八百円[はっぴゃくえん]です。千円[せんえん]もらいました。", "Kembaliannya berapa?", "二百円[にひゃくえん]のお返[かえ]しです。", ["八百円[はっぴゃくえん]のお返[かえ]しです。", "千円[せんえん]のお返[かえ]しです。"]],
-  ["お箸[はし]はありますか。", "Pembeli minta sumpit.", "はい、おつけします。", ["はい、おいしいです。", "いいえ、寒[さむ]いです。"]],
-  ["帰[かえ]ります。ありがとう。", "Pembeli pamit.", "ありがとうございました。", ["はじめまして。", "お願[ねが]いします。"]],
-  ["この紙[かみ]をコピーしたいです。", "Pembeli mau fotokopi.", "コピー機[き]はあちらです。", ["紙[かみ]は食[た]べ物[もの]です。", "コピーはおいしいです。"]],
-];
+/* ---------- kerja shift di konbini (kalimatnya: kerja-shift.js) ---------- */
 export const GAJI = { kotor: 18000, sewa: 6000, listrik: 1500 }, PER_GAJI = 3, UPAH = 200;   // uang saku per jawaban benar; gaji besar cair tiap 3 shift
 
 /* ---------- HP: keluarga & teman ---------- */
@@ -112,7 +103,7 @@ const KEJADIAN = [
   ["おすそ分[わ]け", "作[つく]りすぎたので、どうぞ。", "Tetangga membagi masakan.", [["ありがとうございます。いただきます。", 0, "Hangat di perut, hangat di hati."], ["いいんですか。うれしいです。", 0, "「もちろん」 katanya. Kamu mulai merasa punya tempat di sini."]]],
 ];
 
-export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => false, tampil = () => {}, musim = () => "dingin" }) {
+export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => false, tampil = () => {}, musim = () => "dingin", kar = () => null }) {
   let kini = null, dengar = null, shift = null, soal = null;
   const dompet = (u) => DN.dompet ? DN.dompet(u) : 0;
   const kotak = (html, kelas = "") => { const el = root(); if (!el) return null; DN.tutupDlg(); W().dialog = "hati"; W().jalur = null; el.insertAdjacentHTML("beforeend", `<div class="dn-dlg dn-hati ${kelas}" id="dn-dlg" role="dialog">${html}</div>`); return document.getElementById("dn-dlg"); };
@@ -145,7 +136,7 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
   const tombol = (jp, klik, arti = "") => `<button class="btn" onclick="${klik}"><span lang="ja">${furi(jp)}</span>${arti ? `<small>${esc(arti)}</small>` : ""}</button>`;
   const catat = (e) => {
     const s = baca(), tamat = catatKe(s, e); tulis(s);
-    if (tamat) { dompet(tamat[3]); window.Musik?.sfx("benar"); (window.toast || (() => {}))(`📖 Bab "${tamat[0]}" tamat! +${yen(tamat[3])}. Buka 📱 HP untuk lanjutannya.`); }
+    if (tamat) { window.Musik?.sfx("benar"); (window.toast || (() => {}))(`📖 Tugas "${polos(tamat.judul)}" selesai! Buka 📱 HP untuk melihat akhir ceritanya.`); }
   };
   DN.catat = catat;
 
@@ -157,7 +148,8 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
     const s = baca(), a = s.akrab[id] || { n: 0 }, baru = a.hari !== hari();
     if (baru) { a.n++; a.hari = hari(); s.akrab[id] = a; tulis(s); catat("sapa"); }
     const t = tingkat(a.n), ingat = s.log.hari === hari() && [...s.log.ada].reverse().find(e => INGAT[e]);
-    const [jp, arti] = !baru && ingat ? INGAT[ingat] : SAPA[t][a.n % SAPA[t].length];
+    const kenang = !baru && !ingat && ingatMisi(id, s.misi);   // tetangga mengingat cerita yang sudah dilewati bersama
+    const [jp, arti] = !baru && ingat ? INGAT[ingat] : kenang || SAPA[t][a.n % SAPA[t].length];
     b.insertAdjacentHTML("afterbegin", `<p class="dn-akrab"><small>${"♥".repeat(t + 1)}${"♡".repeat(3 - t)} ${NAMA_TINGKAT[t]}</small><br><span lang="ja">${t ? esc(nama()) + (t === 3 ? "、" : "さん、") : ""}${furi(jp)}</span><small> ${esc(arti)}</small></p>`);
   };
   const kata = DN.kata;
@@ -174,14 +166,51 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
   /* ---------- HP ---------- */
   DN.hp = () => {
     if (document.querySelector(".dn-ponsel")) { DN.tutupDlg(); return; }
-    const s = baca(), bab = BAB[s.bab];
-    ponsel(`<div class="dn-widget">${bab ? `<b>Bab ${s.bab + 1}: ${esc(bab[0])}</b><p>${esc(bab[1])}</p><ul>${progres(s).map(p => `<li>${p.ada >= p.n ? "✅" : "⬜"} ${esc(p.teks)} <small>${p.ada}/${p.n}</small></li>`).join("")}</ul>` : `<b>Semua bab tamat 🎉</b><p>Sendagi sudah jadi rumahmu.</p>`}</div>
-      <div class="dn-apps">${app("toko", "Kerja", "kerja")}${app("telepon", "Telepon", "telepon")}${app("chat", "Chat", "chat")}${app("uang", "Kirim uang", "kirimUang")}${app("buku", "Harian", "harian")}${app("kue", "Ultah", "ultah")}</div>
+    const s = baca(), m = MISI[s.misi], beres = tuntas(s);
+    const isi = !m ? `<b>Semua misi tamat 🎉</b><p>Sendagi sudah jadi rumahmu.</p>` : `<b>Misi ${s.misi + 1}/${MISI.length}: ${furi(m.judul)}</b><p>${furi(m.ringkas)}</p>`
+      + (!s.mulai ? `<button type="button" class="btn dn-cerita" onclick="DN.cerita()">▶ Mulai cerita</button>`
+        : `<ul>${progres(s).map((p, i) => `<li>${p.ada >= p.n ? "✅" : "⬜"} ${esc(p.teks)} <small>${p.ada}/${p.n}</small>${p.ada < p.n && p.aksi ? ` <button type="button" class="btn ghost dn-pergi" onclick="DN.misiPergi(${i})">Pergi ›</button>` : ""}</li>`).join("")}</ul>`
+          + (beres ? `<button type="button" class="btn dn-cerita" onclick="DN.cerita()">🎬 Lihat akhir cerita (+${yen(m.hadiah)})</button>` : ""));
+    ponsel(`<div class="dn-widget">${isi}</div>
+      <div class="dn-apps">${app("toko", "Kerja", "lowongan")}${app("telepon", "Telepon", "telepon")}${app("chat", "Chat", "chat")}${app("uang", "Kirim uang", "kirimUang")}${app("buku", "Harian", "harian")}${app("kue", "Ultah", "ultah")}</div>
       <p class="dn-saldo">Dompet ${yen(dompet())}</p>
       <button type="button" class="btn ghost" style="width:100%;margin-top:8px;" onclick="DN.tutupDlg()">🏠 Home (Tutup HP)</button>`);
   };
 
-  /* ---------- kerja ---------- */
+  /* ---------- misi bercerita ---------- */
+  let diputar = false;
+  DN.cerita = async () => {
+    const s = baca(), m = MISI[s.misi], bagian = !s.mulai ? "buka" : tuntas(s) ? "tutup" : ""; if (!m || !bagian || diputar) return;
+    diputar = true; DN.tutupDlg();
+    try {
+      const M = await import("./kerja-misi.js?v=20270116b");
+      if (!await M.putarCerita({ misi: m, bagian, kar: kar(), nama: nama() })) return;
+      const baru = baca();
+      if (bagian === "buka") tulis(mulaiMisi(baru));
+      else if (tamatMisi(baru)) { tulis(baru); dompet(m.hadiah); window.Musik?.sfx("lulus"); (window.toast || (() => {}))(`📖 Misi "${polos(m.judul)}" tamat! +${yen(m.hadiah)}`); }
+      DN.hp();
+    } finally { diputar = false; }
+  };
+  /** tombol "Pergi" di daftar tugas: pindah ke tempatnya, atau buka aplikasi HP yang dimaksud */
+  DN.misiPergi = (i) => {
+    const aksi = progres(baca())[i]?.aksi; if (!aksi) return; const [jenis, tujuan] = aksi.split(":");
+    DN.tutupDlg();
+    if (jenis === "ke") DN.pergi(tujuan);
+    else if (jenis === "urusan") DN.urusan(tujuan);   // dialog saja: gedungnya bisa ada di kota yang belum terbuka
+    else if (jenis === "kerja") DN.lowongan();
+    else DN[jenis]?.();
+  };
+
+  /* ---------- kerja sambilan: 8 tempat, tiap tempat 3 hari (kerja-mesin.js) ---------- */
+  const hariKerja = (id) => { try { return JSON.parse(localStorage.getItem("shirose-kerja"))?.[id]?.hari || 0; } catch (e) { return 0; } };
+  DN.lowongan = () => ponsel(`<b lang="ja">${furi("アルバイト")}</b><p>Kerja sambilan di sekitar Sendagi. Tiap tempat 3 hari.</p><div class="dn-jwb">${LOWONGAN.map(l => { const n = hariKerja(l.id); return `<button class="btn" onclick="DN.lamar('${l.id}')">${l.ikon} ${esc(l.nama)}<small>${n >= 3 ? "🎓 tamat" : `hari ${n}/3`}${l.cewek ? " · karakter cewek" : ""}</small></button>`; }).join("")}<button class="btn ghost" onclick="DN.kerja()">🏪 Shift harian Shirose Mart</button></div>${balik}`);
+  DN.lamar = async (id) => {
+    const l = lowongan(id); if (!l) return; DN.tutupDlg();
+    if (W()?.scene !== l.scene) DN.pergi(l.scene);
+    let M, isi; try { [M, isi] = await Promise.all([import("./kerja-mesin.js?v=20270116b"), l.muat()]); } catch (e) { console.error("kerja", e); (window.toast || (() => {}))("Tempat kerja gagal dimuat. Cek koneksi internetmu, ya."); return; }
+    return M.bukaKerja(isi.default, { kar: kar(), nama: nama(), dompet, selesai: (job, hari, h) => { if (!h.baru) return; catat("kerja"); if (h.tamat) catat("gaji"); } });
+  };
+
   DN.kerja = () => {
     if (baca().shiftHari === hari()) { ponsel(`<div class="dn-widget"><b>Shift hari ini sudah selesai</b><p>Istirahat dulu. Besok datang lagi.</p></div>${balik}`); return; }
     DN.pergi("konbini"); shift = { q: acak(SHIFT).slice(0, 5), n: 0, benar: 0 }; setTimeout(() => DN.shiftSoal(), 400);
@@ -289,6 +318,8 @@ export function pasangHati(DN, { root, W, esc, nama, KATA, fb, halangan = () => 
       if (!el.dataset.hati) { el.dataset.hati = 1; new MutationObserver(() => mik(el)).observe(el, { childList: true, subtree: true }); }
       dengar?.abort(); if (id !== "konbini") shift = null;
       el.querySelector(".dn-hp")?.remove(); el.insertAdjacentHTML("beforeend", `<button type="button" class="dn-hp" onclick="DN.hp()">📱 HP</button>`);
+      el.querySelector(".dn-lowong")?.remove();
+      const l = LOWONGAN.find(x => x.scene === id); if (l) el.insertAdjacentHTML("beforeend", `<button type="button" class="dn-hp dn-lowong" onclick="DN.lamar('${l.id}')">💼 Kerja di sini</button>`);
       if (["kerajaan", "ueno", "shibuya", "asakusa", "sekolah"].includes(id)) setTimeout(() => sambut(id), 3500);
     },
     pakai(x) { fb = x; },

@@ -6,7 +6,7 @@ import { furi } from "./dunia-label.js?v=20270102c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { indeksArah } from "./arah.js?v=20261225b";
 
-import { SERU_PETA } from "./dunia-seru-peta.js?v=20270102c";
+import { SERU_PETA } from "./dunia-seru-peta.js?v=20270116b";
 import { adaCutscene, putarCutscene } from "./dunia-cutscene.js?v=20261229gb1";
 const K = (jp, r, a) => [jp, r, a];
 /* jenis aksi: ikon, tombol, judul (kata kerja Jepang), pose karakter, efek, kalimat, catatan, bunyi (sfx musik.js) */
@@ -399,7 +399,7 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
   const main3D = (s, me, pulang) => {
     if (!bisa3D() || !kar) return false; if (memuat3D) return true; memuat3D = true;
     const w = W(), J = JENIS[s.j], k = s.kal || J.kal, balik = zoom(me), id = w.scene, mulai = Date.now(), tj = s.tj || [s.x, s.y - 4], sudah = () => { memuat3D = false; balik(); };
-    Promise.all([import("./main-mesin.js?v=20270102c"), J.olah ? import("./main-olah.js?v=20270102c") : J.wahana === 4 ? import("./main-kerja.js?v=20270102c") : J.wahana === 3 ? import("./main-ramai.js?v=20270102c") : J.wahana === 2 ? import("./main-seru.js?v=20270102c") : J.wahana ? import("./main-wahana.js?v=20270102c") : import("./main-dekat.js?v=20270102c")]).then(async ([M, G]) => {
+    Promise.all([import("./main-mesin.js?v=20270116b"), J.olah ? import("./main-olah.js?v=20270116b") : J.wahana === 4 ? import("./main-kerja.js?v=20270116b") : J.wahana === 3 ? import("./main-ramai.js?v=20270116b") : J.wahana === 2 ? import("./main-seru.js?v=20270116b") : J.wahana ? import("./main-wahana.js?v=20270116b") : import("./main-dekat.js?v=20270116b")]).then(async ([M, G]) => {
       await new Promise(ok => setTimeout(ok, Math.max(0, 600 - (Date.now() - mulai)))); if (W() !== w || w.scene !== id) return sudah();
       const f = (G.OLAH || G.WAHANA || G.SERU || G.RAMAI || G.KERJA || G.DEKAT)[s.j], src = gambar(id);
       await M.buka3D({ ikon: J.ikon, judul: s.judul || J.judul, nama: s.j === "lampu" ? "Lampu" : s.t || J.tombol, kal: s.j === "lampu" ? null : k, catatan: s.tera && J.tera ? J.tera : J.catatan, kar: kar(), teman: teman?.(id) || [], hemat: root()?.dataset.grafik === "hemat", malam: J.wahana && !!malam?.(), rasio: J.wahana ? 1.6 : 2,
@@ -415,6 +415,13 @@ export function pasangAksi(DN, { root, W, SCENES, KATA, bebas, gambar, kar, tema
     const w = W(), me = document.getElementById("dn-me"); if (!w) return; DN.tutupDlg(); w.dialog = "aksi"; w.jalur = null; w.keys = {};
     const kota = { tempat: TOKYO.filter(([id]) => SCENES[id]).map(([id, x, y, jp, nama]) => ({ id, x, y, jp, nama })), pergi: (id) => setTimeout(() => DN.pergi(id), 0) };
     if (!main3D({ j: "pesawat", x: 50, y: 50, i: -1, kota }, me, () => { if (W() === w) w.dialog = null; })) { w.dialog = null; window.toast?.("Terbang butuh perangkat yang mendukung WebGL 2."); }
+  };
+
+  /** praktik pelatihan SSW (latih-ssw.js): game シゴト yang sama, di pulaunya, dengan alat hari itu; false = perangkat tidak bisa 3D */
+  DN.kerjaLatih = (barang, pulang) => {
+    const w = W(), me = document.getElementById("dn-me"); if (!w || !me) return false; DN.tutupDlg(); w.dialog = "aksi"; w.jalur = null; w.keys = {};
+    const ok = main3D({ j: "kerja", i: -1, x: w.pos.x, y: w.pos.y, barang }, me, (x) => { if (W() === w) w.dialog = null; pulang(x); });
+    if (!ok) w.dialog = null; return ok;
   };
 
   /* mulai aksi di tempat ke-n peta ini */

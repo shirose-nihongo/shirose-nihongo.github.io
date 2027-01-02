@@ -1,7 +1,7 @@
 /* MAIN · MAID — pelayanan maid café dari pintu sampai pamit: disambut, diantar ke meja, memesan, saus tomat, mantra, makan, foto bareng, membayar, berpamitan.
  * Pelayannya Hani (NPC hana) berseragam maid. Menu & harga: RAK.maid di dunia-belanja.js. Panggung: main-mesin.js. Suara: tools/karaoke/maid.py. */
-import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, kanvas, kotak, kumpul, pipa, polos, kana, tabung, ucapkan } from "./main-mesin.js?v=20270102c";
-import { RAK } from "./dunia-belanja.js?v=20270102c";
+import { THREE, V, acak, bidang, bola, bubut, bunyi, campur, cat, donat, furi, kanvas, kotak, kumpul, pipa, polos, kana, tabung, ucapkan } from "./main-mesin.js?v=20270116b";
+import { RAK } from "./dunia-belanja.js?v=20270116b";
 import { NPC, lawanNpc } from "./dunia-npc.js?v=20270102a";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 
@@ -22,14 +22,14 @@ export const daftarKalimat = () => ({ m: [...Object.values(M).filter(x => typeof
 
 /* ---------- makanan & minuman ---------- */
 const piring = () => bubut([[0, 0], [.4, 0], [.62, .06], [.6, .08], [.4, .03], [0, .03]], PUTIH());
-const HIDANG = [
+export const HIDANG = [
   () => { const N = 384, k = kanvas(N, N, (x) => { const g = x.createRadialGradient(170, 160, 20, 192, 192, 230); g.addColorStop(0, "#ffdf6b"); g.addColorStop(1, "#f0ae2a"); x.fillStyle = g; x.fillRect(0, 0, N, N); }), m = new THREE.Mesh(new THREE.SphereGeometry(.42, 48, 32), new THREE.MeshPhysicalMaterial({ map: k.tex, roughness: .4, clearcoat: .3 })), uv = m.geometry.attributes.uv, p = m.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / .84 + .5, .5 - p.getZ(i) / .84); m.scale.set(1.2, .42, .85); m.position.y = .16; m.castShadow = true; const isi = kumpul(m); return { g: kumpul(piring(), isi, bola(.06, MERAH(), -.46, .1, .26), bola(.06, MERAH(), .46, .1, .26), bola(.09, cat("#63a644", .7), .5, .08, .14, [1, .6, 1])), isi, saus: k }; },
   () => { const isi = kumpul(tabung(.2, .12, .26, cat("#ffd9e6", .5), 0, .5, 0), tabung(.21, .2, .1, cat("#8a4b2a", .8), 0, .66, 0), bola(.17, cat("#fff6e6", .6), -.06, .8, 0), bola(.15, cat("#ffb6cc", .6), .1, .82, .03), bola(.05, MERAH(), .02, .98, .05), kotak(.05, .34, .09, cat("#e0a255", .7), .16, .95, -.06, 0, 0, -.3)); return { g: kumpul(bubut([[0, 0], [.2, 0], [.2, .03], [.04, .06], [.04, .3], [.14, .36], [.25, .74], [.235, .74], [.12, .38], [0, .36]], GELAS()), isi), isi }; },
   () => { const nasi = cat("#fdfaf0", .8), h = cat("#2a1a14", .5), isi = kumpul(tabung(.44, .4, .05, cat("#8a4a1c", .25, { clearcoat: .6 }), 0, .07, 0), bola(.2, nasi, 0, .16, 0, [1, .7, 1]), bola(.075, nasi, -.15, .22, -.12), bola(.075, nasi, .15, .22, -.12), bola(.02, h, -.06, .27, .11), bola(.02, h, .06, .27, .11), bola(.028, h, 0, .23, .17), bola(.05, cat("#f08a3a", .6), .3, .11, .12), bola(.05, cat("#63a644", .6), -.3, .11, .1)); return { g: kumpul(piring(), isi), isi }; },
   () => gelas("#ffb3cb", "#ffe6ee", 0), () => gelas("#52d669", "#fffaf0", 1),
   () => { const s = new THREE.Shape(); s.moveTo(0, -.26); s.bezierCurveTo(-.5, .06, -.26, .38, 0, .18); s.bezierCurveTo(.26, .38, .5, .06, 0, -.26); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .16, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 4, curveSegments: 20 }), cat("#ff8fb0", .45, { clearcoat: .4 })); m.rotation.x = Math.PI / 2; m.position.y = .24; m.castShadow = true; const isi = kumpul(m, bola(.06, MERAH(), 0, .32, -.04), bola(.05, PUTIH(), -.14, .3, -.1), bola(.05, PUTIH(), .14, .3, -.1)); return { g: kumpul(piring(), isi), isi }; },
 ];
-function gelas(w, atas, soda) { const isi = kumpul(tabung(.15, .11, .5, cat(w, .2, { transparent: true, opacity: .92 }), 0, .31, 0), soda ? bola(.13, cat(atas, .6), 0, .6, 0) : tabung(.15, .15, .05, cat(atas, .6), 0, .57, 0), ...(soda ? [bola(.045, MERAH(), .05, .74, .03)] : [])); return { g: kumpul(isi, bubut([[0, 0], [.13, 0], [.18, .68], [.165, .68], [.12, .04], [0, .04]], GELAS()), pipa([[.04, .2, 0], [.08, .6, 0], [.16, .9, 0]], .016, cat("#ff5f8f", .4))), isi }; }
+export function gelas(w, atas, soda) { const isi = kumpul(tabung(.15, .11, .5, cat(w, .2, { transparent: true, opacity: .92 }), 0, .31, 0), soda ? bola(.13, cat(atas, .6), 0, .6, 0) : tabung(.15, .15, .05, cat(atas, .6), 0, .57, 0), ...(soda ? [bola(.045, MERAH(), .05, .74, .03)] : [])); return { g: kumpul(isi, bubut([[0, 0], [.13, 0], [.18, .68], [.165, .68], [.12, .04], [0, .04]], GELAS()), pipa([[.04, .2, 0], [.08, .6, 0], [.16, .9, 0]], .016, cat("#ff5f8f", .4))), isi }; }
 
 export async function layanan(S) {
   const cewek = S.info.kar?.body === "female", sapa = TUAN[+cewek], AK = cewek ? "w" : "c", isiMenu = RAK.maid.isi; let salah = 0;

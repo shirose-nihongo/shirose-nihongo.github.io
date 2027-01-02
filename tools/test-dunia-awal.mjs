@@ -8,10 +8,11 @@ for (const [nama, viewport] of [["hp", { width: 390, height: 844 }], ["laptop", 
   const pg = await br.newPage({ viewport }), cek = (y, n) => ok(y, nama + ": " + n), foto = (n) => G && pg.screenshot({ path: `${G}/${nama}-${n}.png` });
   pg.on("pageerror", e => cek(false, e.message)); pg.setDefaultTimeout(60000); await pg.goto(B + "bio.html");
   await pg.evaluate(async ([B, css]) => {
-    localStorage.clear(); localStorage.setItem("shirose-tokyo-main", "0"); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};   // peta biasa; permainannya diuji test-dunia-tokyo.mjs
+    localStorage.clear(); localStorage.setItem("shirose-tokyo-main", "0"); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); const s = document.createElement("style"); s.textContent = css; document.head.append(s); window.route = () => {};   // peta biasa; permainannya diuji test-dunia-tokyo.mjs
     const m = await import(B + "js/dunia.js"); document.body.innerHTML = await m.renderDunia(); DN.mulai();
   }, [B, css]);
-  await pg.waitForSelector("#dn-awal [data-k]"); await pg.waitForSelector(".dn-muat", { state: "detached" }); await pg.waitForSelector("#dn-awal .dna-pin"); await pg.waitForTimeout(4000); await foto("1pilih");
+  await pg.waitForSelector('#dn-awal [data-a="ganti"]'); cek(await pg.locator("#dn-awal [data-k]").count() === 0, "tidak ada pertanyaan di awal");
+  await pg.click('#dn-awal [data-a="ganti"]'); await pg.waitForSelector("#dn-awal [data-k]"); await pg.waitForSelector(".dn-muat", { state: "detached" }); await pg.waitForSelector("#dn-awal .dna-pin"); await pg.waitForTimeout(4000); await foto("1pilih");
   cek(await pg.locator("#dn-awal [data-k]").count() === 4, "empat pilihan tujuan, peta di belakangnya");
   await pg.click('#dn-awal [data-k="kerja"]'); await pg.waitForTimeout(3000); await foto("2saran");
   cek(await pg.evaluate(() => localStorage.getItem("shirose-dunia-tujuan")) === "kerja", "tujuan disimpan");

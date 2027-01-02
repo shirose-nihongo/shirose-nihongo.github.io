@@ -14,7 +14,7 @@ await pg.evaluate(async ([css, links, B]) => {
   links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
   window.route = (r) => { window.__rute = r; };
   window.__m = await import(B + "js/dunia.js");
-  document.body.innerHTML = await window.__m.renderDunia(); DN.mulai(); DN.tutupAwal();
+  document.body.innerHTML = await window.__m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai(); DN.tutupAwal();
 }, [css, fs.readdirSync("css").filter(f => f.endsWith(".css")), B]);
 const rute = await pg.evaluate(() => { const isi = (t) => [t.route, ...(t.menu || []).flatMap(isi)]; return Object.values(window.__m.SCENES).flatMap(s => s.titik.flatMap(isi)).filter(r => r && !r.startsWith("ssw-peta/")).map(r => r.split("/")[0]); });
 const asing = rute.filter(r => !new RegExp(`(["'\`]${r}["'\`]|[\\s{,]${r}\\s*[:(,])`).test(html));

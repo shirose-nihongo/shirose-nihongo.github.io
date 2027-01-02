@@ -19,7 +19,7 @@ await Promise.all(Object.entries(LAYAR).filter(([n]) => !process.env.LAYAR || pr
     links.forEach(f => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "css/" + f; document.head.append(l); });
     localStorage.setItem("shirose-dunia-grafik", "sedang"); window.route = () => {}; window.speakJP = (t) => { window.__suara = t; };
     window.__m = await import(B + "js/dunia.js"); window.__k = await import(B + "js/" + V);
-    window.__duniaScene = "kamar"; document.body.innerHTML = await window.__m.renderDunia(); DN.mulai();
+    window.__duniaScene = "kamar"; document.body.innerHTML = await window.__m.renderDunia(); localStorage.setItem("shirose-dunia-cerita", '{"a":13,"s":1,"l":[]}'); DN.mulai();
   }, [css, links, B, V]);
   await pg.waitForFunction(() => document.querySelector(".dn-judul-off") && !document.querySelector(".dn-muat"), null, { timeout: 40000 });
   await pg.waitForTimeout(900);

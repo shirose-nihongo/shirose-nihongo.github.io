@@ -1,0 +1,2875 @@
+{
+ "slug": "livestock",
+ "nama": "Peternakan",
+ "hari": [
+  {
+   "n": 1,
+   "judul": "Kenalan dengan peternakan sapi perah",
+   "sumber": "bab1.json §1 \"Peternakan Sapi Perah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "おはようございます。牧場主[ぼくじょうぬし]の渡辺[わたなべ]です。今日[きょう]は牛舎[ぎゅうしゃ]を案内[あんない]します。",
+     "id": "Selamat pagi, saya Watanabe, pemilik peternakan. Hari ini saya ajak keliling kandang sapi perah."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🐄",
+       "乳用牛[にゅうようぎゅう]",
+       "sapi perah",
+       "Dipelihara untuk diambil susunya."
+      ],
+      [
+       "🐮",
+       "ホルスタイン種[しゅ]",
+       "sapi Holstein",
+       "Ras dari Belanda, terbanyak di Jepang."
+      ],
+      [
+       "🤱",
+       "経産牛[けいさんぎゅう]",
+       "sapi yang sudah pernah melahirkan",
+       "Rata-rata susunya lebih dari 8.000 kg per tahun."
+      ],
+      [
+       "1️⃣",
+       "初産牛[しょさんぎゅう]",
+       "sapi yang baru pertama melahirkan",
+       "Disebut shosangyu."
+      ],
+      [
+       "🍼",
+       "子牛[こうし]",
+       "pedet",
+       "Sampai sekitar umur 6 bulan."
+      ],
+      [
+       "🌱",
+       "育成牛[いくせいぎゅう]",
+       "sapi pembibitan",
+       "Sesudah pedet sampai sekitar 2 tahun."
+      ],
+      [
+       "🏭",
+       "メガファーム",
+       "peternakan sangat besar",
+       "Jumlah sapinya sangat banyak."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "日本[にほん]の乳用牛[にゅうようぎゅう]は、ほとんどがホルスタイン種[しゅ]です。",
+       "Sapi perah Jepang kebanyakan Holstein."
+      ],
+      [
+       "次[つぎ]のお産[さん]の2～3か月[げつ]前[まえ]に、搾乳[さくにゅう]をやめます。",
+       "2~3 bulan sebelum melahirkan lagi, pemerahan dihentikan."
+      ],
+      [
+       "ホルスタイン種[しゅ]は暑[あつ]さに弱[よわ]い牛[うし]です。",
+       "Holstein tidak tahan panas."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Siklus hidup sapi perah",
+     "langkah": [
+      [
+       "子牛[こうし]が生[う]まれます。",
+       "Pedet lahir"
+      ],
+      [
+       "育成牛[いくせいぎゅう]に育[そだ]てます。",
+       "Dibesarkan jadi sapi pembibitan"
+      ],
+      [
+       "人工授精[じんこうじゅせい]をします。",
+       "Inseminasi buatan"
+      ],
+      [
+       "お産[さん]をして、搾乳[さくにゅう]を始[はじ]めます。",
+       "Melahirkan, lalu diperah"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: ras apa yang terbanyak?",
+     "pilihan": [
+      "ホルスタイン種[しゅ]",
+      "ジャージー種[しゅ]",
+      "黒毛和種[くろげわしゅ]"
+     ],
+     "benar": 0,
+     "jelas": "Holstein, asal Belanda.",
+     "jp": "日本[にほん]で一番[いちばん]多[おお]い乳用牛[にゅうようぎゅう]は何[なん]ですか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Berapa lama masa bunting sapi perah?",
+     "pilihan": [
+      "Sekitar 114 hari",
+      "Sekitar 21 hari",
+      "Sekitar 280 hari"
+     ],
+     "benar": 2,
+     "jelas": "280 hari, kira-kira 9 bulan lebih."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suhu yang nyaman untuk Holstein?",
+     "pilihan": [
+      "28~32°C",
+      "13~18°C",
+      "35°C ke atas"
+     ],
+     "benar": 1,
+     "jelas": "Di sekitar 30°C makan dan susunya turun."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "牛[うし]を見[み]て少[すこ]し緊張[きんちょう]していましたね。大丈夫[だいじょうぶ]です。明日[あした]は肉[にく]の牛[うし]です。",
+     "id": "Tadi agak tegang lihat sapi ya. Tidak apa. Besok sapi pedaging."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "judul": "Sapi pedaging",
+   "sumber": "bab1.json §2 \"Produksi Daging Sapi (Sapi Pedaging)\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "おはようございます。昨日[きのう]は乳[ちち]の牛[うし]でした。今日[きょう]は肉用牛[にくようぎゅう]を勉強[べんきょう]します。",
+     "id": "Selamat pagi. Kemarin sapi perah, hari ini sapi pedaging."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🐂",
+       "和牛[わぎゅう]",
+       "wagyu, sapi hitam Jepang",
+       "Dikirim sekitar umur 30 bulan."
+      ],
+      [
+       "🔪",
+       "去勢牛[きょせいぎゅう]",
+       "sapi kastrasi",
+       "Holstein jantan kastrasi, dikirim umur 19~20 bulan."
+      ],
+      [
+       "🔀",
+       "交雑種[こうざつしゅ]",
+       "sapi blasteran (F1)",
+       "Wagyu x Holstein, dikirim sekitar 25 bulan."
+      ],
+      [
+       "👶",
+       "繁殖経営[はんしょくけいえい]",
+       "usaha pembiakan",
+       "Memelihara induk dan menjual pedet."
+      ],
+      [
+       "🌾",
+       "肥育経営[ひいくけいえい]",
+       "usaha penggemukan",
+       "Membeli bakalan lalu digemukkan."
+      ],
+      [
+       "🔁",
+       "一貫経営[いっかんけいえい]",
+       "usaha terpadu",
+       "Pembiakan sampai penggemukan di satu tempat."
+      ],
+      [
+       "🥛",
+       "代用乳[だいようにゅう]",
+       "susu pengganti",
+       "Diberikan sesudah susu induk."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "繁殖[はんしょく]では、1年[ねん]に1頭[とう]の子牛[こうし]を目標[もくひょう]にします。",
+       "Targetnya satu pedet per tahun."
+      ],
+      [
+       "子牛[こうし]は肺炎[はいえん]や下痢[げり]になりやすいです。よく観察[かんさつ]します。",
+       "Pedet mudah kena radang paru atau diare. Amati baik-baik."
+      ],
+      [
+       "病気[びょうき]のウイルスを牧場[ぼくじょう]に入[い]れないようにします。",
+       "Jangan sampai virus masuk ke peternakan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan pakan pedet",
+     "langkah": [
+      [
+       "母牛[ははうし]の乳[ちち]を飲[の]みます。",
+       "Susu induk"
+      ],
+      [
+       "代用乳[だいようにゅう]を飲[の]みます。",
+       "Susu pengganti"
+      ],
+      [
+       "スターターを食[た]べます。",
+       "Pakan padat awal"
+      ],
+      [
+       "乾草[かんそう]と配合飼料[はいごうしりょう]を食[た]べます。",
+       "Rumput kering dan pakan campuran"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: apa nama sapi Wagyu x Holstein?",
+     "pilihan": [
+      "交雑種[こうざつしゅ]",
+      "去勢牛[きょせいぎゅう]",
+      "経産牛[けいさんぎゅう]"
+     ],
+     "benar": 0,
+     "jelas": "Blasteran, disebut F1.",
+     "jp": "和牛[わぎゅう]とホルスタインの子[こ]は何[なん]と言[い]いますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sapi mana yang paling lama digemukkan sebelum dikirim?",
+     "pilihan": [
+      "Holstein kastrasi",
+      "F1",
+      "Wagyu (sekitar 30 bulan)"
+     ],
+     "benar": 2,
+     "jelas": "Wagyu paling lama."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Berat pedet blasteran saat lahir dibanding pedet sapi perah?",
+     "pilihan": [
+      "Lebih besar, sekitar 70 kg",
+      "Lebih kecil, sekitar 30 kg",
+      "Sama, sekitar 45 kg"
+     ],
+     "benar": 1,
+     "jelas": "Lebih kecil sehingga induk baru tidak sulit melahirkan."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "今日[きょう]はメモをよく取[と]っていましたね。明日[あした]は豚[ぶた]です。",
+     "id": "Hari ini catatanmu banyak, bagus. Besok babi."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "judul": "Babi",
+   "sumber": "bab1.json §3 \"Peternakan Babi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は豚[ぶた]です。豚舎[とんしゃ]の前[まえ]で長靴[ながぐつ]を替[か]えてください。",
+     "id": "Hari ini babi. Ganti sepatu bot di depan kandang babi."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🐖",
+       "肉豚[にくぶた]",
+       "babi pedaging",
+       "Dikirim umur sekitar 6 bulan, 115 kg."
+      ],
+      [
+       "🐷",
+       "繁殖母豚[はんしょくぼとん]",
+       "induk babi",
+       "Masa bunting 114 hari."
+      ],
+      [
+       "🐗",
+       "種雄豚[たねおすぶた]",
+       "babi pejantan",
+       "Untuk mengawini induk."
+      ],
+      [
+       "🔀",
+       "三元交雑[さんげんこうざつ]",
+       "kawin tiga silangan",
+       "Landrace, Large Yorkshire, lalu Duroc."
+      ],
+      [
+       "♾️",
+       "不断給餌[ふだんきゅうじ]",
+       "pakan tanpa henti",
+       "Umumnya untuk babi pedaging."
+      ],
+      [
+       "⚖️",
+       "制限給餌[せいげんきゅうじ]",
+       "pakan dibatasi",
+       "Umumnya untuk induk babi."
+      ],
+      [
+       "🧼",
+       "SPF豚[ぶた]",
+       "babi bebas patogen tertentu",
+       "Dipelihara dengan sanitasi lebih ketat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "人[ひと]や飼料[しりょう]が移動[いどう]する時[とき]は、防疫[ぼうえき]を守[まも]ります。",
+       "Saat orang atau pakan berpindah, patuhi pencegahan penyakit."
+      ],
+      [
+       "生[う]まれて1週間[しゅうかん]の子豚[こぶた]は、30度[ど]以上[いじょう]にします。",
+       "Anak babi umur seminggu dijaga di atas 30°C."
+      ],
+      [
+       "暑[あつ]い時[とき]は、送風機[そうふうき]で湿気[しっけ]を出[だ]します。",
+       "Saat panas, buang kelembapan dengan kipas."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Jalur babi pedaging",
+     "langkah": [
+      [
+       "母豚[ぼとん]が子豚[こぶた]を産[う]みます。",
+       "Induk melahirkan"
+      ],
+      [
+       "子豚[こぶた]を離乳[りにゅう]します。",
+       "Anak disapih"
+      ],
+      [
+       "30キロから肥育[ひいく]します。",
+       "Digemukkan mulai 30 kg"
+      ],
+      [
+       "約[やく]115キロで出荷[しゅっか]します。",
+       "Dikirim sekitar 115 kg"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: berapa hari induk babi bunting?",
+     "pilihan": [
+      "280日[にち]です。",
+      "114日[にち]です。",
+      "21日[にち]です。"
+     ],
+     "benar": 1,
+     "jelas": "114 hari. 21 hari itu siklus birahi.",
+     "jp": "母豚[ぼとん]の妊娠[にんしん]期間[きかん]はどのくらいですか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Babi pedaging kebanyakan hasil silangan apa?",
+     "pilihan": [
+      "Tiga silangan (LWD)",
+      "Satu ras murni saja",
+      "Silangan dengan babi hutan"
+     ],
+     "benar": 0,
+     "jelas": "Landrace x Large Yorkshire, lalu Duroc."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa babi susah mengeluarkan panas badan?",
+     "pilihan": [
+      "Kulitnya terlalu tipis",
+      "Terlalu banyak minum",
+      "Kelenjar keringatnya kurang berfungsi"
+     ],
+     "benar": 2,
+     "jelas": "Karena itu kandang perlu kipas."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "豚[ぶた]は音[おと]に敏感[びんかん]です。静[しず]かに歩[ある]けましたね。明日[あした]は鶏[にわとり]です。",
+     "id": "Babi peka suara. Kamu sudah bisa berjalan tenang. Besok ayam."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "judul": "Ayam",
+   "sumber": "bab1.json §4 \"Peternakan Ayam\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は鶏舎[けいしゃ]です。卵[たまご]の鶏[にわとり]と肉[にく]の鶏[にわとり]を比[くら]べます。",
+     "id": "Hari ini kandang ayam. Kita bandingkan ayam petelur dan pedaging."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🥚",
+       "採卵鶏[さいらんけい]",
+       "ayam petelur",
+       "Mulai bertelur sekitar umur 150 hari."
+      ],
+      [
+       "🐔",
+       "ブロイラー",
+       "ayam pedaging cepat tumbuh",
+       "Lebih dari 85% ayam pedaging."
+      ],
+      [
+       "🐓",
+       "地鶏[じどり]",
+       "ayam jidori",
+       "Dipelihara lebih dari 80 hari, mutu tinggi."
+      ],
+      [
+       "🐣",
+       "ふ化[か]",
+       "penetasan",
+       "Telur subur menetas pada hari ke-21."
+      ],
+      [
+       "💉",
+       "ワクチン",
+       "vaksin",
+       "Disuntikkan sesuai program."
+      ],
+      [
+       "🕸️",
+       "防鳥[ぼうちょう]ネット",
+       "jaring penahan burung",
+       "Mencegah burung liar masuk."
+      ],
+      [
+       "🦠",
+       "鳥[とり]インフルエンザ",
+       "flu burung",
+       "Penyakit menular berbahaya."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "病原体[びょうげんたい]を飼育[しいく]の場所[ばしょ]に入[い]れないようにします。",
+       "Jangan sampai patogen masuk ke area pemeliharaan."
+      ],
+      [
+       "鶏[にわとり]に異常[いじょう]があれば、すぐ報告[ほうこく]します。",
+       "Kalau ada yang tidak normal pada ayam, segera lapor."
+      ],
+      [
+       "鶏舎[けいしゃ]の近[ちか]くで野鳥[やちょう]の死体[したい]を見[み]たら、管理者[かんりしゃ]に知[し]らせます。",
+       "Lihat bangkai burung liar dekat kandang, beri tahu pengelola."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cegah patogen",
+     "langkah": [
+      [
+       "鶏舎[けいしゃ]のふんを取[と]り除[のぞ]きます。",
+       "Buang kotoran"
+      ],
+      [
+       "掃除[そうじ]して、洗[あら]います。",
+       "Bersihkan dan cuci"
+      ],
+      [
+       "消毒[しょうどく]します。",
+       "Disinfeksi"
+      ],
+      [
+       "ワクチンの予定[よてい]を確認[かくにん]します。",
+       "Cek jadwal vaksin"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: berapa hari telur menetas?",
+     "pilihan": [
+      "114日[にち]です。",
+      "21日[にち]です。",
+      "7日[にち]です。"
+     ],
+     "benar": 1,
+     "jelas": "21 hari.",
+     "jp": "卵[たまご]は何日[なんにち]でふ化[か]しますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ras yang terkenal bertelur putih?",
+     "pilihan": [
+      "White Leghorn",
+      "Rhode Island Red",
+      "White Cornish"
+     ],
+     "benar": 0,
+     "jelas": "Rhode Island Red bertelur coklat."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kamu melihat burung liar mati di samping kandang. Apa yang dilakukan?",
+     "pilihan": [
+      "Kubur sendiri diam-diam",
+      "Biarkan saja",
+      "Beri tahu pengelola"
+     ],
+     "benar": 2,
+     "jelas": "Bisa terkait flu burung."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "報告[ほうこく]の大切[たいせつ]さが分[わ]かりましたね。明日[あした]は馬[うま]と蜂[はち]です。",
+     "id": "Sudah paham pentingnya lapor ya. Besok kuda dan lebah."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "judul": "Kuda dan lebah",
+   "sumber": "bab1.json §5 \"Kuda Tipe Ringan dan Peternakan Lebah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は少[すこ]し違[ちが]います。馬[うま]とミツバチの話[はなし]です。",
+     "id": "Hari ini agak beda: kuda dan lebah madu."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🐎",
+       "サラブレッド",
+       "kuda Thoroughbred",
+       "Kebanyakan jadi kuda pacu."
+      ],
+      [
+       "📜",
+       "血統登録[けっとうとうろく]",
+       "pendaftaran silsilah",
+       "Tanpa ini tidak bisa jadi kuda pacu."
+      ],
+      [
+       "🏡",
+       "生産牧場[せいさんぼくじょう]",
+       "peternakan produksi",
+       "Memelihara induk, menjual anak kuda."
+      ],
+      [
+       "🏇",
+       "育成牧場[いくせいぼくじょう]",
+       "peternakan pembesaran",
+       "Melatih kuda muda."
+      ],
+      [
+       "🐝",
+       "働[はたら]き蜂[ばち]",
+       "lebah pekerja",
+       "Betina: bersih sarang, asuh larva, cari makan."
+      ],
+      [
+       "👑",
+       "女王蜂[じょおうばち]",
+       "lebah ratu",
+       "Biasanya satu per koloni, hanya bertelur."
+      ],
+      [
+       "🍯",
+       "分蜂[ぶんぽう]",
+       "koloni berpisah",
+       "Ratu lama pergi membawa separuh pekerja."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "人工授精[じんこうじゅせい]で生[う]まれた馬[うま]は、競馬[けいば]に使[つか]えません。",
+       "Kuda hasil inseminasi buatan tidak boleh dipacu."
+      ],
+      [
+       "冬[ふゆ]の前[まえ]に、十分[じゅうぶん]な蜜[みつ]を集[あつ]めなければなりません。",
+       "Sebelum musim dingin lebah harus punya cukup madu."
+      ],
+      [
+       "女王蜂[じょおうばち]は1つの群[む]れに普通[ふつう]1匹[ぴき]です。",
+       "Dalam satu koloni biasanya satu ratu."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Tahapan anak kuda",
+     "langkah": [
+      [
+       "春[はる]に子馬[こうま]が生[う]まれます。",
+       "Lahir di musim semi"
+      ],
+      [
+       "秋[あき]に離乳[りにゅう]します。",
+       "Disapih musim gugur"
+      ],
+      [
+       "1歳[さい]の秋[あき]に馴致[じゅんち]を始[はじ]めます。",
+       "Umur 1 tahun mulai dibiasakan ditunggangi"
+      ],
+      [
+       "走[はし]るトレーニングをします。",
+       "Latihan lari"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: siapa yang bertelur?",
+     "pilihan": [
+      "働[はたら]き蜂[ばち]です。",
+      "女王蜂[じょおうばち]です。",
+      "雄蜂[おすばち]です。"
+     ],
+     "benar": 1,
+     "jelas": "Ratu.",
+     "jp": "ミツバチの群[む]れで、卵[たまご]を産[う]むのはだれですか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Masa bunting kuda Thoroughbred?",
+     "pilihan": [
+      "Sekitar 11 bulan",
+      "Sekitar 114 hari",
+      "Sekitar 21 hari"
+     ],
+     "benar": 0,
+     "jelas": "Sekitar 11 bulan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Royal jelly saja diberikan kepada larva yang akan menjadi...",
+     "pilihan": [
+      "Lebah pekerja",
+      "Lebah jantan",
+      "Lebah ratu"
+     ],
+     "benar": 2,
+     "jelas": "Larva pekerja juga mendapat serbuk sari dan madu."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "五日間[いつかかん]で家畜[かちく]の種類[しゅるい]を覚[おぼ]えましたね。明日[あした]から大事[だいじ]な衛生[えいせい]です。",
+     "id": "Lima hari sudah kenal jenis ternak. Besok hal penting: sanitasi."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "judul": "Sanitasi dan keselamatan lahan",
+   "sumber": "bab3.json §1 \"Pengelolaan Sanitasi dan Keselamatan Lahan Ternak\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は衛生[えいせい]と安全[あんぜん]です。これを守[まも]れない人[ひと]は、牛舎[ぎゅうしゃ]に入[はい]れません。",
+     "id": "Hari ini sanitasi dan keselamatan. Yang tidak patuh tidak boleh masuk kandang."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🚧",
+       "衛生管理区域[えいせいかんりくいき]",
+       "area pengelolaan sanitasi",
+       "Keluar masuk orang dan mobil diatur ketat."
+      ],
+      [
+       "👢",
+       "長靴[ながぐつ]",
+       "sepatu bot",
+       "Didisinfeksi saat masuk dan keluar kandang."
+      ],
+      [
+       "🛁",
+       "踏込[ふみこみ]消毒槽[しょうどくそう]",
+       "bak disinfeksi pijakan",
+       "Rendam sepatu bot 15~30 detik."
+      ],
+      [
+       "🧴",
+       "消毒液[しょうどくえき]",
+       "cairan disinfektan",
+       "Disiapkan saat akan dipakai."
+      ],
+      [
+       "⬜",
+       "消石灰[しょうせっかい]",
+       "kapur (kalsium hidroksida)",
+       "Ditebar di pintu masuk setiap hari."
+      ],
+      [
+       "🧤",
+       "ゴム手袋[てぶくろ]",
+       "sarung tangan karet",
+       "Dipakai saat menangani disinfektan."
+      ],
+      [
+       "🥾",
+       "ブーツカバー",
+       "penutup sepatu plastik",
+       "Dipakai pengunjung sebelum masuk kandang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "消毒液[しょうどくえき]は、他[ほか]の薬[くすり]と混[ま]ぜないでください。",
+       "Jangan campur disinfektan dengan bahan lain."
+      ],
+      [
+       "体[からだ]に消毒液[しょうどくえき]がついたら、すぐ水[みず]で洗[あら]います。",
+       "Kalau kena badan, segera cuci dengan air."
+      ],
+      [
+       "燃料[ねんりょう]の近[ちか]くで、たばこやライターを使[つか]ってはいけません。",
+       "Dekat bahan bakar dilarang rokok dan pemantik."
+      ],
+      [
+       "掃除[そうじ]の時[とき]、コンセントを濡[ぬ]らさないでください。",
+       "Saat bersih-bersih, jangan basahi colokan listrik."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Ganti baju masuk kandang",
+     "langkah": [
+      [
+       "きれいな作業服[さぎょうふく]を着[き]ます。",
+       "Pakai baju kerja bersih"
+      ],
+      [
+       "ゴム手袋[てぶくろ]をして、袖[そで]を上[うえ]にかぶせます。",
+       "Sarung tangan, lengan baju menutupinya"
+      ],
+      [
+       "長靴[ながぐつ]を履[は]いて、ズボンを外[そと]に出[だ]します。",
+       "Bot dipakai, celana menutupinya"
+      ],
+      [
+       "踏込[ふみこみ]消毒槽[しょうどくそう]を通[とお]ります。",
+       "Lewati bak disinfeksi"
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Rendam sepatu bot",
+     "ikon": "👢",
+     "jp": "長靴[ながぐつ]を消毒液[しょうどくえき]につけます。",
+     "kali": 3
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san memerintah. Apa yang kamu lakukan?",
+     "pilihan": [
+      "Cuci ember pakan",
+      "Ganti air minum sapi",
+      "Disinfeksi sepatu bot"
+     ],
+     "benar": 2,
+     "jelas": "Sebelum masuk kandang: sepatu bot.",
+     "jp": "牛舎[ぎゅうしゃ]に入[はい]る前[まえ]に、長靴[ながぐつ]を消毒[しょうどく]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Seberapa sering cairan di bak pijakan diganti?",
+     "pilihan": [
+      "Sebulan sekali",
+      "Setiap hari, dan saat sangat kotor",
+      "Kalau sudah habis saja"
+     ],
+     "benar": 1,
+     "jelas": "Daya disinfeksi turun seiring waktu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ada tamu mau masuk kandang sendiri. Apa tindakanmu?",
+     "pilihan": [
+      "Beri tahu pemilik peternakan",
+      "Biarkan masuk",
+      "Pinjamkan sepatu botmu"
+     ],
+     "benar": 0,
+     "jelas": "Pengunjung tidak boleh masuk seenaknya."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "消毒[しょうどく]を急[いそ]がずにできました。その調子[ちょうし]です。明日[あした]は牛[うし]の餌[えさ]です。",
+     "id": "Disinfeksimu tidak terburu-buru. Pertahankan. Besok pakan sapi."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "judul": "Sapi perah: ternak dan pakan",
+   "sumber": "bab2.json §1 \"Sapi Perah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "昨日[きのう]の消毒[しょうどく]、今朝[けさ]も忘[わす]れませんでしたね。今日[きょう]は餌[えさ]の勉強[べんきょう]です。",
+     "id": "Disinfeksi kemarin tidak kamu lupakan tadi pagi. Hari ini pakan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌿",
+       "粗飼料[そしりょう]",
+       "pakan kasar",
+       "Rumput kering, silase, jerami."
+      ],
+      [
+       "🌽",
+       "濃厚飼料[のうこうしりょう]",
+       "pakan konsentrat",
+       "Pakan campuran, jagung, ampas kedelai."
+      ],
+      [
+       "🛢️",
+       "サイレージ",
+       "silase",
+       "Fermentasi asam laktat tanpa oksigen."
+      ],
+      [
+       "🥣",
+       "TMR",
+       "pakan campuran lengkap",
+       "Pakan kasar dan konsentrat dicampur dulu."
+      ],
+      [
+       "🔄",
+       "反[はん]すう",
+       "memamah biak",
+       "Pakan dikunyah lagi lalu ditelan."
+      ],
+      [
+       "🫙",
+       "ルーメン",
+       "rumen, perut pertama",
+       "Mikroorganisme mengurai pakan."
+      ],
+      [
+       "🛌",
+       "乾乳期[かんにゅうき]",
+       "masa kering",
+       "Sekitar 60 hari sebelum melahirkan."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "分離給与[ぶんりきゅうよ]では、先[さき]に粗飼料[そしりょう]をあげます。",
+       "Pada pemberian terpisah, pakan kasar dulu."
+      ],
+      [
+       "濃厚飼料[のうこうしりょう]をあげすぎないようにします。",
+       "Jangan berlebihan memberi konsentrat."
+      ],
+      [
+       "牛[うし]は神経[しんけい]が敏感[びんかん]です。やさしく接[せっ]してください。",
+       "Sapi peka. Perlakukan dengan lembut."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Beri pakan terpisah",
+     "langkah": [
+      [
+       "餌槽[じそう]をきれいにします。",
+       "Bersihkan wadah pakan"
+      ],
+      [
+       "乾草[かんそう]やサイレージをあげます。",
+       "Beri pakan kasar"
+      ],
+      [
+       "次[つぎ]に濃厚飼料[のうこうしりょう]をあげます。",
+       "Lalu konsentrat"
+      ],
+      [
+       "残[のこ]した餌[えさ]を観察[かんさつ]します。",
+       "Amati sisa pakan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: mana yang diberikan dulu?",
+     "pilihan": [
+      "濃厚飼料[のうこうしりょう]です。",
+      "代用乳[だいようにゅう]です。",
+      "粗飼料[そしりょう]です。"
+     ],
+     "benar": 2,
+     "jelas": "Pakan kasar dulu.",
+     "jp": "分離給与[ぶんりきゅうよ]では、どちらを先[さき]にあげますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sapi memilih makan konsentrat saja. Ini disebut...",
+     "pilihan": [
+      "Memamah biak",
+      "Makan pilih (selective feeding)",
+      "Masa kering"
+     ],
+     "benar": 1,
+     "jelas": "Bisa memicu gangguan kaki."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Susu sampai berapa hari setelah melahirkan tidak boleh dikirim?",
+     "pilihan": [
+      "5 hari",
+      "1 hari",
+      "60 hari"
+     ],
+     "benar": 0,
+     "jelas": "Itu kolostrum, komponennya beda."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "餌[えさ]の順番[じゅんばん]は完璧[かんぺき]です。明日[あした]は搾乳[さくにゅう]をやってみましょう。",
+     "id": "Urutan pakanmu sempurna. Besok coba memerah."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "judul": "Sapi perah: kerja harian",
+   "sumber": "bab3.json §2 \"Pekerjaan Harian Sapi Perah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は朝[あさ]の仕事[しごと]と搾乳[さくにゅう]です。順番[じゅんばん]を間違[まちが]えないでください。",
+     "id": "Hari ini kerja pagi dan pemerahan. Jangan salah urutan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧹",
+       "餌寄[えさよ]せ",
+       "menyapu pakan mendekat",
+       "Supaya sapi mudah makan."
+      ],
+      [
+       "🚰",
+       "ウォーターカップ",
+       "wadah minum",
+       "Sisa pakan di dalamnya dibuang pagi hari."
+      ],
+      [
+       "🥛",
+       "前搾[まえしぼ]り",
+       "pra pemerahan",
+       "Cek gumpalan dalam susu, buang susu awal."
+      ],
+      [
+       "🫗",
+       "ディッピング",
+       "celup puting ke cairan kimia",
+       "Membunuh kuman di puting."
+      ],
+      [
+       "🧻",
+       "ペーパータオル",
+       "tisu sekali pakai",
+       "Mengeringkan ambing."
+      ],
+      [
+       "🔌",
+       "ティートカップ",
+       "cangkir perah",
+       "Dipasang pada 4 puting."
+      ],
+      [
+       "🧊",
+       "バルククーラー",
+       "tangki pendingin susu",
+       "Suhu susu dikelola ketat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "搾乳[さくにゅう]の前[まえ]に、器具[きぐ]を点検[てんけん]して、洗浄[せんじょう]と殺菌[さっきん]をします。",
+       "Sebelum memerah, alat diperiksa, dicuci, disterilkan."
+      ],
+      [
+       "乳房炎[にゅうぼうえん]の牛[うし]は、後[あと]で搾[しぼ]ります。",
+       "Sapi kena mastitis diperah belakangan."
+      ],
+      [
+       "搾[しぼ]りすぎてはいけません。",
+       "Jangan memerah berlebihan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan pemerahan",
+     "langkah": [
+      [
+       "手[て]を消毒[しょうどく]して、前搾[まえしぼ]りをします。",
+       "Disinfeksi tangan, pra pemerahan"
+      ],
+      [
+       "乳房[にゅうぼう]を拭[ふ]いて、乾[かわ]かします。",
+       "Lap dan keringkan ambing"
+      ],
+      [
+       "ティートカップをつけます。",
+       "Pasang teat cup"
+      ],
+      [
+       "4本[ほん]いっしょに外[はず]します。",
+       "Lepas keempatnya bersamaan"
+      ],
+      [
+       "ポストディッピングをします。",
+       "Post dipping"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san memerintah. Apa yang kamu lakukan?",
+     "pilihan": [
+      "Bersihkan lorong saja",
+      "Ganti alas tidur",
+      "Sapu pakan ke dekat mulut sapi"
+     ],
+     "benar": 2,
+     "jelas": "Esayose: pakan didekatkan.",
+     "jp": "餌寄[えさよ]せをお願[ねが]いします。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Susu yang baru masuk tangki harus turun ke bawah 10°C dalam...",
+     "pilihan": [
+      "Satu hari",
+      "1 jam setelah pemerahan",
+      "12 jam"
+     ],
+     "benar": 1,
+     "jelas": "Lalu dalam 1 jam lagi di bawah 4,4°C."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa sapi tidak boleh diperah sampai habis dipaksa?",
+     "pilihan": [
+      "Ujung puting dan saluran susu bisa luka",
+      "Susunya jadi terlalu dingin",
+      "Sapi jadi kurang minum"
+     ],
+     "benar": 0,
+     "jelas": "Overmilking melukai ambing."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "手[て]の動[うご]きが落[お]ち着[つ]いてきましたね。明日[あした]は肉用牛[にくようぎゅう]の餌[えさ]です。",
+     "id": "Gerakan tanganmu sudah tenang. Besok pakan sapi pedaging."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "judul": "Sapi pedaging: pakan",
+   "sumber": "bab2.json §2 \"Sapi Pedaging\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は肥育[ひいく]の牛[うし]です。食[た]べる量[りょう]を毎日[まいにち]見[み]ることが仕事[しごと]です。",
+     "id": "Hari ini sapi penggemukan. Tugasnya mengamati jumlah makan tiap hari."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🥛",
+       "初乳[しょにゅう]",
+       "kolostrum",
+       "Mengandung zat kebal untuk pedet."
+      ],
+      [
+       "🌾",
+       "稲[いね]わら",
+       "jerami padi",
+       "Pakan kasar sapi penggemukan."
+      ],
+      [
+       "🛑",
+       "食[く]い止[ど]まり",
+       "berhenti makan",
+       "Nafsu makan tiba-tiba turun."
+      ],
+      [
+       "💎",
+       "脂肪交雑[しぼうこうざつ]",
+       "sebaran lemak (marbling)",
+       "Ciri kuat sapi hitam Jepang."
+      ],
+      [
+       "🦶",
+       "削蹄[さくてい]",
+       "potong kuku",
+       "Dilakukan berkala agar kuku normal."
+      ],
+      [
+       "💧",
+       "尿石症[にょうせきしょう]",
+       "batu saluran kencing",
+       "Tandanya kristal putih di bulu kelamin."
+      ],
+      [
+       "🎈",
+       "鼓脹症[こちょうしょう]",
+       "kembung",
+       "Gas di rumen tidak bisa keluar."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "子牛[こうし]には、必[かなら]ず初乳[しょにゅう]を飲[の]ませてください。",
+       "Pedet wajib diberi kolostrum."
+      ],
+      [
+       "お産[さん]を手伝[てつだ]う時[とき]は、母牛[ははうし]のけがや感染[かんせん]に注意[ちゅうい]します。",
+       "Saat membantu melahirkan, awas luka dan infeksi pada induk."
+      ],
+      [
+       "食[く]い止[ど]まりの時[とき]は、獣医師[じゅういし]に相談[そうだん]します。",
+       "Kalau berhenti makan, konsultasi ke dokter hewan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Takar pakan penggemukan",
+     "langkah": [
+      [
+       "昨日[きのう]の残[のこ]りを確認[かくにん]します。",
+       "Cek sisa kemarin"
+      ],
+      [
+       "稲[いね]わらを量[はか]ります。",
+       "Timbang jerami"
+      ],
+      [
+       "濃厚飼料[のうこうしりょう]を量[はか]ります。",
+       "Timbang konsentrat"
+      ],
+      [
+       "食[た]べ方[かた]を観察[かんさつ]して、報告[ほうこく]します。",
+       "Amati cara makan, lapor"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: apa yang pertama harus diminum pedet?",
+     "pilihan": [
+      "初乳[しょにゅう]です。",
+      "冷[つめ]たい水[みず]です。",
+      "代用乳[だいようにゅう]です。"
+     ],
+     "benar": 0,
+     "jelas": "Kolostrum.",
+     "jp": "生[う]まれた子牛[こうし]に、まず何[なに]を飲[の]ませますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sapi tiba-tiba tidak mau makan. Penyebab yang paling sering?",
+     "pilihan": [
+      "Kurang sinar matahari",
+      "Kuku baru dipotong",
+      "Asidosis rumen"
+     ],
+     "benar": 2,
+     "jelas": "Terlalu banyak sereal."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suhu susu pengganti saat diminum pedet?",
+     "pilihan": [
+      "Sekitar 10°C",
+      "Sekitar 38~40°C",
+      "Sekitar 70°C"
+     ],
+     "benar": 1,
+     "jelas": "Sama seperti susu induk."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "残[のこ]った餌[えさ]に気[き]がつきましたね。よく見[み]ています。明日[あした]は健康[けんこう]チェックです。",
+     "id": "Kamu sadar ada sisa pakan. Jeli. Besok cek kesehatan."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "judul": "Sapi pedaging: kerja harian",
+   "sumber": "bab3.json §3 \"Pekerjaan Harian Sapi Pedaging\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "一昨日[おととい]の搾乳[さくにゅう]、上手[じょうず]でしたよ。今日[きょう]は牛[うし]の体[からだ]を観察[かんさつ]します。",
+     "id": "Pemerahanmu dua hari lalu bagus. Hari ini mengamati badan sapi."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍽️",
+       "食欲[しょくよく]",
+       "nafsu makan",
+       "Tidak mendekati pakan: curiga sakit."
+      ],
+      [
+       "👁️",
+       "目[め]やに",
+       "kotoran mata",
+       "Banyak air mata: cek penyakit."
+      ],
+      [
+       "👃",
+       "鼻水[はなみず]",
+       "ingus",
+       "Curiga penyakit pernapasan atau demam."
+      ],
+      [
+       "🦵",
+       "跛行[はこう]",
+       "pincang",
+       "Curiga penyakit kuku."
+      ],
+      [
+       "💩",
+       "下痢[げり]",
+       "diare",
+       "Terlihat dari kotoran di pangkal ekor."
+      ],
+      [
+       "🌡️",
+       "体温[たいおん]",
+       "suhu badan (rektal)",
+       "Di atas 40°C: demam."
+      ],
+      [
+       "🐾",
+       "毛[け]づや",
+       "kilap bulu",
+       "Kasar dan kusam: curiga gizi buruk."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "群[む]れから離[はな]れている牛[うし]は、よく観察[かんさつ]します。",
+       "Sapi yang menjauh dari kawanan diamati baik-baik."
+      ],
+      [
+       "熱[ねつ]が40度[ど]以上[いじょう]なら、すぐ報告[ほうこく]してください。",
+       "Demam 40°C ke atas, segera lapor."
+      ],
+      [
+       "口[くち]を開[あ]けて息[いき]をする牛[うし]は、危[あぶ]ないサインです。",
+       "Sapi bernapas dengan mulut terbuka itu tanda bahaya."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Amati satu ekor",
+     "langkah": [
+      [
+       "餌[えさ]の食[た]べ方[かた]を見[み]ます。",
+       "Cara makan"
+      ],
+      [
+       "目[め]と鼻[はな]を見[み]ます。",
+       "Mata dan hidung"
+      ],
+      [
+       "歩[ある]き方[かた]を見[み]ます。",
+       "Cara berjalan"
+      ],
+      [
+       "尾[お]とふんを見[み]ます。",
+       "Ekor dan kotoran"
+      ],
+      [
+       "気[き]になることを報告[ほうこく]します。",
+       "Laporkan yang janggal"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san memberi tahu kondisi. Apa dugaanmu?",
+     "pilihan": [
+      "Penyakit kuku",
+      "Diare",
+      "Batu kencing"
+     ],
+     "benar": 0,
+     "jelas": "Pincang: penyakit kuku.",
+     "jp": "この牛[うし]は足[あし]を引[ひ]きずって歩[ある]いています。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Pangkal ekor kotor dan bulu ekor rontok. Dicurigai...",
+     "pilihan": [
+      "Anemia",
+      "Gangguan gigi",
+      "Diare"
+     ],
+     "benar": 2,
+     "jelas": "Periksa juga kotorannya."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sapi menggosokkan badan ke tiang terus. Dicurigai...",
+     "pilihan": [
+      "Radang paru",
+      "Penyakit kulit",
+      "Kembung"
+     ],
+     "benar": 1,
+     "jelas": "Gosok badan: kulit."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "異常[いじょう]を見[み]つけて、自分[じぶん]で触[さわ]らずに呼[よ]んでくれました。正[ただ]しいです。明日[あした]は豚[ぶた]の餌[えさ]です。",
+     "id": "Kamu menemukan kelainan lalu memanggil saya. Benar. Besok pakan babi."
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "judul": "Babi: pakan",
+   "sumber": "bab2.json §3 \"Babi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は豚[ぶた]の餌[えさ]です。成長[せいちょう]で中身[なかみ]が変[か]わります。",
+     "id": "Hari ini pakan babi. Isinya berubah sesuai pertumbuhan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🍼",
+       "人工乳[じんこうにゅう]",
+       "pakan bubuk anak babi",
+       "Diberikan bertahap sampai 15 kg."
+      ],
+      [
+       "🥛",
+       "初乳[しょにゅう]",
+       "kolostrum",
+       "Anak babi harus segera minum."
+      ],
+      [
+       "🩸",
+       "鉄剤[てつざい]",
+       "obat zat besi",
+       "Mencegah kekurangan zat besi anak babi."
+      ],
+      [
+       "✂️",
+       "離乳[りにゅう]",
+       "penyapihan",
+       "Umumnya umur 3~4 minggu."
+      ],
+      [
+       "💰",
+       "飼料費[しりょうひ]",
+       "biaya pakan",
+       "60~70% biaya produksi."
+      ],
+      [
+       "📈",
+       "増体[ぞうたい]",
+       "pertambahan bobot",
+       "Sekitar 0,85 kg per hari saat 50~115 kg."
+      ],
+      [
+       "💉",
+       "予防接種[よぼうせっしゅ]",
+       "vaksinasi",
+       "Menguatkan daya tahan babi sehat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "肥育[ひいく]の後期[こうき]の餌[えさ]に、抗菌剤[こうきんざい]を入[い]れてはいけません。",
+       "Pakan akhir penggemukan dilarang mengandung antibakteri."
+      ],
+      [
+       "人[ひと]、ねずみ、車[くるま]などから病原体[びょうげんたい]が入[はい]らないようにします。",
+       "Cegah patogen masuk lewat orang, tikus, kendaraan."
+      ],
+      [
+       "豚舎[とんしゃ]では専用[せんよう]の作業服[さぎょうふく]と長靴[ながぐつ]を使[つか]います。",
+       "Di kandang babi pakai baju dan bot khusus."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Takar pakan babi",
+     "langkah": [
+      [
+       "成長[せいちょう]の段階[だんかい]を確認[かくにん]します。",
+       "Cek tahap pertumbuhan"
+      ],
+      [
+       "合[あ]った飼料[しりょう]を選[えら]びます。",
+       "Pilih pakan yang sesuai"
+      ],
+      [
+       "量[りょう]を量[はか]ります。",
+       "Timbang"
+      ],
+      [
+       "食[た]べ残[のこ]しを見[み]ます。",
+       "Lihat sisa makan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: kapan biasanya disapih?",
+     "pilihan": [
+      "3～4週[しゅう]です。",
+      "3～4か月[げつ]です。",
+      "3～4日[にち]です。"
+     ],
+     "benar": 0,
+     "jelas": "3~4 minggu.",
+     "jp": "子豚[こぶた]はいつごろ離乳[りにゅう]しますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Urutan tumbuh badan babi?",
+     "pilihan": [
+      "Lemak, tulang, lalu otot",
+      "Otot, lemak, lalu tulang",
+      "Tulang, otot, lalu lemak"
+     ],
+     "benar": 2,
+     "jelas": "Karena itu protein penting di awal."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Tiga sudut penanganan penyakit babi: pisahkan yang sakit, blokir jalur, dan...",
+     "pilihan": [
+      "Tambah kepadatan kandang",
+      "Kuatkan daya tahan babi sehat",
+      "Kurangi air minum"
+     ],
+     "benar": 1,
+     "jelas": "Dengan vaksinasi terencana."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "量[はか]るのを面倒[めんどう]がらないのがいいですね。明日[あした]は豚舎[とんしゃ]の掃除[そうじ]です。",
+     "id": "Bagus, kamu tidak malas menimbang. Besok bersihkan kandang babi."
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "judul": "Babi: kerja harian",
+   "sumber": "bab3.json §4 \"Pekerjaan Harian Babi\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は豚舎[とんしゃ]の毎日[まいにち]の仕事[しごと]です。子豚[こぶた]の寝方[ねかた]をよく見[み]てください。",
+     "id": "Hari ini kerja harian kandang babi. Perhatikan cara tidur anak babi."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🔥",
+       "保温[ほおん]",
+       "pemanasan",
+       "Anak babi lahir butuh sekitar 36°C."
+      ],
+      [
+       "💔",
+       "圧死[あっし]",
+       "mati tertindih",
+       "Kecelakaan saat menyusu."
+      ],
+      [
+       "🤱",
+       "乳房[にゅうぼう]",
+       "ambing",
+       "Dua baris, lebih dari 12."
+      ],
+      [
+       "✂️",
+       "去勢[きょせい]",
+       "kastrasi",
+       "Kebanyakan dalam 1 minggu setelah lahir."
+      ],
+      [
+       "💗",
+       "発情[はつじょう]",
+       "birahi",
+       "Kembali tidak lama setelah anak disapih."
+      ],
+      [
+       "🌬️",
+       "送風機[そうふうき]",
+       "kipas angin",
+       "Angin kena badan babi, usir lembap."
+      ],
+      [
+       "🚪",
+       "隔離[かくり]豚舎[とんしゃ]",
+       "kandang karantina",
+       "Untuk induk yang baru datang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "暖房[だんぼう]器具[きぐ]の火事[かじ]に注意[ちゅうい]してください。",
+       "Awas kebakaran dari alat pemanas."
+      ],
+      [
+       "かびが生[は]えた餌[えさ]は、あげてはいけません。",
+       "Pakan berjamur dilarang diberikan."
+      ],
+      [
+       "病気[びょうき]の症状[しょうじょう]に気[き]づいたら、すぐ獣医師[じゅういし]に報告[ほうこく]します。",
+       "Kalau sadar ada gejala, segera lapor dokter hewan."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Bersihkan kandang melahirkan",
+     "langkah": [
+      [
+       "掃除[そうじ]します。",
+       "Bersihkan"
+      ],
+      [
+       "消毒[しょうどく]します。",
+       "Disinfeksi"
+      ],
+      [
+       "よく乾燥[かんそう]させます。",
+       "Keringkan"
+      ],
+      [
+       "母豚[ぼとん]を入[い]れます。",
+       "Masukkan induk"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: anak babi berdempetan di bawah pemanas, artinya apa?",
+     "pilihan": [
+      "暑[あつ]いです。",
+      "寒[さむ]いです。",
+      "ちょうどいいです。"
+     ],
+     "benar": 1,
+     "jelas": "Berdempetan berarti kedinginan.",
+     "jp": "子豚[こぶた]がヒーターの下[した]に集[あつ]まっています。どうですか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suhu optimal anak babi saat baru lahir?",
+     "pilihan": [
+      "36°C",
+      "20°C",
+      "26°C"
+     ],
+     "benar": 0,
+     "jelas": "Turun bertahap: 30°C setelah seminggu."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suhu lingkungan yang tepat untuk babi pedaging dewasa dan induk?",
+     "pilihan": [
+      "Sekitar 36°C",
+      "Sekitar 5°C",
+      "Sekitar 20°C"
+     ],
+     "benar": 2,
+     "jelas": "Dewasa tidak tahan panas."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "子豚[こぶた]が寒[さむ]そうだと言[い]ってくれましたね。助[たす]かりました。明日[あした]は卵[たまご]の鶏[にわとり]です。",
+     "id": "Kamu bilang anak babi tampak kedinginan. Sangat membantu. Besok ayam petelur."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "judul": "Ayam petelur",
+   "sumber": "bab2.json §4 \"Ayam Petelur\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は採卵[さいらん]の鶏舎[けいしゃ]です。卵[たまご]はていねいに扱[あつか]いましょう。",
+     "id": "Hari ini kandang ayam petelur. Telur ditangani hati-hati."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🗄️",
+       "ケージ飼[が]い",
+       "pemeliharaan sangkar",
+       "Terpisah dari kotoran, penularan sedikit."
+      ],
+      [
+       "🌾",
+       "平飼[ひらが]い",
+       "pemeliharaan lantai",
+       "Lebih alami, tapi kontak kotoran."
+      ],
+      [
+       "🏢",
+       "ウインドウレス鶏舎[けいしゃ]",
+       "kandang tanpa jendela",
+       "Cahaya dan ventilasi diatur mesin."
+      ],
+      [
+       "💧",
+       "ニップルドリンカー",
+       "tempat minum puting",
+       "Wadah air kecil untuk ayam."
+      ],
+      [
+       "🥚",
+       "集卵[しゅうらん]ベルト",
+       "belt pengumpul telur",
+       "Mengangkut telur otomatis."
+      ],
+      [
+       "🫀",
+       "筋胃[きんい]",
+       "ampela",
+       "Menghancurkan pakan dengan otot kuat."
+      ],
+      [
+       "🦪",
+       "カルシウム",
+       "kalsium",
+       "Ayam petelur butuh banyak, misalnya kulit kerang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ふ卵器[らんき]は、使[つか]う前[まえ]に掃除[そうじ]して消毒[しょうどく]します。",
+       "Inkubator dibersihkan dan didisinfeksi sebelum dipakai."
+      ],
+      [
+       "鶏[にわとり]は歯[は]がなく、繊維[せんい]の消化[しょうか]が苦手[にがて]です。",
+       "Ayam tidak bergigi dan lemah mencerna serat."
+      ],
+      [
+       "狭[せま]いと、鶏[にわとり]はつつき合[あ]います。",
+       "Kalau sempit, ayam saling mematuk."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Kumpulkan telur",
+     "ikon": "🥚",
+     "jp": "卵[たまご]を割[わ]らないように取[と]ります。",
+     "kali": 3
+    },
+    {
+     "t": "urut",
+     "judul": "Penetasan",
+     "langkah": [
+      [
+       "卵[たまご]の丸[まる]い方[ほう]を上[うえ]にして並[なら]べます。",
+       "Ujung tumpul di atas"
+      ],
+      [
+       "毎日[まいにち]、卵[たまご]を回[まわ]します。",
+       "Putar telur tiap hari"
+      ],
+      [
+       "七日目[なのかめ]に卵[たまご]を検査[けんさ]します。",
+       "Periksa hari ke-7"
+      ],
+      [
+       "21日目[にちめ]にひなが生[う]まれます。",
+       "Menetas hari ke-21"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: 100 ekor menghasilkan 90 telur sehari. Berapa rasio bertelur?",
+     "pilihan": [
+      "10パーセントです。",
+      "90パーセントです。",
+      "19パーセントです。"
+     ],
+     "benar": 1,
+     "jelas": "Telur dibagi jumlah ayam, kali 100.",
+     "jp": "100羽[わ]で卵[たまご]が90個[こ]です。産卵率[さんらんりつ]は何[なん]パーセントですか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Saling patuk yang meluas sampai membunuh disebut...",
+     "pilihan": [
+      "Kanibalisme",
+      "Memamah biak",
+      "Swarming"
+     ],
+     "benar": 0,
+     "jelas": "Dipicu sempit, panas, kurang gizi."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sumber energi utama pakan ayam?",
+     "pilihan": [
+      "Jerami padi",
+      "Silase rumput",
+      "Jagung atau mylo"
+     ],
+     "benar": 2,
+     "jelas": "Sereal."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "卵[たまご]を1つも割[わ]りませんでしたね。明日[あした]はブロイラーです。",
+     "id": "Tidak satu pun telur pecah. Besok broiler."
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "judul": "Ayam pedaging",
+   "sumber": "bab2.json §5 \"Ayam Pedaging\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は肉用鶏[にくようけい]です。ひなは温度[おんど]がとても大事[だいじ]です。",
+     "id": "Hari ini ayam pedaging. Untuk anak ayam, suhu sangat penting."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🪵",
+       "敷料[しきりょう]",
+       "alas lantai",
+       "Serbuk gergaji dll, tebal lebih dari 10 cm."
+      ],
+      [
+       "⭕",
+       "チックガード",
+       "pagar lingkar anak ayam",
+       "Mengumpulkan anak ayam dekat pemanas."
+      ],
+      [
+       "☂️",
+       "傘型[かさがた]育雛器[いくすうき]",
+       "pemanas bentuk payung",
+       "Menghangatkan dari atas."
+      ],
+      [
+       "🍽️",
+       "チックプレート",
+       "kotak umpan dangkal",
+       "Untuk pakan pertama."
+      ],
+      [
+       "🌾",
+       "ペレット",
+       "pakan butiran padat",
+       "Banyak dipakai untuk broiler."
+      ],
+      [
+       "🔁",
+       "オールイン・オールアウト",
+       "masuk serentak, keluar serentak",
+       "Kandang dikosongkan lalu disinfeksi."
+      ],
+      [
+       "🥵",
+       "熱射病[ねっしゃびょう]",
+       "serangan panas",
+       "Awas saat suhu di atas 30°C."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "ひなが来[く]る前[まえ]に、中[なか]を暖[あたた]めておきます。",
+       "Hangatkan dulu sebelum anak ayam datang."
+      ],
+      [
+       "ひなが均一[きんいつ]に広[ひろ]がる温度[おんど]にします。",
+       "Atur suhu sampai anak ayam menyebar rata."
+      ],
+      [
+       "出荷[しゅっか]の後[あと]は、敷料[しきりょう]を全部[ぜんぶ]出[だ]して、洗[あら]って消毒[しょうどく]します。",
+       "Setelah pengiriman, keluarkan semua alas, cuci, disinfeksi."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Terima anak ayam",
+     "langkah": [
+      [
+       "チックガードの中[なか]を暖[あたた]めます。",
+       "Hangatkan pagar lingkar"
+      ],
+      [
+       "ひなを入[い]れて、休[やす]ませます。",
+       "Masukkan dan istirahatkan"
+      ],
+      [
+       "水[みず]と餌[えさ]をあげます。",
+       "Beri air dan pakan"
+      ],
+      [
+       "ひなの広[ひろ]がり方[かた]を見[み]ます。",
+       "Lihat sebaran anak ayam"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: suhu untuk anak ayam yang baru datang?",
+     "pilihan": [
+      "20度[ど]です。",
+      "32度[ど]です。",
+      "45度[ど]です。"
+     ],
+     "benar": 1,
+     "jelas": "32°C, turun jadi 29°C pada umur 7 hari.",
+     "jp": "来[き]たばかりのひなは、何度[なんど]にしますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suhu terlalu rendah membuat anak ayam mudah kena...",
+     "pilihan": [
+      "Asites (perut membesar)",
+      "Mastitis",
+      "Kolik"
+     ],
+     "benar": 0,
+     "jelas": "Asites."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kepadatan yang baik untuk broiler?",
+     "pilihan": [
+      "Sekitar 50 ekor per meter persegi",
+      "Sekitar 2 ekor per meter persegi",
+      "Sekitar 15 ekor per meter persegi"
+     ],
+     "benar": 2,
+     "jelas": "15 ekor."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "温度計[おんどけい]とひなの両方[りょうほう]を見[み]ていましたね。明日[あした]は病気[びょうき]のチェックです。",
+     "id": "Kamu lihat termometer sekaligus anak ayam. Besok cek penyakit."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "judul": "Ayam: kerja harian",
+   "sumber": "bab3.json §5 \"Pekerjaan Harian Peternakan Ayam\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "2週間[しゅうかん]たって、仕事[しごと]の流[なが]れが分[わ]かってきましたね。今日[きょう]は鶏[にわとり]の健康[けんこう]チェックです。",
+     "id": "Sudah dua minggu, kamu mulai paham alur kerja. Hari ini cek kesehatan ayam."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌡️",
+       "温度管理[おんどかんり]",
+       "pengelolaan suhu",
+       "Anak ayam 32~35°C lalu turun bertahap."
+      ],
+      [
+       "💨",
+       "換気[かんき]",
+       "ventilasi",
+       "Garis hidup broiler saat panas."
+      ],
+      [
+       "✂️",
+       "デビーク",
+       "potong paruh",
+       "Mencegah saling patuk."
+      ],
+      [
+       "⚖️",
+       "体重測定[たいじゅうそくてい]",
+       "timbang bobot",
+       "Acak tiap 1~2 minggu."
+      ],
+      [
+       "📒",
+       "記録簿[きろくぼ]",
+       "buku catatan pakan",
+       "Disimpan minimal 2 tahun."
+      ],
+      [
+       "🥚",
+       "破卵[はらん]",
+       "telur retak",
+       "Dipisahkan dari telur baik."
+      ],
+      [
+       "🚿",
+       "散水[さんすい]",
+       "semprot air",
+       "Menurunkan suhu kandang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "作業[さぎょう]の前[まえ]に、手[て]を洗[あら]って消毒[しょうどく]します。",
+       "Sebelum kerja, cuci dan disinfeksi tangan."
+      ],
+      [
+       "汚[よご]れた尾[お]や弱[よわ]い足[あし]、変[へん]な呼吸[こきゅう]がないか見[み]ます。",
+       "Cek ekor kotor, kaki lemah, napas aneh."
+      ],
+      [
+       "暑[あつ]い日[ひ]は、できるだけ冷[つめ]たい水[みず]をあげます。",
+       "Hari panas, beri air sedingin mungkin."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cek ayam sakit",
+     "langkah": [
+      [
+       "手[て]を消毒[しょうどく]します。",
+       "Disinfeksi tangan"
+      ],
+      [
+       "歩[ある]き方[かた]と足[あし]を見[み]ます。",
+       "Cara jalan dan kaki"
+      ],
+      [
+       "呼吸[こきゅう]の音[おと]を聞[き]きます。",
+       "Dengar napas"
+      ],
+      [
+       "尾[お]の汚[よご]れを見[み]ます。",
+       "Cek ekor"
+      ],
+      [
+       "異常[いじょう]を報告[ほうこく]します。",
+       "Lapor"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san memberi tahu kondisi. Apa tindakanmu?",
+     "pilihan": [
+      "Beri pakan lebih banyak",
+      "Tunggu minggu depan",
+      "Laporkan segera"
+     ],
+     "benar": 2,
+     "jelas": "Napas aneh gejala penyakit.",
+     "jp": "この鶏[にわとり]は変[へん]な呼吸[こきゅう]をしています。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Untuk broiler, sejak kapan pakan dihentikan sebelum pengolahan?",
+     "pilihan": [
+      "7 hari sebelumnya",
+      "12 jam sebelumnya",
+      "Tidak dihentikan"
+     ],
+     "benar": 1,
+     "jelas": "12 jam. Pakan tanpa obat mulai 7 hari sebelumnya."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mengapa anak ayam perlu pemanas?",
+     "pilihan": [
+      "Badannya kecil dan suhu badannya rendah",
+      "Bulunya terlalu tebal",
+      "Supaya tidak minum"
+     ],
+     "benar": 0,
+     "jelas": "Belum bisa menyesuaikan suhu."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "異常[いじょう]のある鶏[にわとり]を早[はや]く見[み]つけました。明日[あした]は馬[うま]と蜂[はち]の世話[せわ]です。",
+     "id": "Kamu cepat menemukan ayam tidak normal. Besok merawat kuda dan lebah."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "judul": "Kuda dan lebah: pakan",
+   "sumber": "bab2.json §6 \"Kuda Tipe Ringan dan Peternakan Lebah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は知[し]り合[あ]いの馬[うま]の牧場[ぼくじょう]と養蜂場[ようほうじょう]へ行[い]きます。勝手[かって]に触[さわ]らないでください。",
+     "id": "Hari ini ke peternakan kuda dan lebah kenalan saya. Jangan pegang seenaknya."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🌾",
+       "えん麦[ばく]",
+       "gandum oat",
+       "Pakan konsentrat kuda."
+      ],
+      [
+       "🛏️",
+       "馬房[ばぼう]",
+       "istal",
+       "Ruang bersekat tempat kuda."
+      ],
+      [
+       "🤕",
+       "疝痛[せんつう]",
+       "kolik (sakit perut)",
+       "Mudah terjadi karena usus kuda panjang."
+      ],
+      [
+       "💾",
+       "マイクロチップ",
+       "microchip",
+       "Ditanam di leher kiri bagian tengah."
+      ],
+      [
+       "📦",
+       "巣箱[すばこ]",
+       "kotak sarang",
+       "Berisi 8~10 bingkai."
+      ],
+      [
+       "🍬",
+       "砂糖水[さとうみず]",
+       "air gula",
+       "Pakan saat nektar tidak ada."
+      ],
+      [
+       "🔥",
+       "腐蛆病[ふそびょう]",
+       "penyakit busuk larva",
+       "Koloni yang kena dibakar."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "馬[うま]には前[まえ]から近[ちか]づいて、やさしく声[こえ]をかけます。",
+       "Dekati kuda dari depan, sapa dengan lembut."
+      ],
+      [
+       "馬[うま]の前[まえ]で急[きゅう]に動[うご]いてはいけません。",
+       "Jangan bergerak tiba-tiba di depan kuda."
+      ],
+      [
+       "花粉[かふん]が少[すく]ない時[とき]は、代用[だいよう]花粉[かふん]をあげることがあります。",
+       "Saat serbuk sari sedikit, kadang diberi pengganti."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Dekati kuda",
+     "langkah": [
+      [
+       "前[まえ]から近[ちか]づきます。",
+       "Dari depan"
+      ],
+      [
+       "やさしく声[こえ]をかけます。",
+       "Sapa lembut"
+      ],
+      [
+       "馬[うま]を落[お]ち着[つ]かせます。",
+       "Tenangkan"
+      ],
+      [
+       "それから世話[せわ]をします。",
+       "Baru rawat"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san bertanya. Jawab: dari mana mendekati kuda?",
+     "pilihan": [
+      "後[うし]ろからです。",
+      "上[うえ]からです。",
+      "前[まえ]からです。"
+     ],
+     "benar": 2,
+     "jelas": "Dari depan.",
+     "jp": "馬[うま]には、どこから近[ちか]づきますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sumber protein dan mineral untuk lebah?",
+     "pilihan": [
+      "Air gula",
+      "Serbuk sari",
+      "Madu bunga"
+     ],
+     "benar": 1,
+     "jelas": "Madu bunga sumber energi."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Lebah biasanya mencari makan dalam radius...",
+     "pilihan": [
+      "Sekitar 2 km",
+      "Sekitar 20 m",
+      "Sekitar 100 km"
+     ],
+     "benar": 0,
+     "jelas": "Bisa sampai 10 km kalau bunga tidak ada."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "静[しず]かに動[うご]いたので、馬[うま]が落[お]ち着[つ]いていました。明日[あした]も馬[うま]と蜂[はち]です。",
+     "id": "Kamu bergerak tenang, kudanya santai. Besok kuda dan lebah lagi."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "judul": "Kuda dan lebah: kerja",
+   "sumber": "bab3.json §6 \"Pekerjaan Harian Kuda dan Lebah\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は作業[さぎょう]の順番[じゅんばん]です。蜂[はち]の前[まえ]では肌[はだ]を出[だ]さないでください。",
+     "id": "Hari ini urutan kerja. Di depan lebah jangan ada kulit terbuka."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🧲",
+       "蹄鉄[ていてつ]",
+       "tapal kuda",
+       "Diganti tiap 3 minggu sampai 1 bulan."
+      ],
+      [
+       "🏞️",
+       "放牧地[ほうぼくち]",
+       "area merumput",
+       "Rumput dibabat dan kotoran dikumpulkan."
+      ],
+      [
+       "🥽",
+       "面布[めんぷ]",
+       "tudung muka",
+       "Melindungi wajah dari lebah."
+      ],
+      [
+       "💨",
+       "燻煙器[くんえんき]",
+       "alat pengasap",
+       "Asap mengurangi serangan lebah."
+      ],
+      [
+       "🔧",
+       "ハイブツール",
+       "spatula besi",
+       "Melepas bingkai yang lengket."
+      ],
+      [
+       "🔪",
+       "蜜刀[みつとう]",
+       "pisau madu",
+       "Mengiris tutup madu."
+      ],
+      [
+       "🌀",
+       "遠心分離器[えんしんぶんりき]",
+       "alat pengekstrak",
+       "Mengeluarkan madu dengan putaran."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "馬[うま]の熱[ねつ]が38.5度[ど]を超[こ]えたら、発熱[はつねつ]です。",
+       "Suhu kuda lewat 38,5°C berarti demam."
+      ],
+      [
+       "放牧[ほうぼく]や運動[うんどう]の前後[ぜんご]に、4本[ほん]の足[あし]を確認[かくにん]します。",
+       "Cek empat kaki sebelum dan sesudah merumput atau latihan."
+      ],
+      [
+       "蜂[はち]の作業[さぎょう]では、手袋[てぶくろ]と明[あか]るい色[いろ]の服[ふく]を着[き]ます。",
+       "Kerja lebah: sarung tangan dan baju terang."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Panen madu",
+     "langkah": [
+      [
+       "煙[けむり]をかけます。",
+       "Beri asap"
+      ],
+      [
+       "巣枠[すわく]を取[と]り出[だ]します。",
+       "Angkat bingkai sarang"
+      ],
+      [
+       "蜜[みつ]ぶたを切[き]ります。",
+       "Iris tutup madu"
+      ],
+      [
+       "遠心分離器[えんしんぶんりき]で回[まわ]します。",
+       "Putar di ekstraktor"
+      ],
+      [
+       "蜜[みつ]をこします。",
+       "Saring"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san memerintah. Alat apa yang kamu ambil?",
+     "pilihan": [
+      "Pisau madu",
+      "Alat pengukur kadar gula",
+      "Alat pengasap"
+     ],
+     "benar": 2,
+     "jelas": "Pengasap.",
+     "jp": "燻煙器[くんえんき]を持[も]ってきてください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Suhu normal kuda?",
+     "pilihan": [
+      "40~41°C",
+      "37,5~38,4°C",
+      "32~33°C"
+     ],
+     "benar": 1,
+     "jelas": "Di atas 38,5°C demam."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kenapa kotoran kuda di area merumput dikumpulkan?",
+     "pilihan": [
+      "Mencegah meluasnya parasit",
+      "Untuk pakan lebah",
+      "Supaya rumput tidak tumbuh"
+     ],
+     "benar": 0,
+     "jelas": "Sanitasi."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "順番[じゅんばん]を声[こえ]に出[だ]して確認[かくにん]していましたね。明日[あした]は試験[しけん]の練習[れんしゅう]です。",
+     "id": "Kamu mengulang urutan dengan suara. Besok latihan ujian."
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "judul": "Poin pengamatan ujian praktik",
+   "sumber": "bab3.json §7 \"Poin Pengamatan Ujian Praktik\"",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "試験[しけん]では観察[かんさつ]が大事[だいじ]です。今日[きょう]は本番[ほんばん]のつもりでやりましょう。",
+     "id": "Di ujian, pengamatan itu penting. Anggap hari ini sungguhan."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "👀",
+       "観察[かんさつ]",
+       "pengamatan",
+       "Dilakukan sambil bekerja setiap hari."
+      ],
+      [
+       "🪢",
+       "牛[うし]をつなぐ",
+       "mengikat sapi",
+       "Mendekati, menarik, mengikat sapi diuji."
+      ],
+      [
+       "🦶",
+       "蹄[ひづめ]",
+       "kuku",
+       "Cek kondisi dan cara memotongnya."
+      ],
+      [
+       "🏚️",
+       "サイロ",
+       "silo",
+       "Nama dan fungsi fasilitas diuji."
+      ],
+      [
+       "🥚",
+       "卵[たまご]トレー",
+       "baki telur",
+       "Cara pakainya diuji."
+      ],
+      [
+       "🐥",
+       "健康[けんこう]なひな",
+       "anak ayam sehat",
+       "Bedakan sehat dan tidak."
+      ],
+      [
+       "🧢",
+       "帽子[ぼうし]",
+       "topi",
+       "Bagian pakaian masuk kandang."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "牛舎[ぎゅうしゃ]に入[はい]る時[とき]は、帽子[ぼうし]、手袋[てぶくろ]、作業服[さぎょうふく]、長靴[ながぐつ]を確認[かくにん]します。",
+       "Masuk kandang: cek topi, sarung tangan, baju kerja, bot."
+      ],
+      [
+       "外[そと]から来[き]た人[ひと]には、ブーツカバーをしてもらいます。",
+       "Orang dari luar diminta pakai penutup sepatu."
+      ],
+      [
+       "サイレージにかびがないか確認[かくにん]します。",
+       "Periksa apakah silase berjamur."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Cek sebelum kerja",
+     "langkah": [
+      [
+       "服装[ふくそう]を確認[かくにん]します。",
+       "Cek pakaian"
+      ],
+      [
+       "野鳥[やちょう]やねずみが入[はい]っていないか見[み]ます。",
+       "Cek burung liar dan tikus"
+      ],
+      [
+       "知[し]らない人[ひと]がいないか見[み]ます。",
+       "Cek orang tak dikenal"
+      ],
+      [
+       "動物[どうぶつ]の様子[ようす]を観察[かんさつ]します。",
+       "Amati ternak"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penguji bertanya. Jawab: bagaimana kondisi kotoran ini?",
+     "pilihan": [
+      "下痢[げり]かもしれません。",
+      "健康[けんこう]です。",
+      "熱射病[ねっしゃびょう]です。"
+     ],
+     "benar": 0,
+     "jelas": "Bedakan kotoran normal dan diare.",
+     "jp": "ふんがやわらかいです。何[なに]だと思[おも]いますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Cara mengetahui kondisi gizi ayam petelur menurut poin ujian?",
+     "pilihan": [
+      "Menghitung bulu",
+      "Mengukur panjang paruh",
+      "Mengamati otot dada"
+     ],
+     "benar": 2,
+     "jelas": "Otot dada."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Mana yang termasuk poin ujian untuk babi?",
+     "pilihan": [
+      "Memasang tapal",
+      "Memeriksa barisan ambing yang normal",
+      "Mengekstrak madu"
+     ],
+     "benar": 1,
+     "jelas": "Barisan puting induk."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "落[お]ち着[つ]いて答[こた]えられましたね。明日[あした]は三[みっ]つの畜舎[ちくしゃ]を回[まわ]ります。",
+     "id": "Jawabanmu tenang. Besok keliling tiga kandang."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "judul": "Ulangan kandang",
+   "sumber": "bab3.json (seluruh bab: Pekerjaan Pengelolaan Ternak Setiap Hari)",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今朝[けさ]は牛[うし]、豚[ぶた]、鶏[にわとり]の順[じゅん]に回[まわ]ります。私[わたし]は後[うし]ろで見[み]ています。",
+     "id": "Pagi ini sapi, babi, lalu ayam. Saya lihat dari belakang."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "🐣",
+       "育雛[いくすう]",
+       "pemeliharaan anak ayam baru menetas",
+       "Suhunya harus dijaga."
+      ],
+      [
+       "🔥",
+       "保温[ほおん]",
+       "menjaga suhu",
+       "Untuk ruang anak ayam."
+      ],
+      [
+       "🥄",
+       "給餌[きゅうじ]",
+       "memberi pakan",
+       "Pekerjaan harian di tiap kandang."
+      ],
+      [
+       "🍽️",
+       "食[く]い込[こ]み",
+       "banyak atau sedikit makannya",
+       "Diamati tiap hari."
+      ],
+      [
+       "🧹",
+       "餌[え]ならし",
+       "meratakan pakan",
+       "Merapikan pakan yang tidak rata."
+      ],
+      [
+       "🙅",
+       "選[えら]び食[ぐ]い",
+       "makan pilih",
+       "Hanya makan yang disukai."
+      ],
+      [
+       "🐔",
+       "ペックオーダー",
+       "urutan patuk",
+       "Urutan sosial dalam kawanan ayam."
+      ],
+      [
+       "📦",
+       "過密飼育[かみつしいく]",
+       "pemeliharaan terlalu padat",
+       "Memicu stres dan penyakit."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "お産[さん]の前[まえ]に、清潔[せいけつ]で乾[かわ]いた部屋[へや]を準備[じゅんび]します。",
+       "Sebelum sapi melahirkan, siapkan kandang bersih dan kering."
+      ],
+      [
+       "ティートカップは、4本[ほん]いっしょに外[はず]します。",
+       "Teat cup dilepas keempatnya bersamaan."
+      ],
+      [
+       "豚[ぶた]の病気[びょうき]の症状[しょうじょう]に気[き]づいたら、すぐ報告[ほうこく]します。",
+       "Sadar gejala sakit pada babi, segera lapor."
+      ]
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Satu pagi di tiga kandang",
+     "langkah": [
+      [
+       "足[あし]を消毒[しょうどく]して牛舎[ぎゅうしゃ]に入[はい]ります。",
+       "Disinfeksi, masuk kandang sapi"
+      ],
+      [
+       "餌槽[じそう]を掃除[そうじ]して給餌[きゅうじ]します。",
+       "Bersihkan wadah, beri pakan"
+      ],
+      [
+       "子豚[こぶた]の保温[ほおん]を確認[かくにん]します。",
+       "Cek pemanas anak babi"
+      ],
+      [
+       "ひなの様子[ようす]を見[み]ます。",
+       "Lihat anak ayam"
+      ],
+      [
+       "気[き]づいたことを報告[ほうこく]します。",
+       "Laporkan temuan"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Watanabe-san memerintah. Apa yang kamu lakukan?",
+     "pilihan": [
+      "Cek pemanas anak babi",
+      "Timbang induk sapi",
+      "Panen madu"
+     ],
+     "benar": 0,
+     "jelas": "Hoon: suhu dijaga.",
+     "jp": "子豚[こぶた]の保温[ほおん]を確認[かくにん]してください。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kerikil kecil penggiling butiran di perut ayam disebut...",
+     "pilihan": [
+      "Pellet",
+      "Crumble",
+      "Grit"
+     ],
+     "benar": 2,
+     "jelas": "Ditampung di ampela."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Sapi lemah diusir sapi kuat dari wadah pakan. Akibatnya?",
+     "pilihan": [
+      "Yang lemah jadi gemuk",
+      "Yang lemah makannya berkurang",
+      "Tidak ada pengaruh"
+     ],
+     "benar": 1,
+     "jelas": "Amati persaingan antar sapi."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "三[みっ]つとも、順番[じゅんばん]どおりでした。明日[あした]は最後[さいご]の日[ひ]です。あなたに任[まか]せます。",
+     "id": "Tiga kandang sesuai urutan. Besok hari terakhir. Saya serahkan padamu."
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "judul": "Puncak: ujian dan satu hari penuh",
+   "sumber": "bab3.json §7 \"Poin Pengamatan Ujian Praktik\"; bab2.json (seluruh bab: Pengetahuan Dasar mengenai Ternak dan Pakan Ternak)",
+   "adegan": [
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🧑‍🌾",
+     "jp": "今日[きょう]は試験[しけん]と一日[いちにち]の仕事[しごと]です。最初[さいしょ]の日[ひ]は牛[うし]が怖[こわ]そうでしたね。今[いま]は大丈夫[だいじょうぶ]です。",
+     "id": "Hari ini ujian dan kerja sehari penuh. Hari pertama kamu tampak takut sapi. Sekarang sudah tidak."
+    },
+    {
+     "t": "alat",
+     "daftar": [
+      [
+       "⏱️",
+       "実技試験[じつぎしけん]",
+       "ujian praktik",
+       "Mengamati ternak dalam waktu terbatas."
+      ],
+      [
+       "🦶",
+       "削蹄[さくてい]",
+       "potong kuku",
+       "Wajib berkala untuk sapi bakalan."
+      ],
+      [
+       "🥛",
+       "初乳[しょにゅう]",
+       "kolostrum",
+       "Langkah pertama memelihara sapi sehat."
+      ],
+      [
+       "🌾",
+       "配合飼料[はいごうしりょう]",
+       "pakan campuran",
+       "Campuran bahan buatan pabrik."
+      ],
+      [
+       "🌿",
+       "粗飼料[そしりょう]",
+       "pakan kasar",
+       "Rumput, silase, jerami."
+      ],
+      [
+       "📣",
+       "報告[ほうこく]",
+       "laporan",
+       "Sampaikan yang kamu lihat."
+      ]
+     ]
+    },
+    {
+     "t": "aturan",
+     "daftar": [
+      [
+       "代用乳[だいようにゅう]への切[き]り替[か]えは、少[すこ]しずつします。",
+       "Ganti ke susu pengganti sedikit demi sedikit."
+      ],
+      [
+       "子牛[こうし]の様子[ようす]を見[み]ながら、餌[えさ]を変[か]えます。",
+       "Ganti pakan sambil melihat kondisi pedet."
+      ],
+      [
+       "定期的[ていきてき]に蹄[ひづめ]を切[き]って、健康[けんこう]を守[まも]ります。",
+       "Potong kuku berkala demi kesehatan."
+      ]
+     ]
+    },
+    {
+     "t": "tahan",
+     "judul": "Amati berwaktu",
+     "ikon": "⏱️",
+     "jp": "牛[うし]の目[め]、鼻[はな]、足[あし]をよく見[み]ます。",
+     "kali": 4
+    },
+    {
+     "t": "urut",
+     "judul": "Satu hari penuh",
+     "langkah": [
+      [
+       "消毒[しょうどく]して畜舎[ちくしゃ]に入[はい]ります。",
+       "Disinfeksi, masuk"
+      ],
+      [
+       "動物[どうぶつ]の健康[けんこう]を観察[かんさつ]します。",
+       "Amati kesehatan"
+      ],
+      [
+       "段階[だんかい]に合[あ]った餌[えさ]をあげます。",
+       "Beri pakan sesuai tahap"
+      ],
+      [
+       "掃除[そうじ]して、ふんを堆肥[たいひ]にします。",
+       "Bersihkan, kotoran jadi kompos"
+      ],
+      [
+       "見[み]たことを渡辺[わたなべ]さんに報告[ほうこく]します。",
+       "Lapor ke Watanabe"
+      ]
+     ]
+    },
+    {
+     "t": "kuis",
+     "tanya": "Penguji bertanya. Jawab: apa itu TMR?",
+     "pilihan": [
+      "TMRです。",
+      "サイレージです。",
+      "代用乳[だいようにゅう]です。"
+     ],
+     "benar": 0,
+     "jelas": "Total Mixed Ration.",
+     "jp": "粗飼料[そしりょう]と濃厚飼料[のうこうしりょう]を混[ま]ぜた餌[えさ]を何[なん]と言[い]いますか。"
+    },
+    {
+     "t": "kuis",
+     "tanya": "Ganti dari kolostrum ke susu pengganti sekaligus. Risikonya?",
+     "pilihan": [
+      "Kuku tumbuh cepat",
+      "Tidak ada risiko",
+      "Pedet mudah diare"
+     ],
+     "benar": 2,
+     "jelas": "Campur dulu, ganti perlahan."
+    },
+    {
+     "t": "kuis",
+     "tanya": "Kamu menemukan sapi tidak mau makan saat ujian. Yang benar?",
+     "pilihan": [
+      "Paksa suapi",
+      "Amati tanda lain lalu laporkan",
+      "Diam sampai ujian selesai"
+     ],
+     "benar": 1,
+     "jelas": "Amati dan lapor."
+    },
+    {
+     "t": "cerita",
+     "siapa": "渡辺[わたなべ]さん",
+     "ikon": "🙂",
+     "jp": "合格[ごうかく]です。明日[あした]から朝[あさ]の牛舎[ぎゅうしゃ]を一緒[いっしょ]にお願[ねが]いします。よく頑張[がんば]りました。",
+     "id": "Lulus. Mulai besok tolong pegang kandang sapi pagi bersama saya. Kerja bagus."
+    }
+   ]
+  }
+ ]
+}
