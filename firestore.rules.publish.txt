@@ -102,7 +102,7 @@ service cloud.firestore {
         && d.demoSejak >= request.time.toMillis() - 3600000 && d.demoSejak <= request.time.toMillis() + 3600000;
     }
     function role()       { return profil().get('role', 'student'); }
-    function isAdmin()    { return ownerEmail() || (aktif() && role() in ['admin', 'developer']); }
+    function isAdmin()    { return ownerEmail() || (aktif() && role() in ['developer']); }
     function isGuru()     { return isAdmin() || (aktif() && role() == 'guru'); }
     function terdaftar()  { return ownerEmail() || aktif(); }
     function bolehLevel(l){
@@ -128,7 +128,7 @@ service cloud.firestore {
     }
     function pemilikSub(sid) { return signedIn() && me() == sid && terdaftar(); }
     function bebasKoin() {
-      return ownerEmail() || request.auth.token.email == "arumiganteng@gmail.com"
+      return ownerEmail()
         || profil().get('permissions', {}).get('unlimited_coins', false) == true
         || profil().get('permissions', {}).get('full_access', false) == true
         || profil().get('kelas', '') == 'demo' || role() == 'developer';

@@ -56,7 +56,7 @@ export default {
       const tok = await accessToken(sa);
       const isOwner = caller.email === OWNER;
       const me = isOwner ? { role: "developer" } : await profil(sa, tok, caller.uid);
-      if (!me || !["guru", "admin", "developer"].includes(me.role)) return out(403, { error: "Hanya guru/admin." });
+      if (!me || !["guru", "developer"].includes(me.role)) return out(403, { error: "Hanya guru/developer." });
       const target = await profil(sa, tok, uid);
       if (!target) return out(404, { error: "Akun tidak ditemukan." });
       const tRole = target.role;
