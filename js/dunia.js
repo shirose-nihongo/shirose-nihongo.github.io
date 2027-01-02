@@ -48,19 +48,19 @@ import { pasangKaki } from "./kaki.js?v=20261223c";
 import { mulaiShiri, jawabShiri, petunjuk, arti } from "./dunia-obrol.js?v=20261233d";
 import { KATA_TAMBAH } from "./dunia-kalimat.js?v=20270113b";
 import * as Suara from "./dunia-suara.js?v=20270102a";
-import { pasangBelanja } from "./dunia-belanja.js?v=20270102d";   // rak, kasir, uang yen
+import { pasangBelanja } from "./dunia-belanja.js?v=20270102e";   // rak, kasir, uang yen
 import { GEDUNG, BUKA, PINDAH } from "./dunia-gedung.js?v=20270102c";   // bagian dalam gedung kota
 import { pasangKendaraan } from "./dunia-kendaraan.js?v=20261231c";   // mobil, bus, pesawat yang bergerak
 import { pasangHati } from "./dunia-hati.js?v=20270102c";   // tetangga yang ingat, bab cerita, kerja, keluarga, buku harian
-import { pasangBandara } from "./dunia-bandara.js?v=20270102d";   // baru tiba: imigrasi sampai kamar di Sendagi
+import { pasangBandara } from "./dunia-bandara.js?v=20270102e";   // baru tiba: imigrasi sampai kamar di Sendagi
 import { bukaKomik, CERITA_KOMIK } from "./dunia-komik.js?v=20270113b";
-import { pasangKota } from "./dunia-kota.js?v=20270102d";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
-import { pasangMode } from "./dunia-mode.js?v=20270102d";
-import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270102d";   // mode Immerse + obrolan tiap NPC
+import { pasangKota } from "./dunia-kota.js?v=20270102e";   // kota bawah Sendagi: rumah sakit, kantor kelurahan, pos, bank, dll.
+import { pasangMode } from "./dunia-mode.js?v=20270102e";
+import { pasangHidup, immerse } from "./dunia-hidup.js?v=20270102e";   // mode Immerse + obrolan tiap NPC
 import { pasangAwal, ID_RUTE } from "./dunia-awal.js?v=20270114tp";
 import { pasangZoom, TOMBOL_ZOOM } from "./dunia-rute.js?v=20270109f";   // zoom peta kecil
 import { SARANA } from "./dunia-sarana.js?v=20261239a";   // Nezu, kantor kelurahan, kawasan sekolah, pachinko, diskotik
-import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270102d";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
+import { pasangAksi, daftarTempat } from "./dunia-aksi.js?v=20270102e";   // duduk, tidur, merokok, lampu, joget, berdoa, dll.
 /* satu NPC = satu elemen: sprite lukisan (img) atau karakter SVG (rupa) */
 const npcEl = (id, kelas, gaya, idEl = "") => NPC[id]?.img
   ? `<img class="dn-npc ${kelas}"${idEl} data-n="${id}" src="${IMG("npc3d-" + NPC[id].img)}" alt="" draggable="false" style="${gaya}">`
@@ -1722,7 +1722,7 @@ const DN = window.DN = {
     const ps = window.__duniaPos; if (balik && ps && ps.s === W.scene) { W.pos = { x: ps.x, y: ps.y }; W.mati = performance.now() + 900; tampil(); }   // kembali dari fitur/game: berdiri di tempat yang sama
   },
   aksi() { aksi(dekat()); },
-  async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw; (await import("./latih-ssw.js?v=20270102d")).bukaLatih(pilihan); },
+  async latih(t) { const pilihan = ANAK[t.ssw]?.[0]?.[1] || t.ssw; (await import("./latih-ssw.js?v=20270102e")).bukaLatih(pilihan); },
   musik() { Musik.setAktif(!Musik.aktif()); document.getElementById('dn-set')?.remove(); DN.menu(); if (window.__musikSync) window.__musikSync(); },
   kualitas3d(k) { pilihKualitas(k); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
   grafik(k) { Grafik.pilih(k); terapGrafik(); document.getElementById("dn-set")?.remove(); W.dialog = null; DN.menu(); },
@@ -1769,7 +1769,7 @@ const DN = window.DN = {
     try { await DN.buka3D(); localStorage.setItem(K_3D, "1"); } catch (e) { if (e.message === "ditutup") return; DN.segar3D(); (window.toast || alert)(e.message === "webgl" ? "Mode 3D butuh HP atau browser yang mendukung WebGL 2." : "Mode 3D gagal dimuat. Cek koneksi internetmu, ya."); }
   },
   async buka3D() {
-    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270102d"), import("./main-mesin.js?v=20270102c")]);
+    const w = W, id = w.scene, el = root(), sc = SCENES[id], [M, B] = await Promise.all([import("./main-jalan.js?v=20270102e"), import("./main-mesin.js?v=20270102c")]);
     if (!B.bisa3D()) throw Error("webgl"); if (W !== w || w.scene !== id || w.tiga || !el.isConnected) return;
     const wadah = document.createElement("div"); wadah.className = "dn-3d-w"; document.getElementById("dn-view").after(wadah);
     const penjaga = sc.titik.filter(t => t.npc).map((t, i) => ({ id: "dn-s" + i, n: t.npc, kunci: t.npc, kar: lawanNpc(t.npc)?.kar && (() => lawanNpc(t.npc).kar), x: t.nx ?? t.x, y: t.ny ?? t.y })), wb = waktuBusana();

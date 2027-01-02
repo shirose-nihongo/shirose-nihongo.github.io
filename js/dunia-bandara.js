@@ -2,7 +2,7 @@
  * Tiap langkah = percakapan bersuara + satu permainan kecil. Kemajuan disimpan di perangkat; bisa diulang dari Kedatangan di Haneda. */
 import { SKRIP } from "./dunia-cakap.js?v=20261230h";
 import { furi } from "./dunia-label.js?v=20270102c";
-import { immerse } from "./dunia-hidup.js?v=20270102d";
+import { immerse } from "./dunia-hidup.js?v=20270102e";
 import { tempat } from "./dunia-kendaraan.js?v=20261231c";
 import * as Suara from "./dunia-suara.js?v=20270102a";
 import { bukaKomik } from "./dunia-komik.js?v=20270113b";
