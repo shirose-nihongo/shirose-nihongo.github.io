@@ -87,8 +87,8 @@ const css = () => {
 </style>`);
 };
 
-/** buka pelatihan bidang (slug SSW, mis. "construction") */
-export async function bukaLatih(slug) {
+/** buka pelatihan bidang (slug SSW, mis. "construction"). sinema = pemutar cutscene 3D untuk adegan cerita (js/sinema-latih.js) */
+export async function bukaLatih(slug, sinema) {
   css(); document.querySelector(".lt")?.remove();
   const el = document.createElement("div"); el.className = "lt"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Pelatihan SSW");
   el.innerHTML = `<div class="lt-k"><div class="lt-atas"><b class="lt-judul">研修 Pelatihan</b><button type="button" class="btn sm ghost lt-tutup">Tutup</button></div><div class="lt-isi" aria-live="polite">Memuat…</div></div>`;
@@ -116,6 +116,7 @@ export async function bukaLatih(slug) {
       const w = document.createElement("div"); w.className = "lt-isi"; isi.appendChild(w); el.scrollTop = 0;
       const maju = () => { i++; tampil(); };
       (ADEGAN[a.t] || ((x) => tombolLanjut(x, maju, "Lewati")))(w, a, maju);
+      if (a.t === "cerita") sinema?.(a, { slug, kotak: el, pembuka: i === 0, lanjut: () => { if (el.isConnected) maju(); } });
     };
     tampil();
   };
